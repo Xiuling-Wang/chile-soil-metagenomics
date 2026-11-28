@@ -17,7 +17,7 @@ The replicated surface comparison is SG/LC/NA n=9. AZ C01 is descriptive. Primar
 
 ## Inputs and result files
 
-The retained-library metadata and current results are in the V16 workbooks in [Zenodo 1.0.6](https://doi.org/10.5281/zenodo.23958664). Tables C1–C4 retain source S sheet names; Data C1 has 18 sheets, including NA_marker_pairwise, Selected_MAG_neighbourhoods and Analysis_notes. The latter records model definitions and sources. These workbooks are the released result tables, not every input matrix.
+The retained-library metadata and result workbooks accompanying dissertation V21 are in [Zenodo 1.0.8](https://doi.org/10.5281/zenodo.24613367). Tables C1–C4 use the dissertation worksheet labels (Table C1A, Table C1B, Table C2A, Table C2B, Table C3A, Table C3B and Table C4). Data C1 is a separate workbook with 18 sheets, including NA_marker_pairwise, Selected_MAG_neighbourhoods and Analysis_notes. The latter records model definitions and sources. A full rerun uses the matrices and intermediates in the [input manifest](INPUT_MANIFEST.json).
 
 INPUT_MANIFEST.json records required frozen input paths/hashes without distributing them. The scripts also reference the fixed gene catalogue, MAG annotations, marker registry and historical diagnostic outputs; inspect each entry point before execution. For later selected-MAG neighbourhood annotations and display construction, the current workbooks provide the released evidence; this code release does not claim to reproduce all final figures or automatically rebuild every workbook sheet.
 
