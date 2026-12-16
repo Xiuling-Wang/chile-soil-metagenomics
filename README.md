@@ -2,15 +2,15 @@
 
 Code for **“Regional differentiation and genomic context of microbial resource-use potential along the Chilean Coastal Cordillera.”**
 
-## Dissertation V21
+## Dissertation V95 · Chapter 4
 
-- [Current analysis guide](release_2026-11-05/README.md) and [input manifest](release_2026-11-05/INPUT_MANIFEST.json) for the 15 retained libraries. The current analysis uses C01 and C04–C17. C01 describes AZ, the SG/LC/NA surface comparison uses nine libraries, and the Nahuelbuta depth and complete-pit analyses use eight and six libraries, respectively.
-- [Dissertation Figure 22 renderer](dissertation_v21/README.md) for the resource-use gene and genomic-neighborhood panels of the three selected MAGs.
-- [Zenodo 1.0.8](https://doi.org/10.5281/zenodo.24613367) contains the Appendix C figure set, Tables C1–C4 with dissertation worksheet names, and the independent 18-sheet Data C1 workbook. [Collection DOI](https://doi.org/10.5281/zenodo.23192642).
-- [ENA PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) contains all 17 raw runs, including C03 and C18. The primary downstream analysis uses the fixed gene catalogue and 228-MAG reference.
+- [Dissertation V95](dissertation_v95/README.md) reproduces the soil ordination, the models in Table C3B, genome contributions and marker summaries. The environmental models use 11 soil variables, with a six-variable sensitivity analysis. The soil inputs exclude phosphorus assays and derived ratios. Phosphorus acquisition and storage genes remain in the functional analyses.
+- [Zenodo 1.1.0](https://doi.org/10.5281/zenodo.25267223) provides **Tables C1–C4**, the **22-sheet Data C1 workbook** and **MAG_reads.tsv**. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [ENA PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) contains the raw reads for 17 libraries. Abundances use C01 and C04–C17 against a fixed reference of 228 MAGs. Of these genomes, 46 were assembled from C03 or C18.
+- The three-site surface test uses nine libraries from SG, LC and NA. The primary surface soil model also includes C01 (AZ). The NA depth analysis uses eight libraries, including six from complete profiles.
 
-The [code manifest](release_2026-11-05/CODE_MANIFEST.json) identifies the 15-library scripts. The [input manifest](release_2026-11-05/INPUT_MANIFEST.json) describes the frozen matrices and intermediate files required for a full rerun. The published workbooks supply the result tables.
+## Earlier analyses
 
-## Earlier versions
+The [15-library guide](release_2026-11-05/README.md), [code manifest](release_2026-11-05/CODE_MANIFEST.json) and [input manifest](release_2026-11-05/INPUT_MANIFEST.json) document the preceding study workflow and its larger intermediate files. The [V21 figure guide](dissertation_v21/README.md) covers an earlier Figure 22. Use the V95 directory for the corrected soil data and the current genome and marker tables.
 
 The [earlier figure guide](figs.md), `script/figures.py`, and the root `CODE_MANIFEST.json` describe the earlier manuscript snapshot. The [October synchronization tag](https://github.com/Xiuling-Wang/chile-soil-metagenomics/tree/thesis-sync-2026-10-23) and [v49 tag](https://github.com/Xiuling-Wang/chile-soil-metagenomics/tree/v49) retain those code states.
