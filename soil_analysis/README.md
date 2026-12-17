@@ -2,14 +2,14 @@
 
 ## Run from the repository root
 
-Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx` and `MAG_reads.tsv` from [Zenodo 1.1.0](https://doi.org/10.5281/zenodo.25267223). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx`, `Data_C4_NA_complete_pits.xlsx` and `MAG_reads.tsv` from [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, readxl 1.4.5.
 
 ```sh
-SUPP="/path/to/V95_Supplementary_Materials"
-OUT="results_v95_metagenomics"
-Rscript --vanilla dissertation_v95/run.R "$SUPP" "$OUT"
+SUPP="/path/to/supplementary_materials"
+OUT="results_metagenomics"
+Rscript --vanilla soil_analysis/run.R "$SUPP" "$OUT"
 ```
 
 ## Soil models
@@ -32,4 +32,12 @@ Each comparison uses the 11 properties and a six-property subset (pH, conductivi
 1. For each library, divide mapped reads by genome length and scale the sum over all 228 MAGs to 100%. Compute group means from library percentages and rank the genomes within each group. The assembly library and the library with the highest relative abundance are distinct fields. The fixed catalogue includes 46 genomes assembled from C03 or C18.
 2. Use Table C4 for lineages and `MAG_calls` for marker membership. A marker is counted once per genome. For combined sets, all named markers must occur in that genome. The first 17 comparisons use all MAGs as the denominator. The last three use the carrier percentage within the named lineage before averaging across libraries. Outputs include `MAG_percentages.tsv`, `MAG_membership.tsv` and `MAG_comparisons.tsv`.
 3. Reconstruct TMM CPM from the fractional counts and fitted offsets in `Marker_samples`. Calculate the reported means for SG, LC and NA with three surface libraries per site. AZ has one descriptive observation. The marker summaries retain phosphorus acquisition and storage genes such as `pstS`, `phoD` and `ppk1`.
-4. Recalculate the Benjamini–Hochberg adjustment within each of the three complete omnibus KO families in Data C1. The surface, NA depth and complete-pit analyses contain 6,934, 7,704 and 7,500 tests, respectively. The script uses the supplied test statistics and starts after gene quantification and model fitting for these KO analyses.
+4. Recalculate the Benjamini–Hochberg adjustment within each of the three omnibus KO families in Data C2, C3 and C4, respectively. The surface, NA depth and complete-pit analyses contain 6,934, 7,704 and 7,500 tests, respectively. The script uses the supplied test statistics and starts after gene quantification and model fitting for these KO analyses.
+
+## Additional summaries
+
+`P_marker_examples.tsv` lists the calls for `pstS`, `ppk1` and `phoD` in MAG138 and MAG156. `P_marker_lineages.tsv` counts the recovered Actinomycetota and AD3 genomes carrying each marker and both `pstS` and `ppk1`. These are unweighted counts of genomes. The sample-weighted comparisons appear separately in `MAG_comparisons.tsv`.
+
+## Data C1 · Phosphate uptake and storage
+
+For each of 228 MAGs the script checks pstS, ppk1 and phoD against MAG_calls and counts all four Pst components from the annotated ORF counts in MAG_by_sample. P_carrier_abundance.tsv reports seven carrier sets across 15 libraries and six group means. P_top_five_NA.tsv uses the five highest mean abundances in each Nahuelbuta layer. P_marker_lineages.tsv distinguishes the two-marker criterion from the four Pst components together with ppk1.

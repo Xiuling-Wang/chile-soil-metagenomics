@@ -207,8 +207,10 @@ save_table(data.frame(mm[1:3],summ),"Marker_site_means.tsv")
 # Recalculate the BH adjustment across every tested KO in each omnibus analysis.
 labels <- c("Surface_sites","NA_depth","NA_complete_pits")
 nko <- c(6934L,7704L,7500L)
+ko_files <- file.path(args[1], c("Data_C2_Surface_sites.xlsx", "Data_C3_NA_depth.xlsx", "Data_C4_NA_complete_pits.xlsx"))
+stopifnot(all(file.exists(ko_files)))
 stat <- do.call(rbind,lapply(seq_along(labels),function(k) {
-  u <- sheet(labels[k],paste0("A4:G",nko[k]+4L))
+  u <- sheet(labels[k],paste0("A4:G",nko[k]+4L),src=ko_files[k])
   stopifnot(!anyNA(u[[6]]),!anyDuplicated(u[[1]]))
   fdr <- p.adjust(u[[6]],"BH")
   agree(fdr,u[[7]],labels[k])
@@ -216,5 +218,50 @@ stat <- do.call(rbind,lapply(seq_along(labels),function(k) {
 }))
 agree(stat[2:3],sheet("Summary","A3:D6")[2:3],"KO totals")
 save_table(stat,"KO_omnibus.tsv")
+# Distinguish the two illustrated genomes from lineage-wide marker frequencies.
+selected <- c("MAG138","MAG156")
+ii <- match(selected,mag)
+stopifnot(!anyNA(ii),act[ii[1]],ad3[ii[2]])
+example <- data.frame(MAG=selected,lineage=tax[[10]][ii],
+                      pstS=has("pstS")[ii],ppk1=has("ppk1")[ii],phoD=has("phoD")[ii])
+save_table(example,"P_marker_examples.tsv")
+lineages <- list(Actinomycetota=act,AD3=ad3)
+lin <- do.call(rbind,lapply(names(lineages),function(k) {
+  j <- lineages[[k]]
+  data.frame(lineage=k,recovered_MAGs=sum(j),pstS=sum(j & has("pstS")),
+             ppk1=sum(j & has("ppk1")),pstS_and_ppk1=sum(j & pair),
+             phoD=sum(j & has("phoD")))
+}))
+stopifnot(all(lin$recovered_MAGs==sizes[5:6]),all(lin$pstS_and_ppk1==sizes[7:8]),
+          all(lin$phoD==sizes[9:10]))
+# Count each genome once per carrier set. Use read coverage across all MAGs as the denominator.
+pcols <- sheet("MAG_by_sample","AF3:AR231")
+pc <- sheet("MAG_comparisons","A3:X30")[21:27,]
+stopifnot(nrow(pcols)==length(mag),all((pcols[[2]]>0)==has("pstS")),
+          all((pcols[[6]]>0)==has("ppk1")),all((pcols[[7]]>0)==has("phoD")))
+four <- rowSums(as.matrix(pcols[2:5])>0)==4L
+joint <- four & has("ppk1")
+stopifnot(all(as.integer(pair)==pcols[[8]]),all(as.integer(four)==pcols[[9]]),
+          all(as.integer(joint)==pcols[[10]]))
+Psets <- rbind(has("pstS"),has("ppk1"),four,joint,act & joint,ad3 & joint,has("phoD"))
+rownames(Psets) <- pc[[1]]
+amount <- Psets %*% x
+chk <- cbind(group_mean(amount),amount)
+agree(rowSums(Psets),pc[[2]],"phosphate carrier counts")
+agree(chk,pc[3:23],"phosphate carrier percentages")
+save_table(data.frame(set=pc[[1]],n=rowSums(Psets),chk,check.names=FALSE),
+           "P_carrier_abundance.tsv")
+lin$all_four_Pst <- vapply(lineages,function(z)sum(z & four),integer(1))
+lin$all_four_Pst_and_ppk1 <- vapply(lineages,function(z)sum(z & joint),integer(1))
+save_table(lin,"P_marker_lineages.tsv")
+ii4 <- match(c("NA-S","NA-M","NA-D"),groups)
+top <- data.frame(layer=groups[ii4],both=colSums(ranks[,ii4]<=5 & pair),
+                  all_five=colSums(ranks[,ii4]<=5 & joint))
+stopifnot(sum(pair)==132L,sum(joint)==112L,sum(ad3 & joint)==47L)
+ref5 <- as.data.frame(read_excel(dat,sheet="Summary",range="A37:C40"))
+agree(top[2:3],ref5[2:3],"NA top-five phosphate traits")
+save_table(top,"P_top_five_NA.tsv")
+message("Matched 147 additional carrier percentages and the NA top-five counts.")
+
 writeLines(capture.output(sessionInfo()),file.path(out,"session.txt"))
 message("Matched all 228 marker summaries and 22,138 omnibus KO adjustments.")
