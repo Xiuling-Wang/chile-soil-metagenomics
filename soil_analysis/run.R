@@ -126,7 +126,7 @@ tax <- sheet("Table C4","A3:Q231",tab)
 mg <- sheet("MAG_by_sample","A3:AE231")
 mc <- sheet("MAG_comparisons","A3:X23")
 calls <- sheet("MAG_calls","A3:L2266")
-reads <- read.delim(file.path(args[1],"MAG_reads.tsv"),check.names=FALSE)
+reads <- sheet("MAG_reads","A3:Q231")
 mag <- reads[[1]]
 stopifnot(!anyDuplicated(mag),length(mag)==228L,identical(names(reads)[3:17],id),
           identical(mag,tax[[1]]),identical(mag,mg[[1]]),identical(as.numeric(reads[[2]]),tax[[4]]),

@@ -4,7 +4,7 @@ here=dirname(normalizePath(sub("^--file=","",grep("^--file=",commandArgs(),value
 suppressPackageStartupMessages({library(ggplot2);library(ggtree);library(dplyr);library(grid)})
 tree=ape::ladderize(ape::read.tree(file.path(here,'inputs/bacteria.nwk')))
 meta=readxl::read_excel(file.path(args[1],"Tables_C1-C4_Metagenomics.xlsx"),sheet='Table C4',skip=2)
-cts=read.delim(file.path(args[1],"MAG_reads.tsv"),check.names=FALSE)
+cts=as.data.frame(readxl::read_excel(file.path(args[1],"Data_C1_Metagenomics.xlsx"),sheet="MAG_reads",range="A3:Q231"))
 x=as.matrix(cts[,-c(1,2)])/cts[[2]]
 mm=log10(rowMeans(sweep(x,2,colSums(x),'/'))*1000+.001)
 names(mm)=cts$MAG
