@@ -5,7 +5,7 @@ Code for **“Regional differentiation and genomic context of microbial resource
 ## Soil analyses · Chapter 4
 
 - [Soil analysis code](soil_analysis/README.md) reproduces the soil ordination, the models in Table C3B, genome contributions and marker summaries. The environmental models use 11 soil variables, with a six-variable sensitivity analysis. The soil inputs exclude phosphorus assays and derived ratios. Phosphorus acquisition and storage genes remain in the functional analyses.
-- [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667) provides **Tables C1–C4**, **Data C1–C4** and **MAG_reads.tsv**. Data C1 includes phosphate uptake and storage co-occurrence, gene annotations and carrier abundances. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469) provides **Tables C1–C4**, **Data C1–C4** and **MAG_reads.tsv**. Data C1 includes phosphate uptake and storage co-occurrence, gene annotations and carrier abundances. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
 - [ENA PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) contains the raw reads for 17 libraries. Abundances use C01 and C04–C17 against a fixed reference of 228 MAGs. Of these genomes, 46 were assembled from C03 or C18.
 - The three-site surface test uses nine libraries from SG, LC and NA. The primary surface soil model also includes C01 (AZ). The NA depth analysis uses eight libraries, including six from complete profiles.
 
@@ -14,3 +14,7 @@ Code for **“Regional differentiation and genomic context of microbial resource
 The [15-library guide](release_2026-11-05/README.md), [code manifest](release_2026-11-05/CODE_MANIFEST.json) and [input manifest](release_2026-11-05/INPUT_MANIFEST.json) document the preceding study workflow and its larger intermediate files. The [figure guide](dissertation_v21/README.md) covers an earlier Figure 22. Use the soil analysis directory for the corrected soil data and the current genome and marker tables.
 
 The [earlier figure guide](figs.md), `script/figures.py`, and the root `CODE_MANIFEST.json` describe the earlier manuscript snapshot. The [October synchronization tag](https://github.com/Xiuling-Wang/chile-soil-metagenomics/tree/thesis-sync-2026-10-23) and [v49 tag](https://github.com/Xiuling-Wang/chile-soil-metagenomics/tree/v49) retain those code states.
+
+## Supporting measurements
+
+Library mapping percentages (Figure C3) and the labelled bacterial phylogeny (Figure C2A). See [reproduction instructions](soil_analysis/README.md#supporting-measurements).

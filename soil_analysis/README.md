@@ -2,7 +2,7 @@
 
 ## Run from the repository root
 
-Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx`, `Data_C4_NA_complete_pits.xlsx` and `MAG_reads.tsv` from [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx`, `Data_C4_NA_complete_pits.xlsx` and `MAG_reads.tsv` from [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, readxl 1.4.5.
 
@@ -41,3 +41,14 @@ Each comparison uses the 11 properties and a six-property subset (pH, conductivi
 ## Data C1 · Phosphate uptake and storage
 
 For each of 228 MAGs the script checks pstS, ppk1 and phoD against MAG_calls and counts all four Pst components from the annotated ORF counts in MAG_by_sample. P_carrier_abundance.tsv reports seven carrier sets across 15 libraries and six group means. P_top_five_NA.tsv uses the five highest mean abundances in each Nahuelbuta layer. P_marker_lineages.tsv distinguishes the two-marker criterion from the four Pst components together with ppk1.
+
+## Supporting measurements
+
+The mapped fraction uses SAMtools reads_mapped divided by raw_total_sequences in inputs/mapping_counts.tsv. Per-genome relative abundances use MAG_reads.tsv and genome lengths. For Figure C2A, use the supplied bacterial tree, Table C4 and MAG_reads.tsv with ape, dplyr, ggplot2, ggtree, ggnewscale, grid, ragg, RColorBrewer and readxl. The plot identifies MAG166 as the sister of MAG122.
+
+Run with Python 3.9 or later from the repository root. The script writes TSV files in the output directory.
+
+```sh
+python3 soil_analysis/support.py "$OUT"
+Rscript --vanilla soil_analysis/figure_C2A.R "$SUPP" "$OUT"
+```
