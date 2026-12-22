@@ -1,0 +1,22 @@
+sequence_id	source	reference_class	accession	MAG	gene_id	organism	Domain	phylum	class	scaffold	start	end	strand	length_aa	pfam_hits	uniprot_url
+QUERY_MAG005	local_MAG	Local archaeal K10944		MAG005	MAG005_MAG005_128_2	MAG005	Archaea	Thermoproteota	Nitrososphaeria	MAG005_128	467	1117	-1	216	Archaeal ammonia monooxygenase subunit A (AmoA) [PF12942.11]	
+QUERY_MAG048	local_MAG	Local bacterial K10944		MAG048	MAG048_MAG048_311_5	MAG048	Bacteria	Dormibacterota	Dormibacteria	MAG048_311	3594	4139	-1	181	Ammonia monooxygenase [PF02461.20]	
+QUERY_MAG070	local_MAG	Local archaeal K10944		MAG070	MAG070_MAG070_38_6	MAG070	Archaea	Thermoproteota	Nitrososphaeria	MAG070_38	4706	5356	-1	216	Archaeal ammonia monooxygenase subunit A (AmoA) [PF12942.11]	
+QUERY_MAG071	local_MAG	Local bacterial K10944		MAG071	MAG071_MAG071_47_19	MAG071	Bacteria	Actinomycetota	Acidimicrobiia	MAG071_47	15762	16550	1	262	Ammonia monooxygenase [PF02461.20]	
+QUERY_MAG090	local_MAG	Local bacterial K10944		MAG090	MAG090_MAG090_22_17	MAG090	Bacteria	Actinomycetota	Acidimicrobiia	MAG090_22	10128	10913	1	261	Ammonia monooxygenase [PF02461.20]	
+REF_Archaeal_AmoA_A0A060HNG6	UniProt	Archaeal AmoA	A0A060HNG6			Nitrososphaera viennensis EN76	Archaea							216		https://www.uniprot.org/uniprotkb/A0A060HNG6/entry
+REF_Archaeal_AmoA_D9J260	UniProt	Archaeal AmoA	D9J260			Nitrosopumilus maritimus	Archaea							214		https://www.uniprot.org/uniprotkb/D9J260/entry
+REF_Archaeal_AmoA_A0A128A5A7	UniProt	Archaeal AmoA	A0A128A5A7			Nitrosotalea devaniterrae	Archaea							216		https://www.uniprot.org/uniprotkb/A0A128A5A7/entry
+REF_Archaeal_AmoA_A0A2I7UGI1	UniProt	Archaeal AmoA	A0A2I7UGI1			Candidatus Nitrosocaldus cavascurensis	Archaea							217		https://www.uniprot.org/uniprotkb/A0A2I7UGI1/entry
+REF_Archaeal_AmoA_A0RUM1	UniProt	Archaeal AmoA	A0RUM1			Cenarchaeum symbiosum (strain A)	Archaea							221		https://www.uniprot.org/uniprotkb/A0RUM1/entry
+REF_Archaeal_AmoA_A0A484I9U7	UniProt	Archaeal AmoA	A0A484I9U7			Candidatus Nitrosocosmicus franklandianus	Archaea							216		https://www.uniprot.org/uniprotkb/A0A484I9U7/entry
+REF_Bacterial_AmoA_Q04507	UniProt	Bacterial AmoA	Q04507			Nitrosomonas europaea (strain ATCC 19718 / CIP 103999 / KCTC 2705 / NBRC 14298)	Bacteria							276		https://www.uniprot.org/uniprotkb/Q04507/entry
+REF_Bacterial_AmoA_A0ABY0TP63	UniProt	Bacterial AmoA	A0ABY0TP63			Nitrosospira multiformis	Bacteria							274		https://www.uniprot.org/uniprotkb/A0ABY0TP63/entry
+REF_Bacterial_AmoA_O06643	UniProt	Bacterial AmoA	O06643			Nitrosococcus oceani	Bacteria							247		https://www.uniprot.org/uniprotkb/O06643/entry
+REF_Bacterial_AmoA_A0A0S4KUL9	UniProt	Bacterial AmoA	A0A0S4KUL9			Candidatus Nitrospira inopinata	Bacteria							281		https://www.uniprot.org/uniprotkb/A0A0S4KUL9/entry
+REF_PmoA_Q607G3	UniProt	PmoA	Q607G3			Methylococcus capsulatus (strain ATCC 33009 / NCIMB 11132 / Bath)	Bacteria							247		https://www.uniprot.org/uniprotkb/Q607G3/entry
+REF_PmoA_A0A2D2D011	UniProt	PmoA	A0A2D2D011			Methylosinus trichosporium (strain ATCC 35070 / NCIMB 11131 / ACM 3311 / UNIQEM 75 / OB3b)	Bacteria							252		https://www.uniprot.org/uniprotkb/A0A2D2D011/entry
+REF_PmoA_A0A6B8M6X5	UniProt	PmoA	A0A6B8M6X5			Methylocystis parvus	Bacteria							252		https://www.uniprot.org/uniprotkb/A0A6B8M6X5/entry
+REF_PmoA_H8GGF9	UniProt	PmoA	H8GGF9			Methylomicrobium album BG8	Bacteria							247		https://www.uniprot.org/uniprotkb/H8GGF9/entry
+REF_PmoA_A0ABX7PW28	UniProt	PmoA	A0ABX7PW28			Candidatus Methylacidiphilum infernorum	Bacteria							245		https://www.uniprot.org/uniprotkb/A0ABX7PW28/entry
+REF_PmoA_A0ABN8X5P2	UniProt	PmoA	A0ABN8X5P2			Methylocaldum szegediense	Bacteria							247		https://www.uniprot.org/uniprotkb/A0ABN8X5P2/entry

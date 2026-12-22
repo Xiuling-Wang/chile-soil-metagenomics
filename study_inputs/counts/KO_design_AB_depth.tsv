@@ -1,0 +1,9 @@
+sample_id	(Intercept)	pitNB2	pitNB3	group20_40cm	group60_80cm
+"C10"	1	0	0	0	0
+"C11"	1	1	0	0	0
+"C12"	1	0	1	0	0
+"C13"	1	0	0	1	0
+"C14"	1	1	0	1	0
+"C15"	1	0	1	1	0
+"C16"	1	0	0	0	1
+"C17"	1	1	0	0	1
