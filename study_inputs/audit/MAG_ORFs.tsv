@@ -1,0 +1,229 @@
+MAG	phylum	assembly_library	total_ORFs
+MAG001	Actinomycetota	C01	2617
+MAG002	Actinomycetota	C01	2625
+MAG003	Actinomycetota	C01	1557
+MAG004	Actinomycetota	C01	3027
+MAG005	Thermoproteota	C01	1796
+MAG006	Actinomycetota	C01	1715
+MAG007	Actinomycetota	C01	2406
+MAG008	Actinomycetota	C01	2363
+MAG009	Actinomycetota	C18	2509
+MAG010	Actinomycetota	C01	3362
+MAG011	Actinomycetota	C01	2558
+MAG012	Actinomycetota	C18	2280
+MAG013	Chloroflexota	C01	3844
+MAG014	Actinomycetota	C01	2788
+MAG015	Actinomycetota	C18	2258
+MAG016	Actinomycetota	C01	3666
+MAG017	Actinomycetota	C01	2308
+MAG018	Actinomycetota	C01	2979
+MAG019	Gemmatimonadota	C01	2904
+MAG020	Actinomycetota	C01	2211
+MAG021	Actinomycetota	C03	2804
+MAG022	Dormibacterota (AD3)	C03	2877
+MAG023	Dormibacterota (AD3)	C03	3100
+MAG024	Actinomycetota	C03	2815
+MAG025	Chloroflexota	C03	2624
+MAG026	Dormibacterota (AD3)	C03	2976
+MAG027	Dormibacterota (AD3)	C03	2910
+MAG028	Pseudomonadota	C03	3537
+MAG029	Dormibacterota (AD3)	C03	2471
+MAG030	Acidobacteriota	C03	2523
+MAG031	Dormibacterota (AD3)	C03	3074
+MAG032	Actinomycetota	C03	2648
+MAG033	Dormibacterota (AD3)	C03	2827
+MAG034	Dormibacterota (AD3)	C03	2193
+MAG035	Dormibacterota (AD3)	C03	2765
+MAG036	Gemmatimonadota	C03	2912
+MAG037	Dormibacterota (AD3)	C03	3245
+MAG038	Actinomycetota	C03	2074
+MAG039	Actinomycetota	C03	3626
+MAG040	Actinomycetota	C03	2652
+MAG041	Actinomycetota	C03	3898
+MAG042	Actinomycetota	C03	3764
+MAG043	Dormibacterota (AD3)	C13	2775
+MAG044	Dormibacterota (AD3)	C03	2906
+MAG045	Actinomycetota	C03	2552
+MAG046	Dormibacterota (AD3)	C03	2892
+MAG047	Actinomycetota	C15	3052
+MAG048	Dormibacterota (AD3)	C03	3300
+MAG049	Acidobacteriota	C03	3297
+MAG050	Dormibacterota (AD3)	C16	3139
+MAG051	Dormibacterota (AD3)	C13	2359
+MAG052	Myxococcota	C03	2713
+MAG053	Gemmatimonadota	C03	2883
+MAG054	Dormibacterota (AD3)	C03	1556
+MAG055	Dormibacterota (AD3)	C03	3312
+MAG056	Actinomycetota	C03	5141
+MAG057	Actinomycetota	C03	4217
+MAG058	Actinomycetota	C04	3371
+MAG059	Pseudomonadota	C04	3237
+MAG060	Actinomycetota	C04	2809
+MAG061	Actinomycetota	C04	3631
+MAG062	Actinomycetota	C04	2434
+MAG063	Actinomycetota	C04	2171
+MAG064	Actinomycetota	C04	2286
+MAG065	Acidobacteriota	C04	4204
+MAG066	Actinomycetota	C04	2819
+MAG067	Acidobacteriota	C04	4117
+MAG068	Pseudomonadota	C04	1961
+MAG069	Actinomycetota	C04	2512
+MAG070	Thermoproteota	C04	2337
+MAG071	Actinomycetota	C04	4173
+MAG072	Actinomycetota	C04	3369
+MAG073	Chloroflexota	C04	4617
+MAG074	Actinomycetota	C05	1289
+MAG075	Actinomycetota	C05	1756
+MAG076	Verrucomicrobiota	C05	3379
+MAG077	Acidobacteriota	C05	4735
+MAG078	Actinomycetota	C05	4915
+MAG079	Actinomycetota	C05	5305
+MAG080	Actinomycetota	C06	2604
+MAG081	Actinomycetota	C06	1988
+MAG082	Pseudomonadota	C06	3223
+MAG083	Actinomycetota	C06	2202
+MAG084	Acidobacteriota	C06	4275
+MAG085	Actinomycetota	C06	2342
+MAG086	Actinomycetota	C06	2746
+MAG087	Acidobacteriota	C07	4513
+MAG088	Pseudomonadota	C07	1973
+MAG089	Pseudomonadota	C07	3307
+MAG090	Actinomycetota	C07	4637
+MAG091	Actinomycetota	C07	2506
+MAG092	Actinomycetota	C07	3460
+MAG093	Actinomycetota	C07	3008
+MAG094	Actinomycetota	C07	3270
+MAG095	Actinomycetota	C07	2944
+MAG096	Actinomycetota	C07	2092
+MAG097	Actinomycetota	C07	2821
+MAG098	Gemmatimonadota	C08	2322
+MAG099	Actinomycetota	C08	1812
+MAG100	Actinomycetota	C08	2961
+MAG101	Actinomycetota	C08	2699
+MAG102	Actinomycetota	C08	3577
+MAG103	Actinomycetota	C08	2879
+MAG104	Gemmatimonadota	C09	2721
+MAG105	Gemmatimonadota	C09	2719
+MAG106	Actinomycetota	C09	3137
+MAG107	Actinomycetota	C11	2312
+MAG108	Actinomycetota	C11	3150
+MAG109	Dormibacterota (AD3)	C11	2661
+MAG110	Pseudomonadota	C11	3311
+MAG111	Actinomycetota	C11	2833
+MAG112	Actinomycetota	C11	2529
+MAG113	Actinomycetota	C11	4748
+MAG114	Actinomycetota	C11	3637
+MAG115	Actinomycetota	C11	3362
+MAG116	Actinomycetota	C12	4249
+MAG117	Actinomycetota	C11	3762
+MAG118	Patescibacteria	C11	1205
+MAG119	Actinomycetota	C11	3399
+MAG120	Gemmatimonadota	C15	2694
+MAG121	Thermoplasmatota	C15	1757
+MAG122	Pseudomonadota	C12	6326
+MAG123	Pseudomonadota	C17	6122
+MAG124	CSP1-3	C12	1418
+MAG125	Dormibacterota (AD3)	C12	3900
+MAG126	Chloroflexota	C12	3068
+MAG127	Pseudomonadota	C12	5451
+MAG128	Chloroflexota	C12	2216
+MAG129	Pseudomonadota	C15	3435
+MAG130	Actinomycetota	C12	3171
+MAG131	Pseudomonadota	C12	4871
+MAG132	Dormibacterota (AD3)	C12	2448
+MAG133	Patescibacteria	C12	1310
+MAG134	Dormibacterota (AD3)	C15	2522
+MAG135	Actinomycetota	C12	3142
+MAG136	Dormibacterota (AD3)	C12	2036
+MAG137	Dormibacterota (AD3)	C14	2812
+MAG138	Actinomycetota	C12	7497
+MAG139	Pseudomonadota	C12	4636
+MAG140	Actinomycetota	C12	4927
+MAG141	Nitrospirota	C15	2220
+MAG142	Dormibacterota (AD3)	C13	2991
+MAG143	Actinomycetota	C17	3795
+MAG144	Dormibacterota (AD3)	C17	2584
+MAG145	Dormibacterota (AD3)	C13	2674
+MAG146	Dormibacterota (AD3)	C17	3462
+MAG147	Gemmatimonadota	C13	3404
+MAG148	Acidobacteriota	C13	3641
+MAG149	Thermoproteota	C13	1567
+MAG150	Thermoproteota	C13	2076
+MAG151	Actinomycetota	C13	4262
+MAG152	Acidobacteriota	C13	2435
+MAG153	Dormibacterota (AD3)	C15	3843
+MAG154	Dormibacterota (AD3)	C13	3161
+MAG155	CSP1-3	C17	2433
+MAG156	Dormibacterota (AD3)	C13	2924
+MAG157	Dormibacterota (AD3)	C16	3006
+MAG158	Dormibacterota (AD3)	C17	3163
+MAG159	Dormibacterota (AD3)	C15	2667
+MAG160	Gemmatimonadota	C16	2896
+MAG161	Dormibacterota (AD3)	C13	2982
+MAG162	Gemmatimonadota	C13	1997
+MAG163	Dormibacterota (AD3)	C13	3173
+MAG164	Dormibacterota (AD3)	C13	2783
+MAG165	Dormibacterota (AD3)	C13	2707
+MAG166	Pseudomonadota	C14	7379
+MAG167	Dormibacterota (AD3)	C14	2840
+MAG168	Dormibacterota (AD3)	C14	2632
+MAG169	Dormibacterota (AD3)	C15	2248
+MAG170	Dormibacterota (AD3)	C16	2924
+MAG171	Myxococcota	C15	4097
+MAG172	Acidobacteriota	C15	4038
+MAG173	Dormibacterota (AD3)	C15	2786
+MAG174	Acidobacteriota	C15	2630
+MAG175	Thermoproteota	C15	1430
+MAG176	Myxococcota	C15	3854
+MAG177	Gemmatimonadota	C15	2670
+MAG178	Chloroflexota	C15	2906
+MAG179	Dormibacterota (AD3)	C16	2361
+MAG180	Gemmatimonadota	C15	3223
+MAG181	Dormibacterota (AD3)	C15	3235
+MAG182	Dormibacterota (AD3)	C16	2628
+MAG183	Thermoproteota	C15	1749
+MAG184	Myxococcota	C15	3808
+MAG185	Dormibacterota (AD3)	C15	2363
+MAG186	Acidobacteriota	C16	3221
+MAG187	Dormibacterota (AD3)	C15	2184
+MAG188	Actinomycetota	C15	2663
+MAG189	Dormibacterota (AD3)	C15	2556
+MAG190	Acidobacteriota	C15	2856
+MAG191	Gemmatimonadota	C15	3067
+MAG192	Gemmatimonadota	C15	1933
+MAG193	Dormibacterota (AD3)	C16	2919
+MAG194	Chloroflexota	C16	2129
+MAG195	Chloroflexota	C16	2942
+MAG196	Actinomycetota	C16	3471
+MAG197	Actinomycetota	C16	5126
+MAG198	Dormibacterota (AD3)	C16	2822
+MAG199	Dormibacterota (AD3)	C16	3138
+MAG200	Dormibacterota (AD3)	C16	2932
+MAG201	Actinomycetota	C16	2864
+MAG202	Dormibacterota (AD3)	C17	2763
+MAG203	Actinomycetota	C17	2665
+MAG204	Chloroflexota	C17	2277
+MAG205	Actinomycetota	C17	2973
+MAG206	Actinomycetota	C17	3762
+MAG207	Dormibacterota (AD3)	C17	3110
+MAG208	Dormibacterota (AD3)	C17	3236
+MAG209	Dormibacterota (AD3)	C17	4178
+MAG210	Actinomycetota	C17	3024
+MAG211	Acidobacteriota	C17	3035
+MAG212	Dormibacterota (AD3)	C17	2733
+MAG213	Dormibacterota (AD3)	C17	3092
+MAG214	Dormibacterota (AD3)	C17	2978
+MAG215	Dormibacterota (AD3)	C17	2953
+MAG216	Actinomycetota	C17	3846
+MAG217	Dormibacterota (AD3)	C17	2476
+MAG218	Actinomycetota	C17	3385
+MAG219	Actinomycetota	C18	3890
+MAG220	Actinomycetota	C18	2996
+MAG221	Actinomycetota	C18	1630
+MAG222	Actinomycetota	C18	2298
+MAG223	Actinomycetota	C18	2332
+MAG224	Chloroflexota	C18	2113
+MAG225	Actinomycetota	C18	1801
+MAG226	Actinomycetota	C18	3127
+MAG227	Actinomycetota	C18	3828
+MAG228	Actinomycetota	C18	2559

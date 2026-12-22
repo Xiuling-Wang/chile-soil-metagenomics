@@ -4,6 +4,8 @@ Code for **“Regional differentiation and genomic context of microbial resource
 
 ## Journal article
 
+[Rebuild Tables S2B and S3A, audit marker assignments and inspect the sensitivity analyses](study_inputs/README.md#rebuild-the-reported-results). [Validation tables for the article and Chapter 4](study_inputs/audit/results/) include the original and alternative normalisations, measured-only soil models, genome subsets and Fig. 5B source values.
+
 [Start here for the public analysis inputs and reproduction instructions](study_inputs/README.md). The package includes the 15-library count matrices, model-specific TMM offsets and designs, fixed 228-genome reference, protein alignments and figure source data. The [raw reads](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) and [analysis workbooks](https://zenodo.org/records/25438294) can be downloaded without signing in.
 
 ## Soil analyses · Chapter 4

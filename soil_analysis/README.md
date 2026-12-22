@@ -1,5 +1,7 @@
 # Chapter 4 · Soil gradients, resource-use genes and genome contributions
 
+The [current validation guide](../study_inputs/README.md) covers the additional soil, KO and carrier sensitivity analyses.
+
 ## Run from the repository root
 
 Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx` and `Data_C4_NA_complete_pits.xlsx` from [Zenodo 1.1.4](https://doi.org/10.5281/zenodo.25438294). `SUPP` must point to the folder containing the downloaded files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.

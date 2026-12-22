@@ -1,0 +1,7 @@
+model	reference	tested	significant	shared	min_FDR
+AB_depth	control	7704	2229	2229	0.00133577004612772
+AB_depth	KOref	7704	1476	973	0.015278800137315
+AB_complete_depth	control	7500	1219	1219	0.00177051525307499
+AB_complete_depth	KOref	7500	0	0	0.0520026821227853
+A_surface	control	6934	923	923	5.32698280017014e-05
+A_surface	KOref	6934	1505	850	5.13299244600548e-05

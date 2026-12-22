@@ -1,0 +1,632 @@
+MAG	GeneName	KO	gene	Description
+MAG042	MAG042_MAG042_11_89	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG042	MAG042_MAG042_11_92	K02038	pstA	phosphate transport system permease protein
+MAG042	MAG042_MAG042_11_93	K02037	pstC	phosphate transport system permease protein
+MAG042	MAG042_MAG042_22_19	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG042	MAG042_MAG042_22_20	K02038	pstA	phosphate transport system permease protein
+MAG042	MAG042_MAG042_22_21	K02037	pstC	phosphate transport system permease protein
+MAG042	MAG042_MAG042_4_107	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG042	MAG042_MAG042_4_108	K02038	pstA	phosphate transport system permease protein
+MAG042	MAG042_MAG042_4_109	K02037	pstC	phosphate transport system permease protein
+MAG034	MAG034_MAG034_103_2	K02038	pstA	phosphate transport system permease protein
+MAG034	MAG034_MAG034_178_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG004	MAG004_MAG004_15_25	K02037	pstC	phosphate transport system permease protein
+MAG004	MAG004_MAG004_15_26	K02038	pstA	phosphate transport system permease protein
+MAG004	MAG004_MAG004_15_27	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG188	MAG188_MAG188_276_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG216	MAG216_MAG216_1_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG216	MAG216_MAG216_1_2	K02038	pstA	phosphate transport system permease protein
+MAG216	MAG216_MAG216_1_3	K02037	pstC	phosphate transport system permease protein
+MAG216	MAG216_MAG216_81_16	K02037	pstC	phosphate transport system permease protein
+MAG216	MAG216_MAG216_81_17	K02038	pstA	phosphate transport system permease protein
+MAG216	MAG216_MAG216_81_18	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG023	MAG023_MAG023_48_3	K02038	pstA	phosphate transport system permease protein
+MAG023	MAG023_MAG023_48_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG023	MAG023_MAG023_65_4	K02037	pstC	phosphate transport system permease protein
+MAG023	MAG023_MAG023_65_5	K02038	pstA	phosphate transport system permease protein
+MAG023	MAG023_MAG023_65_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG146	MAG146_MAG146_162_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG146	MAG146_MAG146_162_8	K02037	pstC	phosphate transport system permease protein
+MAG146	MAG146_MAG146_162_9	K02038	pstA	phosphate transport system permease protein
+MAG124	MAG124_MAG124_5_8	K02037	pstC	phosphate transport system permease protein
+MAG124	MAG124_MAG124_5_9	K02037	pstC	phosphate transport system permease protein
+MAG124	MAG124_MAG124_5_10	K02038	pstA	phosphate transport system permease protein
+MAG124	MAG124_MAG124_5_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG210	MAG210_MAG210_154_3	K02037	pstC	phosphate transport system permease protein
+MAG210	MAG210_MAG210_154_4	K02038	pstA	phosphate transport system permease protein
+MAG210	MAG210_MAG210_154_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG210	MAG210_MAG210_71_4	K02037	pstC	phosphate transport system permease protein
+MAG210	MAG210_MAG210_71_5	K02038	pstA	phosphate transport system permease protein
+MAG210	MAG210_MAG210_71_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG040	MAG040_MAG040_32_12	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG040	MAG040_MAG040_35_4	K02037	pstC	phosphate transport system permease protein
+MAG040	MAG040_MAG040_35_5	K02038	pstA	phosphate transport system permease protein
+MAG040	MAG040_MAG040_35_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG151	MAG151_MAG151_13_9	K02037	pstC	phosphate transport system permease protein
+MAG151	MAG151_MAG151_13_10	K02038	pstA	phosphate transport system permease protein
+MAG151	MAG151_MAG151_13_16	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG151	MAG151_MAG151_23_18	K02037	pstC	phosphate transport system permease protein
+MAG151	MAG151_MAG151_23_19	K02038	pstA	phosphate transport system permease protein
+MAG151	MAG151_MAG151_23_20	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG151	MAG151_MAG151_23_27	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG091	MAG091_MAG091_241_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG091	MAG091_MAG091_241_4	K02038	pstA	phosphate transport system permease protein
+MAG091	MAG091_MAG091_241_5	K02037	pstC	phosphate transport system permease protein
+MAG091	MAG091_MAG091_64_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG087	MAG087_MAG087_165_7	K02037	pstC	phosphate transport system permease protein
+MAG087	MAG087_MAG087_165_8	K02037	pstC	phosphate transport system permease protein
+MAG087	MAG087_MAG087_165_9	K02037	pstC	phosphate transport system permease protein
+MAG087	MAG087_MAG087_165_10	K02038	pstA	phosphate transport system permease protein
+MAG087	MAG087_MAG087_165_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG041	MAG041_MAG041_232_1	K02037	pstC	phosphate transport system permease protein
+MAG041	MAG041_MAG041_232_2	K02038	pstA	phosphate transport system permease protein
+MAG041	MAG041_MAG041_232_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG041	MAG041_MAG041_413_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG041	MAG041_MAG041_413_3	K02038	pstA	phosphate transport system permease protein
+MAG041	MAG041_MAG041_413_4	K02037	pstC	phosphate transport system permease protein
+MAG172	MAG172_MAG172_14_8	K02037	pstC	phosphate transport system permease protein
+MAG172	MAG172_MAG172_14_9	K02038	pstA	phosphate transport system permease protein
+MAG172	MAG172_MAG172_14_19	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG180	MAG180_MAG180_2_36	K02037	pstC	phosphate transport system permease protein
+MAG180	MAG180_MAG180_2_37	K02037	pstC	phosphate transport system permease protein
+MAG180	MAG180_MAG180_2_38	K02038	pstA	phosphate transport system permease protein
+MAG180	MAG180_MAG180_2_39	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG180	MAG180_MAG180_2_40	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG067	MAG067_MAG067_92_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG067	MAG067_MAG067_92_6	K02038	pstA	phosphate transport system permease protein
+MAG067	MAG067_MAG067_92_7	K02037	pstC	phosphate transport system permease protein
+MAG067	MAG067_MAG067_92_8	K02037	pstC	phosphate transport system permease protein
+MAG099	MAG099_MAG099_279_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG099	MAG099_MAG099_279_4	K02038	pstA	phosphate transport system permease protein
+MAG099	MAG099_MAG099_38_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG099	MAG099_MAG099_92_4	K02038	pstA	phosphate transport system permease protein
+MAG099	MAG099_MAG099_92_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG019	MAG019_MAG019_28_8	K02037	pstC	phosphate transport system permease protein
+MAG019	MAG019_MAG019_28_9	K02038	pstA	phosphate transport system permease protein
+MAG019	MAG019_MAG019_28_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG182	MAG182_MAG182_1_61	K02038	pstA	phosphate transport system permease protein
+MAG182	MAG182_MAG182_1_62	K02037	pstC	phosphate transport system permease protein
+MAG182	MAG182_MAG182_196_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG195	MAG195_MAG195_46_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG195	MAG195_MAG195_46_8	K02038	pstA	phosphate transport system permease protein
+MAG195	MAG195_MAG195_46_9	K02037	pstC	phosphate transport system permease protein
+MAG113	MAG113_MAG113_202_2	K02037	pstC	phosphate transport system permease protein
+MAG113	MAG113_MAG113_202_3	K02038	pstA	phosphate transport system permease protein
+MAG113	MAG113_MAG113_202_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG226	MAG226_MAG226_11_2	K02037	pstC	phosphate transport system permease protein
+MAG226	MAG226_MAG226_11_3	K02038	pstA	phosphate transport system permease protein
+MAG226	MAG226_MAG226_11_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG189	MAG189_MAG189_103_9	K02038	pstA	phosphate transport system permease protein
+MAG189	MAG189_MAG189_103_10	K02037	pstC	phosphate transport system permease protein
+MAG191	MAG191_MAG191_145_2	K02037	pstC	phosphate transport system permease protein
+MAG191	MAG191_MAG191_145_3	K02038	pstA	phosphate transport system permease protein
+MAG191	MAG191_MAG191_145_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG191	MAG191_MAG191_145_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG193	MAG193_MAG193_8_28	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG193	MAG193_MAG193_8_29	K02038	pstA	phosphate transport system permease protein
+MAG193	MAG193_MAG193_8_30	K02037	pstC	phosphate transport system permease protein
+MAG193	MAG193_MAG193_8_33	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG014	MAG014_MAG014_22_18	K02037	pstC	phosphate transport system permease protein
+MAG014	MAG014_MAG014_22_19	K02038	pstA	phosphate transport system permease protein
+MAG014	MAG014_MAG014_22_20	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG010	MAG010_MAG010_94_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG010	MAG010_MAG010_94_8	K02038	pstA	phosphate transport system permease protein
+MAG010	MAG010_MAG010_94_9	K02037	pstC	phosphate transport system permease protein
+MAG158	MAG158_MAG158_13_36	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG158	MAG158_MAG158_13_39	K02037	pstC	phosphate transport system permease protein
+MAG158	MAG158_MAG158_13_40	K02038	pstA	phosphate transport system permease protein
+MAG054	MAG054_MAG054_88_2	K02037	pstC	phosphate transport system permease protein
+MAG039	MAG039_MAG039_21_22	K02037	pstC	phosphate transport system permease protein
+MAG039	MAG039_MAG039_21_23	K02038	pstA	phosphate transport system permease protein
+MAG039	MAG039_MAG039_21_24	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG039	MAG039_MAG039_6_9	K02037	pstC	phosphate transport system permease protein
+MAG039	MAG039_MAG039_6_10	K02038	pstA	phosphate transport system permease protein
+MAG039	MAG039_MAG039_6_12	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG020	MAG020_MAG020_49_5	K02037	pstC	phosphate transport system permease protein
+MAG020	MAG020_MAG020_49_6	K02038	pstA	phosphate transport system permease protein
+MAG020	MAG020_MAG020_49_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG048	MAG048_MAG048_129_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG048	MAG048_MAG048_407_2	K02037	pstC	phosphate transport system permease protein
+MAG048	MAG048_MAG048_407_3	K02038	pstA	phosphate transport system permease protein
+MAG190	MAG190_MAG190_59_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG190	MAG190_MAG190_59_4	K02038	pstA	phosphate transport system permease protein
+MAG190	MAG190_MAG190_59_5	K02037	pstC	phosphate transport system permease protein
+MAG190	MAG190_MAG190_59_6	K02037	pstC	phosphate transport system permease protein
+MAG190	MAG190_MAG190_59_7	K02037	pstC	phosphate transport system permease protein
+MAG065	MAG065_MAG065_7_14	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG065	MAG065_MAG065_7_15	K02038	pstA	phosphate transport system permease protein
+MAG065	MAG065_MAG065_7_16	K02037	pstC	phosphate transport system permease protein
+MAG065	MAG065_MAG065_7_17	K02037	pstC	phosphate transport system permease protein
+MAG119	MAG119_MAG119_364_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG119	MAG119_MAG119_84_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG119	MAG119_MAG119_84_5	K02038	pstA	phosphate transport system permease protein
+MAG119	MAG119_MAG119_84_6	K02037	pstC	phosphate transport system permease protein
+MAG177	MAG177_MAG177_123_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG177	MAG177_MAG177_123_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG177	MAG177_MAG177_123_4	K02038	pstA	phosphate transport system permease protein
+MAG177	MAG177_MAG177_123_5	K02037	pstC	phosphate transport system permease protein
+MAG177	MAG177_MAG177_123_6	K02037	pstC	phosphate transport system permease protein
+MAG163	MAG163_MAG163_3_47	K02038	pstA	phosphate transport system permease protein
+MAG163	MAG163_MAG163_3_48	K02037	pstC	phosphate transport system permease protein
+MAG163	MAG163_MAG163_3_51	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG213	MAG213_MAG213_7_28	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG213	MAG213_MAG213_7_31	K02037	pstC	phosphate transport system permease protein
+MAG213	MAG213_MAG213_7_32	K02038	pstA	phosphate transport system permease protein
+MAG026	MAG026_MAG026_67_7	K02038	pstA	phosphate transport system permease protein
+MAG026	MAG026_MAG026_67_8	K02037	pstC	phosphate transport system permease protein
+MAG026	MAG026_MAG026_67_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG053	MAG053_MAG053_4_44	K02037	pstC	phosphate transport system permease protein
+MAG053	MAG053_MAG053_4_45	K02038	pstA	phosphate transport system permease protein
+MAG053	MAG053_MAG053_4_46	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG053	MAG053_MAG053_4_47	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG038	MAG038_MAG038_309_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG038	MAG038_MAG038_97_1	K02037	pstC	phosphate transport system permease protein
+MAG038	MAG038_MAG038_97_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG090	MAG090_MAG090_192_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG090	MAG090_MAG090_192_6	K02038	pstA	phosphate transport system permease protein
+MAG090	MAG090_MAG090_192_7	K02037	pstC	phosphate transport system permease protein
+MAG200	MAG200_MAG200_5_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG200	MAG200_MAG200_5_9	K02037	pstC	phosphate transport system permease protein
+MAG200	MAG200_MAG200_5_10	K02038	pstA	phosphate transport system permease protein
+MAG130	MAG130_MAG130_18_49	K02037	pstC	phosphate transport system permease protein
+MAG130	MAG130_MAG130_18_50	K02038	pstA	phosphate transport system permease protein
+MAG130	MAG130_MAG130_18_51	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG171	MAG171_MAG171_31_30	K02037	pstC	phosphate transport system permease protein
+MAG171	MAG171_MAG171_31_31	K02038	pstA	phosphate transport system permease protein
+MAG171	MAG171_MAG171_31_32	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG036	MAG036_MAG036_11_1	K02037	pstC	phosphate transport system permease protein
+MAG036	MAG036_MAG036_36_1	K02037	pstC	phosphate transport system permease protein
+MAG036	MAG036_MAG036_36_2	K02038	pstA	phosphate transport system permease protein
+MAG036	MAG036_MAG036_36_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG036	MAG036_MAG036_36_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG057	MAG057_MAG057_103_9	K02037	pstC	phosphate transport system permease protein
+MAG057	MAG057_MAG057_103_10	K02038	pstA	phosphate transport system permease protein
+MAG057	MAG057_MAG057_103_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG057	MAG057_MAG057_27_26	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG057	MAG057_MAG057_27_27	K02038	pstA	phosphate transport system permease protein
+MAG057	MAG057_MAG057_27_28	K02037	pstC	phosphate transport system permease protein
+MAG059	MAG059_MAG059_29_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG059	MAG059_MAG059_29_4	K02038	pstA	phosphate transport system permease protein
+MAG059	MAG059_MAG059_29_5	K02037	pstC	phosphate transport system permease protein
+MAG205	MAG205_MAG205_45_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG205	MAG205_MAG205_69_15	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG205	MAG205_MAG205_69_16	K02038	pstA	phosphate transport system permease protein
+MAG013	MAG013_MAG013_29_1	K02037	pstC	phosphate transport system permease protein
+MAG013	MAG013_MAG013_29_2	K02038	pstA	phosphate transport system permease protein
+MAG013	MAG013_MAG013_29_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG215	MAG215_MAG215_2_35	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG215	MAG215_MAG215_2_36	K02038	pstA	phosphate transport system permease protein
+MAG215	MAG215_MAG215_2_37	K02037	pstC	phosphate transport system permease protein
+MAG215	MAG215_MAG215_28_18	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG215	MAG215_MAG215_28_19	K02037	pstC	phosphate transport system permease protein
+MAG215	MAG215_MAG215_28_20	K02038	pstA	phosphate transport system permease protein
+MAG111	MAG111_MAG111_1_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG111	MAG111_MAG111_1_16	K02037	pstC	phosphate transport system permease protein
+MAG111	MAG111_MAG111_1_17	K02038	pstA	phosphate transport system permease protein
+MAG111	MAG111_MAG111_1_18	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG071	MAG071_MAG071_313_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG071	MAG071_MAG071_348_2	K02037	pstC	phosphate transport system permease protein
+MAG071	MAG071_MAG071_348_3	K02038	pstA	phosphate transport system permease protein
+MAG117	MAG117_MAG117_2_3	K02038	pstA	phosphate transport system permease protein
+MAG117	MAG117_MAG117_2_4	K02037	pstC	phosphate transport system permease protein
+MAG117	MAG117_MAG117_32_27	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG117	MAG117_MAG117_32_28	K02038	pstA	phosphate transport system permease protein
+MAG117	MAG117_MAG117_32_29	K02037	pstC	phosphate transport system permease protein
+MAG030	MAG030_MAG030_62_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG030	MAG030_MAG030_62_2	K02038	pstA	phosphate transport system permease protein
+MAG030	MAG030_MAG030_62_3	K02037	pstC	phosphate transport system permease protein
+MAG030	MAG030_MAG030_62_4	K02037	pstC	phosphate transport system permease protein
+MAG043	MAG043_MAG043_2_28	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG043	MAG043_MAG043_2_31	K02037	pstC	phosphate transport system permease protein
+MAG043	MAG043_MAG043_2_32	K02038	pstA	phosphate transport system permease protein
+MAG125	MAG125_MAG125_30_13	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG125	MAG125_MAG125_30_16	K02037	pstC	phosphate transport system permease protein
+MAG125	MAG125_MAG125_30_17	K02038	pstA	phosphate transport system permease protein
+MAG085	MAG085_MAG085_10_45	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG085	MAG085_MAG085_10_46	K02038	pstA	phosphate transport system permease protein
+MAG085	MAG085_MAG085_10_47	K02037	pstC	phosphate transport system permease protein
+MAG197	MAG197_MAG197_103_4	K02037	pstC	phosphate transport system permease protein
+MAG197	MAG197_MAG197_103_5	K02038	pstA	phosphate transport system permease protein
+MAG197	MAG197_MAG197_103_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG197	MAG197_MAG197_98_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG197	MAG197_MAG197_98_5	K02038	pstA	phosphate transport system permease protein
+MAG197	MAG197_MAG197_98_6	K02037	pstC	phosphate transport system permease protein
+MAG156	MAG156_MAG156_5_31	K02037	pstC	phosphate transport system permease protein
+MAG156	MAG156_MAG156_5_32	K02038	pstA	phosphate transport system permease protein
+MAG156	MAG156_MAG156_5_33	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG094	MAG094_MAG094_5_32	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG094	MAG094_MAG094_5_33	K02038	pstA	phosphate transport system permease protein
+MAG094	MAG094_MAG094_5_34	K02037	pstC	phosphate transport system permease protein
+MAG159	MAG159_MAG159_1_20	K02038	pstA	phosphate transport system permease protein
+MAG159	MAG159_MAG159_1_21	K02037	pstC	phosphate transport system permease protein
+MAG159	MAG159_MAG159_1_24	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG129	MAG129_MAG129_15_23	K02037	pstC	phosphate transport system permease protein
+MAG129	MAG129_MAG129_15_24	K02038	pstA	phosphate transport system permease protein
+MAG129	MAG129_MAG129_15_25	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG167	MAG167_MAG167_155_2	K02038	pstA	phosphate transport system permease protein
+MAG167	MAG167_MAG167_236_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG103	MAG103_MAG103_49_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG103	MAG103_MAG103_49_4	K02038	pstA	phosphate transport system permease protein
+MAG103	MAG103_MAG103_49_5	K02037	pstC	phosphate transport system permease protein
+MAG204	MAG204_MAG204_297_2	K02037	pstC	phosphate transport system permease protein
+MAG097	MAG097_MAG097_176_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG097	MAG097_MAG097_176_5	K02038	pstA	phosphate transport system permease protein
+MAG097	MAG097_MAG097_176_6	K02037	pstC	phosphate transport system permease protein
+MAG127	MAG127_MAG127_47_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG127	MAG127_MAG127_47_2	K02038	pstA	phosphate transport system permease protein
+MAG127	MAG127_MAG127_47_3	K02037	pstC	phosphate transport system permease protein
+MAG148	MAG148_MAG148_6_5	K02037	pstC	phosphate transport system permease protein
+MAG148	MAG148_MAG148_6_6	K02037	pstC	phosphate transport system permease protein
+MAG148	MAG148_MAG148_6_7	K02037	pstC	phosphate transport system permease protein
+MAG148	MAG148_MAG148_6_8	K02038	pstA	phosphate transport system permease protein
+MAG148	MAG148_MAG148_6_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG018	MAG018_MAG018_26_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG018	MAG018_MAG018_26_8	K02038	pstA	phosphate transport system permease protein
+MAG018	MAG018_MAG018_26_9	K02037	pstC	phosphate transport system permease protein
+MAG015	MAG015_MAG015_17_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG015	MAG015_MAG015_17_5	K02038	pstA	phosphate transport system permease protein
+MAG015	MAG015_MAG015_17_6	K02037	pstC	phosphate transport system permease protein
+MAG149	MAG149_MAG149_130_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG149	MAG149_MAG149_130_4	K02038	pstA	phosphate transport system permease protein
+MAG149	MAG149_MAG149_130_5	K02037	pstC	phosphate transport system permease protein
+MAG170	MAG170_MAG170_16_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG170	MAG170_MAG170_92_12	K02038	pstA	phosphate transport system permease protein
+MAG170	MAG170_MAG170_92_13	K02037	pstC	phosphate transport system permease protein
+MAG074	MAG074_MAG074_11_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG074	MAG074_MAG074_11_4	K02038	pstA	phosphate transport system permease protein
+MAG074	MAG074_MAG074_11_5	K02037	pstC	phosphate transport system permease protein
+MAG211	MAG211_MAG211_96_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG209	MAG209_MAG209_128_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG209	MAG209_MAG209_128_5	K02037	pstC	phosphate transport system permease protein
+MAG209	MAG209_MAG209_128_6	K02038	pstA	phosphate transport system permease protein
+MAG001	MAG001_MAG001_50_5	K02038	pstA	phosphate transport system permease protein
+MAG001	MAG001_MAG001_50_6	K02037	pstC	phosphate transport system permease protein
+MAG001	MAG001_MAG001_50_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG214	MAG214_MAG214_79_5	K02038	pstA	phosphate transport system permease protein
+MAG214	MAG214_MAG214_79_6	K02037	pstC	phosphate transport system permease protein
+MAG214	MAG214_MAG214_79_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG046	MAG046_MAG046_23_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG046	MAG046_MAG046_23_5	K02037	pstC	phosphate transport system permease protein
+MAG046	MAG046_MAG046_23_6	K02038	pstA	phosphate transport system permease protein
+MAG142	MAG142_MAG142_133_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG142	MAG142_MAG142_133_7	K02037	pstC	phosphate transport system permease protein
+MAG142	MAG142_MAG142_133_8	K02038	pstA	phosphate transport system permease protein
+MAG142	MAG142_MAG142_133_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG194	MAG194_MAG194_267_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG056	MAG056_MAG056_157_8	K02037	pstC	phosphate transport system permease protein
+MAG056	MAG056_MAG056_157_9	K02038	pstA	phosphate transport system permease protein
+MAG056	MAG056_MAG056_157_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG219	MAG219_MAG219_38_18	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG219	MAG219_MAG219_38_19	K02038	pstA	phosphate transport system permease protein
+MAG219	MAG219_MAG219_38_20	K02037	pstC	phosphate transport system permease protein
+MAG116	MAG116_MAG116_61_21	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG116	MAG116_MAG116_9_33	K02037	pstC	phosphate transport system permease protein
+MAG116	MAG116_MAG116_9_34	K02038	pstA	phosphate transport system permease protein
+MAG116	MAG116_MAG116_9_35	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG116	MAG116_MAG116_97_16	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG116	MAG116_MAG116_97_17	K02038	pstA	phosphate transport system permease protein
+MAG116	MAG116_MAG116_97_18	K02037	pstC	phosphate transport system permease protein
+MAG058	MAG058_MAG058_1_23	K02038	pstA	phosphate transport system permease protein
+MAG058	MAG058_MAG058_1_24	K02037	pstC	phosphate transport system permease protein
+MAG058	MAG058_MAG058_1_26	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG108	MAG108_MAG108_135_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG108	MAG108_MAG108_135_3	K02038	pstA	phosphate transport system permease protein
+MAG108	MAG108_MAG108_135_4	K02037	pstC	phosphate transport system permease protein
+MAG108	MAG108_MAG108_67_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG108	MAG108_MAG108_67_6	K02037	pstC	phosphate transport system permease protein
+MAG108	MAG108_MAG108_82_5	K02038	pstA	phosphate transport system permease protein
+MAG108	MAG108_MAG108_82_6	K02037	pstC	phosphate transport system permease protein
+MAG031	MAG031_MAG031_4_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG031	MAG031_MAG031_4_6	K02037	pstC	phosphate transport system permease protein
+MAG031	MAG031_MAG031_4_7	K02038	pstA	phosphate transport system permease protein
+MAG184	MAG184_MAG184_31_10	K02037	pstC	phosphate transport system permease protein
+MAG184	MAG184_MAG184_31_11	K02037	pstC	phosphate transport system permease protein
+MAG184	MAG184_MAG184_31_12	K02038	pstA	phosphate transport system permease protein
+MAG184	MAG184_MAG184_31_13	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG044	MAG044_MAG044_6_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG044	MAG044_MAG044_6_6	K02037	pstC	phosphate transport system permease protein
+MAG044	MAG044_MAG044_6_7	K02038	pstA	phosphate transport system permease protein
+MAG155	MAG155_MAG155_19_19	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG155	MAG155_MAG155_19_20	K02038	pstA	phosphate transport system permease protein
+MAG155	MAG155_MAG155_19_21	K02037	pstC	phosphate transport system permease protein
+MAG155	MAG155_MAG155_19_22	K02037	pstC	phosphate transport system permease protein
+MAG147	MAG147_MAG147_70_5	K02037	pstC	phosphate transport system permease protein
+MAG147	MAG147_MAG147_70_6	K02037	pstC	phosphate transport system permease protein
+MAG147	MAG147_MAG147_70_7	K02038	pstA	phosphate transport system permease protein
+MAG147	MAG147_MAG147_70_8	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG147	MAG147_MAG147_70_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG208	MAG208_MAG208_47_13	K02038	pstA	phosphate transport system permease protein
+MAG208	MAG208_MAG208_47_14	K02037	pstC	phosphate transport system permease protein
+MAG208	MAG208_MAG208_47_17	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG212	MAG212_MAG212_105_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG212	MAG212_MAG212_105_7	K02037	pstC	phosphate transport system permease protein
+MAG212	MAG212_MAG212_105_8	K02038	pstA	phosphate transport system permease protein
+MAG212	MAG212_MAG212_105_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG021	MAG021_MAG021_252_4	K02037	pstC	phosphate transport system permease protein
+MAG021	MAG021_MAG021_252_5	K02038	pstA	phosphate transport system permease protein
+MAG037	MAG037_MAG037_163_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG037	MAG037_MAG037_181_2	K02038	pstA	phosphate transport system permease protein
+MAG008	MAG008_MAG008_52_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG008	MAG008_MAG008_52_4	K02038	pstA	phosphate transport system permease protein
+MAG008	MAG008_MAG008_52_5	K02037	pstC	phosphate transport system permease protein
+MAG202	MAG202_MAG202_33_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG202	MAG202_MAG202_33_13	K02037	pstC	phosphate transport system permease protein
+MAG202	MAG202_MAG202_33_14	K02038	pstA	phosphate transport system permease protein
+MAG202	MAG202_MAG202_33_15	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG132	MAG132_MAG132_283_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG132	MAG132_MAG132_283_4	K02037	pstC	phosphate transport system permease protein
+MAG164	MAG164_MAG164_26_2	K02038	pstA	phosphate transport system permease protein
+MAG164	MAG164_MAG164_26_3	K02037	pstC	phosphate transport system permease protein
+MAG164	MAG164_MAG164_26_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG123	MAG123_MAG123_215_5	K02037	pstC	phosphate transport system permease protein
+MAG123	MAG123_MAG123_215_6	K02038	pstA	phosphate transport system permease protein
+MAG121	MAG121_MAG121_1_15	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG121	MAG121_MAG121_1_16	K02038	pstA	phosphate transport system permease protein
+MAG121	MAG121_MAG121_1_17	K02037	pstC	phosphate transport system permease protein
+MAG217	MAG217_MAG217_180_2	K02037	pstC	phosphate transport system permease protein
+MAG217	MAG217_MAG217_180_3	K02038	pstA	phosphate transport system permease protein
+MAG217	MAG217_MAG217_55_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG220	MAG220_MAG220_45_12	K02037	pstC	phosphate transport system permease protein
+MAG220	MAG220_MAG220_45_13	K02038	pstA	phosphate transport system permease protein
+MAG220	MAG220_MAG220_45_14	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG192	MAG192_MAG192_3_7	K02037	pstC	phosphate transport system permease protein
+MAG192	MAG192_MAG192_3_8	K02038	pstA	phosphate transport system permease protein
+MAG192	MAG192_MAG192_3_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG192	MAG192_MAG192_3_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG203	MAG203_MAG203_159_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG203	MAG203_MAG203_24_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG141	MAG141_MAG141_17_2	K02037	pstC	phosphate transport system permease protein
+MAG141	MAG141_MAG141_17_3	K02038	pstA	phosphate transport system permease protein
+MAG141	MAG141_MAG141_17_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG035	MAG035_MAG035_2_17	K02038	pstA	phosphate transport system permease protein
+MAG035	MAG035_MAG035_2_18	K02037	pstC	phosphate transport system permease protein
+MAG035	MAG035_MAG035_2_21	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG062	MAG062_MAG062_108_2	K02038	pstA	phosphate transport system permease protein
+MAG062	MAG062_MAG062_108_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG062	MAG062_MAG062_281_4	K02037	pstC	phosphate transport system permease protein
+MAG198	MAG198_MAG198_179_4	K02037	pstC	phosphate transport system permease protein
+MAG198	MAG198_MAG198_179_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG198	MAG198_MAG198_24_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG079	MAG079_MAG079_9_36	K02037	pstC	phosphate transport system permease protein
+MAG079	MAG079_MAG079_9_37	K02038	pstA	phosphate transport system permease protein
+MAG079	MAG079_MAG079_9_38	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG106	MAG106_MAG106_201_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG106	MAG106_MAG106_61_9	K02037	pstC	phosphate transport system permease protein
+MAG106	MAG106_MAG106_61_10	K02038	pstA	phosphate transport system permease protein
+MAG106	MAG106_MAG106_61_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG140	MAG140_MAG140_350_1	K02037	pstC	phosphate transport system permease protein
+MAG140	MAG140_MAG140_350_2	K02038	pstA	phosphate transport system permease protein
+MAG140	MAG140_MAG140_350_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG029	MAG029_MAG029_116_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG029	MAG029_MAG029_116_5	K02037	pstC	phosphate transport system permease protein
+MAG029	MAG029_MAG029_116_6	K02038	pstA	phosphate transport system permease protein
+MAG029	MAG029_MAG029_116_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG052	MAG052_MAG052_342_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG052	MAG052_MAG052_342_4	K02038	pstA	phosphate transport system permease protein
+MAG052	MAG052_MAG052_342_5	K02037	pstC	phosphate transport system permease protein
+MAG002	MAG002_MAG002_110_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG002	MAG002_MAG002_110_3	K02038	pstA	phosphate transport system permease protein
+MAG002	MAG002_MAG002_110_4	K02037	pstC	phosphate transport system permease protein
+MAG002	MAG002_MAG002_12_1	K02038	pstA	phosphate transport system permease protein
+MAG002	MAG002_MAG002_12_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG183	MAG183_MAG183_26_2	K02037	pstC	phosphate transport system permease protein
+MAG183	MAG183_MAG183_26_3	K02038	pstA	phosphate transport system permease protein
+MAG183	MAG183_MAG183_26_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG225	MAG225_MAG225_29_12	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG225	MAG225_MAG225_29_13	K02038	pstA	phosphate transport system permease protein
+MAG225	MAG225_MAG225_29_14	K02037	pstC	phosphate transport system permease protein
+MAG227	MAG227_MAG227_48_5	K02037	pstC	phosphate transport system permease protein
+MAG227	MAG227_MAG227_48_6	K02038	pstA	phosphate transport system permease protein
+MAG227	MAG227_MAG227_48_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG024	MAG024_MAG024_186_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG024	MAG024_MAG024_301_4	K02037	pstC	phosphate transport system permease protein
+MAG060	MAG060_MAG060_68_12	K02038	pstA	phosphate transport system permease protein
+MAG060	MAG060_MAG060_68_13	K02037	pstC	phosphate transport system permease protein
+MAG060	MAG060_MAG060_84_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG022	MAG022_MAG022_35_5	K02038	pstA	phosphate transport system permease protein
+MAG022	MAG022_MAG022_35_6	K02037	pstC	phosphate transport system permease protein
+MAG022	MAG022_MAG022_35_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG138	MAG138_MAG138_241_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG138	MAG138_MAG138_241_7	K02038	pstA	phosphate transport system permease protein
+MAG138	MAG138_MAG138_241_8	K02037	pstC	phosphate transport system permease protein
+MAG138	MAG138_MAG138_26_50	K02038	pstA	phosphate transport system permease protein
+MAG138	MAG138_MAG138_26_51	K02037	pstC	phosphate transport system permease protein
+MAG138	MAG138_MAG138_26_52	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG101	MAG101_MAG101_21_22	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG101	MAG101_MAG101_21_23	K02038	pstA	phosphate transport system permease protein
+MAG101	MAG101_MAG101_21_24	K02037	pstC	phosphate transport system permease protein
+MAG218	MAG218_MAG218_12_6	K02038	pstA	phosphate transport system permease protein
+MAG218	MAG218_MAG218_12_7	K02037	pstC	phosphate transport system permease protein
+MAG218	MAG218_MAG218_287_1	K02038	pstA	phosphate transport system permease protein
+MAG218	MAG218_MAG218_85_15	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG218	MAG218_MAG218_85_16	K02038	pstA	phosphate transport system permease protein
+MAG218	MAG218_MAG218_85_17	K02037	pstC	phosphate transport system permease protein
+MAG028	MAG028_MAG028_10_27	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG028	MAG028_MAG028_10_28	K02038	pstA	phosphate transport system permease protein
+MAG028	MAG028_MAG028_10_29	K02037	pstC	phosphate transport system permease protein
+MAG028	MAG028_MAG028_10_30	K02037	pstC	phosphate transport system permease protein
+MAG206	MAG206_MAG206_79_14	K02038	pstA	phosphate transport system permease protein
+MAG206	MAG206_MAG206_79_15	K02037	pstC	phosphate transport system permease protein
+MAG206	MAG206_MAG206_79_17	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG137	MAG137_MAG137_26_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG137	MAG137_MAG137_26_14	K02037	pstC	phosphate transport system permease protein
+MAG137	MAG137_MAG137_26_15	K02038	pstA	phosphate transport system permease protein
+MAG154	MAG154_MAG154_168_1	K02038	pstA	phosphate transport system permease protein
+MAG154	MAG154_MAG154_168_2	K02037	pstC	phosphate transport system permease protein
+MAG154	MAG154_MAG154_168_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG173	MAG173_MAG173_8_26	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG173	MAG173_MAG173_8_29	K02037	pstC	phosphate transport system permease protein
+MAG173	MAG173_MAG173_8_30	K02038	pstA	phosphate transport system permease protein
+MAG135	MAG135_MAG135_24_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG135	MAG135_MAG135_24_13	K02037	pstC	phosphate transport system permease protein
+MAG135	MAG135_MAG135_24_14	K02038	pstA	phosphate transport system permease protein
+MAG176	MAG176_MAG176_5_7	K02037	pstC	phosphate transport system permease protein
+MAG176	MAG176_MAG176_5_8	K02037	pstC	phosphate transport system permease protein
+MAG176	MAG176_MAG176_5_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG176	MAG176_MAG176_6_31	K02037	pstC	phosphate transport system permease protein
+MAG095	MAG095_MAG095_7_28	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG095	MAG095_MAG095_7_29	K02038	pstA	phosphate transport system permease protein
+MAG095	MAG095_MAG095_7_30	K02037	pstC	phosphate transport system permease protein
+MAG169	MAG169_MAG169_53_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG181	MAG181_MAG181_8_19	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG181	MAG181_MAG181_8_22	K02037	pstC	phosphate transport system permease protein
+MAG181	MAG181_MAG181_8_23	K02038	pstA	phosphate transport system permease protein
+MAG224	MAG224_MAG224_18_13	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG224	MAG224_MAG224_18_14	K02038	pstA	phosphate transport system permease protein
+MAG224	MAG224_MAG224_18_15	K02037	pstC	phosphate transport system permease protein
+MAG134	MAG134_MAG134_145_6	K02038	pstA	phosphate transport system permease protein
+MAG134	MAG134_MAG134_145_7	K02037	pstC	phosphate transport system permease protein
+MAG110	MAG110_MAG110_106_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG110	MAG110_MAG110_106_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG110	MAG110_MAG110_106_4	K02038	pstA	phosphate transport system permease protein
+MAG110	MAG110_MAG110_106_5	K02037	pstC	phosphate transport system permease protein
+MAG153	MAG153_MAG153_21_40	K02038	pstA	phosphate transport system permease protein
+MAG153	MAG153_MAG153_21_41	K02037	pstC	phosphate transport system permease protein
+MAG153	MAG153_MAG153_21_44	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG063	MAG063_MAG063_18_20	K02038	pstA	phosphate transport system permease protein
+MAG063	MAG063_MAG063_18_21	K02037	pstC	phosphate transport system permease protein
+MAG145	MAG145_MAG145_16_21	K02038	pstA	phosphate transport system permease protein
+MAG145	MAG145_MAG145_16_22	K02037	pstC	phosphate transport system permease protein
+MAG145	MAG145_MAG145_284_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG122	MAG122_MAG122_143_12	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG122	MAG122_MAG122_143_13	K02038	pstA	phosphate transport system permease protein
+MAG122	MAG122_MAG122_143_14	K02037	pstC	phosphate transport system permease protein
+MAG114	MAG114_MAG114_166_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG126	MAG126_MAG126_1_159	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG126	MAG126_MAG126_1_160	K02038	pstA	phosphate transport system permease protein
+MAG126	MAG126_MAG126_1_161	K02037	pstC	phosphate transport system permease protein
+MAG049	MAG049_MAG049_23_18	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG049	MAG049_MAG049_23_19	K02038	pstA	phosphate transport system permease protein
+MAG049	MAG049_MAG049_23_20	K02037	pstC	phosphate transport system permease protein
+MAG049	MAG049_MAG049_23_21	K02037	pstC	phosphate transport system permease protein
+MAG005	MAG005_MAG005_10_3	K02037	pstC	phosphate transport system permease protein
+MAG005	MAG005_MAG005_10_4	K02038	pstA	phosphate transport system permease protein
+MAG005	MAG005_MAG005_10_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG005	MAG005_MAG005_149_2	K02037	pstC	phosphate transport system permease protein
+MAG112	MAG112_MAG112_26_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG112	MAG112_MAG112_26_11	K02037	pstC	phosphate transport system permease protein
+MAG112	MAG112_MAG112_26_12	K02038	pstA	phosphate transport system permease protein
+MAG112	MAG112_MAG112_26_13	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG168	MAG168_MAG168_1_41	K02038	pstA	phosphate transport system permease protein
+MAG168	MAG168_MAG168_1_42	K02037	pstC	phosphate transport system permease protein
+MAG168	MAG168_MAG168_1_45	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG045	MAG045_MAG045_80_2	K02038	pstA	phosphate transport system permease protein
+MAG045	MAG045_MAG045_80_3	K02037	pstC	phosphate transport system permease protein
+MAG045	MAG045_MAG045_80_8	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG186	MAG186_MAG186_35_6	K02037	pstC	phosphate transport system permease protein
+MAG186	MAG186_MAG186_35_7	K02037	pstC	phosphate transport system permease protein
+MAG186	MAG186_MAG186_35_8	K02038	pstA	phosphate transport system permease protein
+MAG186	MAG186_MAG186_35_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG047	MAG047_MAG047_11_11	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG047	MAG047_MAG047_11_12	K02038	pstA	phosphate transport system permease protein
+MAG047	MAG047_MAG047_11_13	K02037	pstC	phosphate transport system permease protein
+MAG047	MAG047_MAG047_142_2	K02037	pstC	phosphate transport system permease protein
+MAG047	MAG047_MAG047_142_3	K02038	pstA	phosphate transport system permease protein
+MAG047	MAG047_MAG047_142_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG160	MAG160_MAG160_225_1	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG160	MAG160_MAG160_225_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG160	MAG160_MAG160_225_3	K02038	pstA	phosphate transport system permease protein
+MAG160	MAG160_MAG160_225_4	K02037	pstC	phosphate transport system permease protein
+MAG093	MAG093_MAG093_115_4	K02037	pstC	phosphate transport system permease protein
+MAG077	MAG077_MAG077_36_45	K02037	pstC	phosphate transport system permease protein
+MAG077	MAG077_MAG077_36_46	K02037	pstC	phosphate transport system permease protein
+MAG077	MAG077_MAG077_36_47	K02038	pstA	phosphate transport system permease protein
+MAG077	MAG077_MAG077_36_48	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG136	MAG136_MAG136_220_2	K02037	pstC	phosphate transport system permease protein
+MAG136	MAG136_MAG136_220_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG009	MAG009_MAG009_67_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG009	MAG009_MAG009_70_9	K02037	pstC	phosphate transport system permease protein
+MAG009	MAG009_MAG009_70_10	K02038	pstA	phosphate transport system permease protein
+MAG166	MAG166_MAG166_1_24	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG166	MAG166_MAG166_3_61	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG166	MAG166_MAG166_3_62	K02038	pstA	phosphate transport system permease protein
+MAG166	MAG166_MAG166_3_63	K02037	pstC	phosphate transport system permease protein
+MAG070	MAG070_MAG070_4_61	K02037	pstC	phosphate transport system permease protein
+MAG070	MAG070_MAG070_4_62	K02038	pstA	phosphate transport system permease protein
+MAG070	MAG070_MAG070_4_63	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG070	MAG070_MAG070_47_7	K02037	pstC	phosphate transport system permease protein
+MAG207	MAG207_MAG207_78_8	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG207	MAG207_MAG207_78_9	K02038	pstA	phosphate transport system permease protein
+MAG187	MAG187_MAG187_10_6	K02037	pstC	phosphate transport system permease protein
+MAG187	MAG187_MAG187_10_7	K02038	pstA	phosphate transport system permease protein
+MAG187	MAG187_MAG187_10_8	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG139	MAG139_MAG139_120_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG139	MAG139_MAG139_120_4	K02038	pstA	phosphate transport system permease protein
+MAG139	MAG139_MAG139_120_5	K02037	pstC	phosphate transport system permease protein
+MAG073	MAG073_MAG073_268_2	K02037	pstC	phosphate transport system permease protein
+MAG073	MAG073_MAG073_268_3	K02038	pstA	phosphate transport system permease protein
+MAG073	MAG073_MAG073_268_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG199	MAG199_MAG199_16_22	K02038	pstA	phosphate transport system permease protein
+MAG199	MAG199_MAG199_16_23	K02037	pstC	phosphate transport system permease protein
+MAG199	MAG199_MAG199_16_26	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG050	MAG050_MAG050_64_14	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG050	MAG050_MAG050_64_15	K02038	pstA	phosphate transport system permease protein
+MAG050	MAG050_MAG050_64_16	K02037	pstC	phosphate transport system permease protein
+MAG033	MAG033_MAG033_57_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG033	MAG033_MAG033_57_5	K02037	pstC	phosphate transport system permease protein
+MAG033	MAG033_MAG033_57_6	K02038	pstA	phosphate transport system permease protein
+MAG185	MAG185_MAG185_16_26	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG185	MAG185_MAG185_16_29	K02037	pstC	phosphate transport system permease protein
+MAG185	MAG185_MAG185_16_30	K02038	pstA	phosphate transport system permease protein
+MAG185	MAG185_MAG185_8_3	K02037	pstC	phosphate transport system permease protein
+MAG185	MAG185_MAG185_8_4	K02038	pstA	phosphate transport system permease protein
+MAG055	MAG055_MAG055_4_40	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG055	MAG055_MAG055_4_43	K02037	pstC	phosphate transport system permease protein
+MAG055	MAG055_MAG055_4_44	K02038	pstA	phosphate transport system permease protein
+MAG109	MAG109_MAG109_7_20	K02038	pstA	phosphate transport system permease protein
+MAG109	MAG109_MAG109_7_21	K02037	pstC	phosphate transport system permease protein
+MAG109	MAG109_MAG109_7_24	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG178	MAG178_MAG178_34_28	K02037	pstC	phosphate transport system permease protein
+MAG178	MAG178_MAG178_34_29	K02038	pstA	phosphate transport system permease protein
+MAG178	MAG178_MAG178_34_30	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG051	MAG051_MAG051_59_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG051	MAG051_MAG051_59_7	K02037	pstC	phosphate transport system permease protein
+MAG051	MAG051_MAG051_59_8	K02038	pstA	phosphate transport system permease protein
+MAG051	MAG051_MAG051_59_9	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG143	MAG143_MAG143_18_30	K02038	pstA	phosphate transport system permease protein
+MAG143	MAG143_MAG143_18_31	K02037	pstC	phosphate transport system permease protein
+MAG143	MAG143_MAG143_18_33	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG161	MAG161_MAG161_18_2	K02037	pstC	phosphate transport system permease protein
+MAG161	MAG161_MAG161_18_3	K02038	pstA	phosphate transport system permease protein
+MAG161	MAG161_MAG161_197_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG092	MAG092_MAG092_62_14	K02037	pstC	phosphate transport system permease protein
+MAG092	MAG092_MAG092_62_15	K02038	pstA	phosphate transport system permease protein
+MAG092	MAG092_MAG092_62_16	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG196	MAG196_MAG196_187_5	K02037	pstC	phosphate transport system permease protein
+MAG196	MAG196_MAG196_187_6	K02038	pstA	phosphate transport system permease protein
+MAG196	MAG196_MAG196_187_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG196	MAG196_MAG196_394_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG165	MAG165_MAG165_10_2	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG165	MAG165_MAG165_21_3	K02037	pstC	phosphate transport system permease protein
+MAG165	MAG165_MAG165_21_4	K02038	pstA	phosphate transport system permease protein
+MAG157	MAG157_MAG157_85_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG157	MAG157_MAG157_85_7	K02037	pstC	phosphate transport system permease protein
+MAG157	MAG157_MAG157_85_8	K02038	pstA	phosphate transport system permease protein
+MAG032	MAG032_MAG032_133_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG032	MAG032_MAG032_133_6	K02038	pstA	phosphate transport system permease protein
+MAG032	MAG032_MAG032_133_7	K02037	pstC	phosphate transport system permease protein
+MAG032	MAG032_MAG032_58_2	K02037	pstC	phosphate transport system permease protein
+MAG032	MAG032_MAG032_58_3	K02038	pstA	phosphate transport system permease protein
+MAG032	MAG032_MAG032_58_4	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG003	MAG003_MAG003_71_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG003	MAG003_MAG003_71_7	K02038	pstA	phosphate transport system permease protein
+MAG201	MAG201_MAG201_105_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG201	MAG201_MAG201_105_4	K02038	pstA	phosphate transport system permease protein
+MAG201	MAG201_MAG201_105_5	K02037	pstC	phosphate transport system permease protein
+MAG201	MAG201_MAG201_105_10	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG179	MAG179_MAG179_81_5	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG179	MAG179_MAG179_81_8	K02037	pstC	phosphate transport system permease protein
+MAG179	MAG179_MAG179_81_9	K02038	pstA	phosphate transport system permease protein
+MAG027	MAG027_MAG027_61_3	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG027	MAG027_MAG027_61_4	K02038	pstA	phosphate transport system permease protein
+MAG027	MAG027_MAG027_61_5	K02037	pstC	phosphate transport system permease protein
+MAG027	MAG027_MAG027_61_8	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG017	MAG017_MAG017_100_4	K02037	pstC	phosphate transport system permease protein
+MAG017	MAG017_MAG017_100_5	K02038	pstA	phosphate transport system permease protein
+MAG017	MAG017_MAG017_100_6	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG144	MAG144_MAG144_85_9	K02038	pstA	phosphate transport system permease protein
+MAG144	MAG144_MAG144_85_10	K02037	pstC	phosphate transport system permease protein
+MAG144	MAG144_MAG144_85_13	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]
+MAG016	MAG016_MAG016_53_5	K02037	pstC	phosphate transport system permease protein
+MAG016	MAG016_MAG016_53_6	K02038	pstA	phosphate transport system permease protein
+MAG016	MAG016_MAG016_53_7	K02036	pstB	phosphate transport system ATP-binding protein [EC:7.3.2.1]

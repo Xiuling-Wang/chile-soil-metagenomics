@@ -1,0 +1,113 @@
+phylum	n	category	carriers	prevalence_pct	mean_hits_per_1000_ORFs
+Acidobacteriota	14	Assimilatory nitrate reduction	0	0.0	0.0
+Acidobacteriota	14	CBB carbon-fixation markers	0	0.0	0.0
+Acidobacteriota	14	Catecholate siderophore synthesis	0	0.0	0.0
+Acidobacteriota	14	DNRA	0	0.0	0.0
+Acidobacteriota	14	Denitrification	0	0.0	0.0
+Acidobacteriota	14	EPS and aggregation	14	100.0	0.9259040656458548
+Acidobacteriota	14	Hydrogenase homologs	0	0.0	0.0
+Acidobacteriota	14	Hydroxylamine oxidation	0	0.0	0.0
+Acidobacteriota	14	N fixation	0	0.0	0.0
+Acidobacteriota	14	Nitrate/nitrite redox	0	0.0	0.0
+Acidobacteriota	14	Organic-acid weathering	6	42.857142857142854	0.4046267142897161
+Acidobacteriota	14	P acquisition	10	71.42857142857143	0.37971462390768895
+Acidobacteriota	14	Putative CO oxidation	6	42.857142857142854	0.3604753447616617
+Acidobacteriota	14	Sulfur oxidation	0	0.0	0.0
+Acidobacteriota	14	Sulfur redox, direction unresolved	0	0.0	0.0
+Acidobacteriota	14	Urea hydrolysis	1	7.142857142857143	0.01961784439125829
+Actinomycetota	97	Assimilatory nitrate reduction	20	20.61855670103093	0.10151263931835268
+Actinomycetota	97	CBB carbon-fixation markers	20	20.61855670103093	0.20403381935973303
+Actinomycetota	97	Catecholate siderophore synthesis	6	6.185567010309279	0.01643744099195723
+Actinomycetota	97	DNRA	15	15.463917525773196	0.0731489779418714
+Actinomycetota	97	Denitrification	13	13.402061855670103	0.0496194140378814
+Actinomycetota	97	EPS and aggregation	32	32.98969072164948	0.11553583989957611
+Actinomycetota	97	Hydrogenase homologs	11	11.34020618556701	0.06197160727023459
+Actinomycetota	97	Hydroxylamine oxidation	0	0.0	0.0
+Actinomycetota	97	N fixation	0	0.0	0.0
+Actinomycetota	97	Nitrate/nitrite redox	0	0.0	0.0
+Actinomycetota	97	Organic-acid weathering	33	34.02061855670103	0.14824007898464434
+Actinomycetota	97	P acquisition	88	90.72164948453609	0.94848313598204
+Actinomycetota	97	Putative CO oxidation	48	49.48453608247423	0.7426228921058511
+Actinomycetota	97	Sulfur oxidation	26	26.804123711340207	0.0867936840120738
+Actinomycetota	97	Sulfur redox, direction unresolved	2	2.0618556701030926	0.00716420806064916
+Actinomycetota	97	Urea hydrolysis	15	15.463917525773196	0.12442384001211165
+Chloroflexota	10	Assimilatory nitrate reduction	0	0.0	0.0
+Chloroflexota	10	CBB carbon-fixation markers	0	0.0	0.0
+Chloroflexota	10	Catecholate siderophore synthesis	0	0.0	0.0
+Chloroflexota	10	DNRA	0	0.0	0.0
+Chloroflexota	10	Denitrification	0	0.0	0.0
+Chloroflexota	10	EPS and aggregation	0	0.0	0.0
+Chloroflexota	10	Hydrogenase homologs	0	0.0	0.0
+Chloroflexota	10	Hydroxylamine oxidation	0	0.0	0.0
+Chloroflexota	10	N fixation	0	0.0	0.0
+Chloroflexota	10	Nitrate/nitrite redox	0	0.0	0.0
+Chloroflexota	10	Organic-acid weathering	2	20.0	0.06898516265481557
+Chloroflexota	10	P acquisition	10	100.0	1.1504486006578183
+Chloroflexota	10	Putative CO oxidation	8	80.0	1.3305903976333044
+Chloroflexota	10	Sulfur oxidation	0	0.0	0.0
+Chloroflexota	10	Sulfur redox, direction unresolved	0	0.0	0.0
+Chloroflexota	10	Urea hydrolysis	1	10.0	0.047326076668244205
+Dormibacterota (AD3)	62	Assimilatory nitrate reduction	3	4.838709677419355	0.026973198094488827
+Dormibacterota (AD3)	62	CBB carbon-fixation markers	7	11.290322580645162	0.11160142162717292
+Dormibacterota (AD3)	62	Catecholate siderophore synthesis	2	3.225806451612903	0.010603046999105617
+Dormibacterota (AD3)	62	DNRA	0	0.0	0.0
+Dormibacterota (AD3)	62	Denitrification	0	0.0	0.0
+Dormibacterota (AD3)	62	EPS and aggregation	0	0.0	0.0
+Dormibacterota (AD3)	62	Hydrogenase homologs	0	0.0	0.0
+Dormibacterota (AD3)	62	Hydroxylamine oxidation	0	0.0	0.0
+Dormibacterota (AD3)	62	N fixation	0	0.0	0.0
+Dormibacterota (AD3)	62	Nitrate/nitrite redox	1	1.6129032258064515	0.004970425965505243
+Dormibacterota (AD3)	62	Organic-acid weathering	7	11.290322580645162	0.04354898894113481
+Dormibacterota (AD3)	62	P acquisition	62	100.0	0.759473252824362
+Dormibacterota (AD3)	62	Putative CO oxidation	58	93.54838709677419	2.5082637958528124
+Dormibacterota (AD3)	62	Sulfur oxidation	2	3.225806451612903	0.009063380902592191
+Dormibacterota (AD3)	62	Sulfur redox, direction unresolved	1	1.6129032258064515	0.009775171065493646
+Dormibacterota (AD3)	62	Urea hydrolysis	5	8.064516129032258	0.06573553003942795
+Gemmatimonadota	14	Assimilatory nitrate reduction	0	0.0	0.0
+Gemmatimonadota	14	CBB carbon-fixation markers	1	7.142857142857143	0.024596615505706413
+Gemmatimonadota	14	Catecholate siderophore synthesis	0	0.0	0.0
+Gemmatimonadota	14	DNRA	0	0.0	0.0
+Gemmatimonadota	14	Denitrification	1	7.142857142857143	0.024596615505706413
+Gemmatimonadota	14	EPS and aggregation	14	100.0	0.7174611053998932
+Gemmatimonadota	14	Hydrogenase homologs	0	0.0	0.0
+Gemmatimonadota	14	Hydroxylamine oxidation	0	0.0	0.0
+Gemmatimonadota	14	N fixation	0	0.0	0.0
+Gemmatimonadota	14	Nitrate/nitrite redox	0	0.0	0.0
+Gemmatimonadota	14	Organic-acid weathering	6	42.857142857142854	0.520074485922404
+Gemmatimonadota	14	P acquisition	12	85.71428571428571	0.6270442549763977
+Gemmatimonadota	14	Putative CO oxidation	6	42.857142857142854	0.32153227231554665
+Gemmatimonadota	14	Sulfur oxidation	3	21.428571428571427	0.08836901977473177
+Gemmatimonadota	14	Sulfur redox, direction unresolved	0	0.0	0.0
+Gemmatimonadota	14	Urea hydrolysis	0	0.0	0.0
+Pseudomonadota	14	Assimilatory nitrate reduction	8	57.142857142857146	0.24589931457325906
+Pseudomonadota	14	CBB carbon-fixation markers	3	21.428571428571427	0.12763308219030772
+Pseudomonadota	14	Catecholate siderophore synthesis	0	0.0	0.0
+Pseudomonadota	14	DNRA	2	14.285714285714286	0.04098902062167504
+Pseudomonadota	14	Denitrification	2	14.285714285714286	0.02707489317119954
+Pseudomonadota	14	EPS and aggregation	10	71.42857142857143	0.33327151368962166
+Pseudomonadota	14	Hydrogenase homologs	0	0.0	0.0
+Pseudomonadota	14	Hydroxylamine oxidation	0	0.0	0.0
+Pseudomonadota	14	N fixation	0	0.0	0.0
+Pseudomonadota	14	Nitrate/nitrite redox	0	0.0	0.0
+Pseudomonadota	14	Organic-acid weathering	10	71.42857142857143	0.5276232376344624
+Pseudomonadota	14	P acquisition	12	85.71428571428571	0.7178774677279977
+Pseudomonadota	14	Putative CO oxidation	9	64.28571428571429	2.193197773763724
+Pseudomonadota	14	Sulfur oxidation	9	64.28571428571429	1.5255291157409512
+Pseudomonadota	14	Sulfur redox, direction unresolved	2	14.285714285714286	0.06492373244683261
+Pseudomonadota	14	Urea hydrolysis	6	42.857142857142854	0.2154586987969407
+Thermoproteota	6	Assimilatory nitrate reduction	0	0.0	0.0
+Thermoproteota	6	CBB carbon-fixation markers	0	0.0	0.0
+Thermoproteota	6	Catecholate siderophore synthesis	0	0.0	0.0
+Thermoproteota	6	DNRA	0	0.0	0.0
+Thermoproteota	6	Denitrification	2	33.333333333333336	0.23543181745262534
+Thermoproteota	6	EPS and aggregation	0	0.0	0.0
+Thermoproteota	6	Hydrogenase homologs	0	0.0	0.0
+Thermoproteota	6	Hydroxylamine oxidation	0	0.0	0.0
+Thermoproteota	6	N fixation	0	0.0	0.0
+Thermoproteota	6	Nitrate/nitrite redox	0	0.0	0.0
+Thermoproteota	6	Organic-acid weathering	1	16.666666666666668	0.0713165026387106
+Thermoproteota	6	P acquisition	5	83.33333333333333	0.49128442044346354
+Thermoproteota	6	Putative CO oxidation	0	0.0	0.0
+Thermoproteota	6	Sulfur oxidation	5	83.33333333333333	0.4562405742202299
+Thermoproteota	6	Sulfur redox, direction unresolved	0	0.0	0.0
+Thermoproteota	6	Urea hydrolysis	2	33.333333333333336	0.3497129391643231
