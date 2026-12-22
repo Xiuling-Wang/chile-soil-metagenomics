@@ -10,8 +10,12 @@ if(length(args)!=2L) stop("Supply the supplement directory and an output directo
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=",commandArgs(),value=TRUE)[1])))
 out <- args[2]
 dir.create(out,showWarnings=FALSE,recursive=TRUE)
-tab <- file.path(args[1],"Tables_C1-C4_Metagenomics.xlsx")
-dat <- file.path(args[1],"Data_C1_Metagenomics.xlsx")
+journal_files <- file.path(args[1],c("Tables_S1-S4.xlsx","Supplementary_Data_S1.xlsx"))
+article <- any(file.exists(journal_files))
+if (article && !all(file.exists(journal_files))) stop("Provide both journal supplements: Tables_S1-S4.xlsx and Supplementary_Data_S1.xlsx")
+tab <- if (article) journal_files[1] else file.path(args[1],"Tables_C1-C4_Metagenomics.xlsx")
+dat <- if (article) journal_files[2] else file.path(args[1],"Data_C1_Metagenomics.xlsx")
+table_name <- function(n) paste0(if (article) "Table S" else "Table C", n)
 sheet <- function(nm,rg,src=dat) as.data.frame(read_excel(src,sheet=nm,range=rg))
 save_table <- function(x, filename) {
   write.table(x, file.path(out, filename), sep="\t", row.names=FALSE, quote=FALSE, na="")
@@ -24,7 +28,7 @@ agree <- function(x, y, tag, tol = 1e-8) {
 }
 
 si <- sheet("Soil_inputs","A3:T18")
-c1 <- sheet("Table C1A","A3:T18",tab)
+c1 <- sheet(table_name("1A"),"A3:T18",tab)
 donor <- sheet("Soil_donors","A3:I24")
 sm <- sheet("Soil_means","A3:E69")
 rot <- sheet("Soil_means","A73:C84")
@@ -38,7 +42,8 @@ stopifnot(identical(id,sprintf("C%02d",c(1,4:17))),identical(id,c1[[1]]),
 obs <- as.matrix(c1[c(10:14,19,17,18,20,15,16)])
 dimnames(obs) <- list(id,colnames(si)[10:20])
 stopifnot(sum(!is.na(obs))==144,all(rowSums(is.na(obs))==si[[8]]))
-# Table C1A contains observations. Reconstruct only the missing PCA cells.
+message("Using ",basename(tab)," and ",basename(dat))
+# Table S1A (C1A in the dissertation) contains observations. Reconstruct only the missing PCA cells.
 X <- obs
 for (i in seq_len(nrow(donor))) {
   sid <- donor[[1]][i]
@@ -113,16 +118,16 @@ fit_pair <- function(columns,j) {
 }
 spec <- list(1:11,c(1,2,3,8,10,11))
 result <- do.call(rbind,lapply(1:4,function(j) rbind(fit_pair(spec[[1]],j),fit_pair(spec[[2]],j))))
-ref <- sheet("Table C3B","A3:H19",tab)
+ref <- sheet(table_name("3B"),"A3:H19",tab)
 key <- function(u) do.call(paste,unname(as.list(u[1:3])))
 result <- result[match(key(ref),key(result)),]
 stopifnot(!anyNA(result),!anyDuplicated(key(result)))
-save_table(result,"C3B_environment.tsv")
-agree(result[4:8],ref[4:8],"Table C3B")
+save_table(result,if (article) "S3B_environment.tsv" else "C3B_environment.tsv")
+agree(result[4:8],ref[4:8],table_name("3B"))
 message("Matched 144 observations, 21 estimates, 66 group means, soil PCA and 16 model fits.")
 
 # MAG contribution is calculated within each library before averaging by group.
-tax <- sheet("Table C4","A3:Q231",tab)
+tax <- sheet(table_name("4"),"A3:Q231",tab)
 mg <- sheet("MAG_by_sample","A3:AE231")
 mc <- sheet("MAG_comparisons","A3:X23")
 calls <- sheet("MAG_calls","A3:L2266")
@@ -207,7 +212,7 @@ save_table(data.frame(mm[1:3],summ),"Marker_site_means.tsv")
 # Recalculate the BH adjustment across every tested KO in each omnibus analysis.
 labels <- c("Surface_sites","NA_depth","NA_complete_pits")
 nko <- c(6934L,7704L,7500L)
-ko_files <- file.path(args[1], c("Data_C2_Surface_sites.xlsx", "Data_C3_NA_depth.xlsx", "Data_C4_NA_complete_pits.xlsx"))
+ko_files <- if (article) rep(dat, length(labels)) else file.path(args[1], c("Data_C2_Surface_sites.xlsx", "Data_C3_NA_depth.xlsx", "Data_C4_NA_complete_pits.xlsx"))
 stopifnot(all(file.exists(ko_files)))
 stat <- do.call(rbind,lapply(seq_along(labels),function(k) {
   u <- sheet(labels[k],paste0("A4:G",nko[k]+4L),src=ko_files[k])
@@ -258,7 +263,7 @@ ii4 <- match(c("NA-S","NA-M","NA-D"),groups)
 top <- data.frame(layer=groups[ii4],both=colSums(ranks[,ii4]<=5 & pair),
                   all_five=colSums(ranks[,ii4]<=5 & joint))
 stopifnot(sum(pair)==132L,sum(joint)==112L,sum(ad3 & joint)==47L)
-ref5 <- as.data.frame(read_excel(dat,sheet="Summary",range="A37:C40"))
+ref5 <- as.data.frame(read_excel(dat,sheet="Summary",range=if(article) "A47:C50" else "A37:C40"))
 agree(top[2:3],ref5[2:3],"NA top-five phosphate traits")
 save_table(top,"P_top_five_NA.tsv")
 message("Matched 147 additional carrier percentages and the NA top-five counts.")

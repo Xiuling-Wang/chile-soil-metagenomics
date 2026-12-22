@@ -6,9 +6,9 @@ Code for **“Regional differentiation and genomic context of microbial resource
 
 [Rebuild Tables S2B and S3A, audit marker assignments and inspect the sensitivity analyses](study_inputs/README.md#rebuild-the-reported-results). [Validation tables for the article and Chapter 4](study_inputs/audit/results/) include the original and alternative normalisations, measured-only soil models, genome subsets and Fig. 5B source values.
 
-[Start here for the public analysis inputs and reproduction instructions](study_inputs/README.md). The package includes the 15-library count matrices, model-specific TMM offsets and designs, fixed 228-genome reference, protein alignments and figure source data. The [raw reads](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) and [analysis workbooks](https://zenodo.org/records/25438294) can be downloaded without signing in.
+[Start here for the public analysis inputs and reproduction instructions](study_inputs/README.md). The package includes the 15-library count matrices, model-specific TMM offsets and designs, fixed 228-genome reference, protein alignments and figure source data. The [raw reads](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) are public. For the article, use the two supplied workbooks, `Tables_S1-S4.xlsx` and `Supplementary_Data_S1.xlsx`. The journal workflow reads them directly.
 
-## Soil analyses · Chapter 4
+## Separate dissertation archive · Chapter 4
 
 - [Soil analysis code](soil_analysis/README.md) reproduces the soil ordination, the models in Table C3B, genome contributions and marker summaries. The environmental models use 11 soil variables, with a six-variable sensitivity analysis. The soil inputs exclude phosphorus assays and derived ratios. Phosphorus acquisition and storage genes remain in the functional analyses.
 - [Zenodo 1.1.4](https://doi.org/10.5281/zenodo.25438294) provides **Tables C1–C4** and **Data C1–C4**. The `MAG_reads` sheet in Data C1 provides genome lengths and mapped reads for 228 MAGs across 15 libraries. Data C1 also includes phosphate uptake and storage co-occurrence, gene annotations and carrier abundances. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).

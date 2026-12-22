@@ -1,8 +1,12 @@
-# Chapter 4 · Soil gradients, resource-use genes and genome contributions
+# Soil gradients, resource-use genes and genome contributions
 
-The [current validation guide](../study_inputs/README.md) covers the additional soil, KO and carrier sensitivity analyses.
+## Journal article
 
-## Run from the repository root
+Place the two supplementary files provided with the article in a folder named `supplements` at the repository root. Use `Tables_S1-S4.xlsx` (Additional file 1) and `Supplementary_Data_S1.xlsx` (Additional file 2). They contain all workbook inputs for the soil, gene and genome analyses. The scripts use sheet names and the first data rows, so keep the workbook structure intact.
+
+The [journal workflow](../study_inputs/README.md) lists the commands and software versions. For the article, the S1A, S3B and S4 sheets supply the corresponding metadata, soil models and MAG records. The three KO analyses are worksheets in Supplementary Data S1. The same scripts also support the separately archived dissertation files below. Keep the two sets in different directories.
+
+## Dissertation only
 
 Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx` and `Data_C4_NA_complete_pits.xlsx` from [Zenodo 1.1.4](https://doi.org/10.5281/zenodo.25438294). `SUPP` must point to the folder containing the downloaded files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 

@@ -4,7 +4,7 @@ The study compares three replicated surface sites (SG, LC and NA) and three dept
 
 ## Rebuild the reported results
 
-Start from a clean checkout. Download the five workbooks from [Zenodo 1.1.4](https://doi.org/10.5281/zenodo.25438294) to a folder named supplements at the repository root. Use their original filenames as listed in [the soil guide](../soil_analysis/README.md). Tables C1–C4 provide the corresponding base data for Tables S1–S4. The new diagnostics here supplement that release. See [the validation tables](audit/results/) for direct inspection.
+Place the two supplementary files provided with the article in a folder named `supplements` at the repository root. Use `Tables_S1-S4.xlsx` (Additional file 1) and `Supplementary_Data_S1.xlsx` (Additional file 2). They contain all workbook inputs for the soil, gene and genome analyses. The scripts use sheet names and the first data rows, so keep the workbook structure intact. The [validation tables](audit/results/) provide the expected sensitivity results.
 
 Run these commands from the repository root. R 4.5.1 with Bioconductor 3.21 was used for the tests. In a separate project library install edgeR 4.6.3, limma 3.64.3, statmod 1.5.1, vegan 2.7-2, permute 0.9-8, readxl 1.4.5 and data.table 1.17.8. Use the archived releases when the current repositories provide different versions. The preflight checks these exact versions. The mapping and carrier scripts use the Python 3 standard library.
 
@@ -49,11 +49,11 @@ iqtree3 -s validation/proteins/trimmed.faa -m MFP -B 1000 --alrt 1000 -T AUTO -s
 
 | Manuscript evidence | Public inputs |
 |---|---|
-| Table S1 and Fig. 1 | [Tables C1–C4](https://zenodo.org/records/25438294/files/Tables_C1-C4_Metagenomics.xlsx?download=1), [Data C1](https://zenodo.org/records/25438294/files/Data_C1_Metagenomics.xlsx?download=1) sheets Soil_inputs, Soil_donors and Soil_means, and [observed group means](plot_data/soil_observed_group_means.tsv) |
+| Table S1 and Fig. 1 | Table S1A in Additional file 1, sheets Soil_inputs, Soil_donors and Soil_means in Additional file 2, and [observed group means](plot_data/soil_observed_group_means.tsv) |
 | Tables S2 and S3, Figs. 2–4 and S1 | [Model inputs](counts/), [ordination scores and loadings](plot_data/), [distance matrices](../soil_analysis/inputs/), [soil code](../soil_analysis/) and [KO code](KO_models.R) |
-| Table S4, Figs. 5, 6, S2 and S3 | [Genome index](genomes/index.tsv), [fixed reference](genomes/), [read counts](counts/mag_counts.tsv.gz), [bacterial tree and mapping counts](../soil_analysis/inputs/), Data C1 sheets MAG_reads, MAG_by_sample, MAG_calls, MAG_neighborhoods and MAG_comparisons |
+| Table S4, Figs. 5, 6, S2 and S3 | [Genome index](genomes/index.tsv), [fixed reference](genomes/), [read counts](counts/mag_counts.tsv.gz), [bacterial tree and mapping counts](../soil_analysis/inputs/), Additional file 2 sheets MAG_reads, MAG_by_sample, MAG_calls, MAG_neighborhoods and MAG_comparisons |
 | Fig. 7 | [Five candidate proteins, 16 UniProt references, metadata, alignments and the maximum-likelihood tree](AmoA/). See the metadata for accessions and source links. Reference sequences from [UniProt](https://www.uniprot.org/) are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
-| Supplementary Data S1 | Full KO comparisons are also in [Data C2](https://zenodo.org/records/25438294/files/Data_C2_Surface_sites.xlsx?download=1), [C3](https://zenodo.org/records/25438294/files/Data_C3_NA_depth.xlsx?download=1) and [C4](https://zenodo.org/records/25438294/files/Data_C4_NA_complete_pits.xlsx?download=1). Sample-level markers, phosphate gene counts, carrier membership and read mapping are in Data C1. |
+| Supplementary Data S1 | Surface_sites, NA_depth and NA_complete_pits contain all three KO tests. KO_sensitivity, Marker_sensitivity, NA_influence, MAG_sensitivity and Identity_check document the additional analyses. |
 
 [ENA PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) provides raw reads for 17 libraries. Comparisons use C01 and C04–C17. The 228-genome reference includes 46 genomes assembled from C03 or C18. Their source libraries have no site or depth assignment in the comparisons.
 
@@ -77,7 +77,7 @@ The tested environment used R 4.5.1, edgeR 4.6.3, limma 3.64.3 and statmod 1.5.1
 
 The workflow checks the retained KO set against the frozen filtering decisions. Each output file is a separate multiple-testing family. The marker registry and TPM tables include different marker definitions. Use the analysis_variant column when selecting the primary definition.
 
-For the soil and carrier analyses, download the five linked metagenomics workbooks from [Zenodo](https://doi.org/10.5281/zenodo.25438294) with their original filenames into a directory named supplements. Table S1A corresponds to C1A, S1B to C1B, and so on through S4 and C4. The journal and dissertation workbooks package the same core analyses in different sheets. The soil scripts use the C filenames and worksheet names directly.
+The soil script reads the first 16 models in Table S3B and writes S3B_environment.tsv. The last four rows are measured-only models. Reproduce those rows with study_inputs/validation.R, using scenarios all-observed-PCA12 and also-no-AZ-PCA11 in validation/observed.tsv.
 
 ```sh
 Rscript --vanilla soil_analysis/run.R supplements soil_results
