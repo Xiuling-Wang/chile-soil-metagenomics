@@ -2,6 +2,10 @@
 
 Code for **“Regional differentiation and genomic context of microbial resource-use potential along the Chilean Coastal Cordillera.”**
 
+## Journal article
+
+[Start here for the public analysis inputs and reproduction instructions](study_inputs/README.md). The package includes the 15-library count matrices, model-specific TMM offsets and designs, fixed 228-genome reference, protein alignments and figure source data. The [raw reads](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) and [analysis workbooks](https://zenodo.org/records/25438294) can be downloaded without signing in.
+
 ## Soil analyses · Chapter 4
 
 - [Soil analysis code](soil_analysis/README.md) reproduces the soil ordination, the models in Table C3B, genome contributions and marker summaries. The environmental models use 11 soil variables, with a six-variable sensitivity analysis. The soil inputs exclude phosphorus assays and derived ratios. Phosphorus acquisition and storage genes remain in the functional analyses.
