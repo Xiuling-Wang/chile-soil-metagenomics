@@ -27,7 +27,7 @@ def save(i):
 sites=['AZ','SG','LC','NA-S','NA-M','NA-D'];colors=['BE5032','C4891C','548B38','669DC0','366D99','153F62']
 ids=data('KO_PCoA.tsv')
 for dep in (False,True):
- page(542,550 if dep else 396)
+ page(542,550 if dep else 411)
  if dep:
   for k in [0,1]:
    a=k*269; t(a+3,15,'AB'[k],14,1);t(a+23,15,['Soil PC1 (59.0%)','Soil PC2 (12.9%)'][k]+'    ·    n = 15',11,1)
@@ -75,10 +75,18 @@ for dep in (False,True):
  for i,label in enumerate(['5–10 cm','20–40 cm','60–80 cm'] if dep else ['AZ (descriptive in A)','SG','LC','NA']):
   x=([137,241,351] if dep else [120,257,321,385])[i];dot(x,off+271,colors[i+3] if dep else colors[i if i<3 else 4],3.8,i if dep else 0);t(x+9,off+274,label,9.5)
  if not dep:
-  l(4,290,537,290);t(3,312,'C',14,1);t(23,312,'Differentially abundant KOs as a percentage of those tested (FDR < 0.05)',10.7,1)
-  for i,(lab,n,m) in enumerate([('Surface sites (SG, LC and NA)',923,6934),('NA depths',2229,7704)]):
-   y=337+i*29;t(150,y+3,lab,9.6,0,1);bar(161,y-7,161+225*n/m/.30,y+7,['507963','376F98'][i]);t(396,y+3,f'{100*n/m:.1f}%   ({n:,} / {m:,})',10,1)
-  for i in range(4):t(161+75*i,389,str(i*10)+'%',8.6,0,.5);l(161+75*i,375,161+75*i,379,grey)
+  l(4,290,537,290);t(3,311,'C',14,1);t(23,311,'KOs differing among groups (FDR < 0.05)',10.7,1)
+  with open('study_inputs/audit/results/normalization.tsv') as f:
+   fit={(r['model'],r['reference']):r for r in csv.DictReader(f,delimiter='\t')}
+  t(530,311,'Bar scale 0–30%',8.5,0,1,grey)
+  for j,(label,x,colr) in enumerate([('Full catalogue',159,'376F98'),('KO reference',301,'398173'),('Both',430,'536573')]):
+   t(x+50,332,label,9.4,1,.5,colr)
+   for i,(lab,key) in enumerate([('Surface sites (n = 9)','A_surface'),('NA depths (n = 8)','AB_depth')]):
+    r=fit[key,'control' if not j else 'KOref']; n=int(r['shared' if j==2 else 'significant']); m=int(r['tested'])
+    y=350+i*33
+    if not j:t(143,y+4,lab,9.4,0,1)
+    bar(x,y-4,x+100,y+1,'E7EDF0');bar(x,y-4,x+100*n/m/.30,y+1,colr)
+    t(x+50,y+13,f'{100*n/m:.1f}%  ({n:,}/{m:,})',9,0,.5)
  save('S1' if dep else 2)
 
 # Panel A. Use the fixed marker table and explicit display aliases.
@@ -90,6 +98,10 @@ cols=[193,279,366]
 names=tab('Selected_MAG_markers.tsv')
 calls=defaultdict(set)
 for r in names:calls[r['MAG'],r['functional_category']].add(r['marker'])
+sig=tab('results/Cox_signatures.tsv')
+for g,n in zip(mags,[1,2,0]):
+ assert sum(r['Form_I_like']!='-' for r in sig if r['MAG']==g)==n
+ assert any(r['Form_II_like']!='-' for r in sig if r['MAG']==g)
 quality=tab('figure6_metadata.tsv')
 labels=[
  ('N fixation','','',''),('Hydroxylamine oxidation','','',''),('Nitrate/nitrite redox','','',''),
@@ -98,8 +110,8 @@ labels=[
  ('PQQ biosynthesis','pqqBCDE','pqqBCDE','pqqC'),('P acquisition','phnJ, phoD\nppk1, pstS','phoD, pstS','ppk1, pstS'),
  ('Catecholate siderophore synthesis','','entABC',''),('EPS and aggregation','wza/gfcE','',''),
  ('Sulfur oxidation','fccB, soxABCXYZ','',''),('Sulfur redox (direction unresolved)','','',''),
- ('Hydrogenase homologues','','hyaA/hybO\nhyaB/hybC',''),('Putative CO oxidation','coxLMS','coxLMS','coxLMS'),('CBB carbon fixation',*['prk, rbcL, rbcS']*3)]
-page(454,580)
+ ('Hydrogenase homologues','','hyaA/hybO\nhyaB/hybC',''),('Putative CO oxidation','coxLMS\nI + II','coxLMS\nI + II','coxLMS\nII only'),('CBB carbon fixation',*['prk, rbcL, rbcS']*3)]
+page(454,620)
 t(3,13,'A',13,1);t(21,13,'Resource-use markers',10.5,1)
 for k,lab in enumerate(['Genus','Phylum','Completeness / contamination','Assembly sample']):t(184,26+10*k,lab,8.2,1,1)
 for j,q in enumerate(quality):
@@ -115,7 +127,8 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
  for r in labels[start:stop]:
   h=11.3+9.5*any('\n'in w for w in r)
   bar(69,y,188,y+h,'F7F9FA');l(69,y+h,452,y+h,grid,.35)
-  t(185,y+h/2+2.8,r[0],min(8.05,114/ft[0].text_length(r[0],1)),0,1)
+  title={'Putative CO oxidation':'CO dehydrogenase homologues','Catecholate siderophore synthesis':'Catecholate-related genes','Hydroxylamine oxidation':'K10535 candidates'}.get(r[0],r[0])
+  t(185,y+h/2+2.8,title,min(8.05,114/ft[0].text_length(title,1)),0,1)
   for j,cell in enumerate(r[1:]):
    key='Organic-acid weathering' if r[0]=='PQQ biosynthesis' else r[0]
    assert bool(cell)==bool(calls[mags[j],key]),(key,j,cell)
@@ -124,6 +137,8 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
    dot(x+2.8,y+h/2,color,3.1)
    for k,v in enumerate(cell.split('\n')):
     style=3 if (r[0]=='CBB carbon fixation' or (j==2 and r[0]=='P acquisition')) else 2
+    if r[0]=='Putative CO oxidation' and k:style=0
+    if v=='entABC':v='entAB, K02361'
     assert ft[style].text_length(v,8.25)<77,(v,ft[style].text_length(v,8.25))
     t(x+9,y+8.5+k*9.3,v,8.25,style)
   y+=h
@@ -131,6 +146,8 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
 for x in [189.5,275,362]:l(x,61,x,y-2,grid,.5)
 for j,col in enumerate([blue,purple,green]):dot(6+j*8,y+6,col,3)
 t(30,y+9,'Detected',8);t(80,y+9,'–  Not detected',8,0,0,grey);t(176,y+9,'Bold italics',8,3);t(222,y+9,'identify focal genes shown in C.',8)
+t(6,y+21,'I and II denote Form I-like and Form II-like K03520 motifs in each genome.',8)
+y+=12
 # Panel B. Scale mapped reads by MAG length before computing each sample's share.
 import gzip
 with gzip.open('study_inputs/counts/mag_counts.tsv.gz','rt')as f:raw=list(csv.DictReader(f,delimiter='\t'))
@@ -186,7 +203,7 @@ for i,lab in enumerate(palette):
  x=[9,166,296][i//2];yy=y+139+i%2*11
  p.draw_rect(fitz.Rect(x,yy-6,x+8,yy),color=c(grey),width=.4,fill=c(palette[lab]));t(x+12,yy,lab,7.9)
 print('Final height',y+154)
-assert y+154<580
+assert y+154<620
 p.set_cropbox(fitz.Rect(0,0,454,y+154))
 save(6)
 

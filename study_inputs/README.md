@@ -2,6 +2,8 @@
 
 The study compares three replicated surface sites (SG, LC and NA) and three depths at Nahuelbuta (NA). The single AZ sample C01 provides context for site comparisons and enters continuous environmental models. The sample key is [samples.tsv](counts/samples.tsv).
 
+**Sample identities.** The ENA archive [PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) contains 17 libraries. C03 (ERR17676175) and C18 (ERR17676190) retain their recorded labels, but their soil identities remain unresolved. We excluded both from every sample comparison. The pooled catalogue and the fixed reference retain their sequences, including 46 MAGs from the two libraries. Use [the run key](audit/ENA_runs.tsv) and [the identity checks](audit/sample_identity.tsv) to select the 15 analysed libraries. C02 yielded no library.
+
 ## Rebuild the reported results
 
 Place the two supplementary files provided with the article in a folder named `supplements` at the repository root. Use `Tables_S1-S4.xlsx` (Additional file 1) and `Supplementary_Data_S1.xlsx` (Additional file 2). They contain all workbook inputs for the soil, gene and genome analyses. The scripts use sheet names and the first data rows, so keep the workbook structure intact. The [validation tables](audit/results/) provide the expected sensitivity results.
@@ -17,6 +19,8 @@ Rscript --vanilla soil_analysis/run.R supplements soil_results
 python3 soil_analysis/support.py soil_results
 Rscript --vanilla study_inputs/validation.R
 python3 study_inputs/carriers.py
+Rscript --vanilla study_inputs/marker_scope.R
+python3 study_inputs/cox_signatures.py
 python3 study_inputs/compare.py
 ~~~
 
@@ -86,3 +90,16 @@ python3 soil_analysis/support.py soil_results
 
 See [software requirements and further checks](../soil_analysis/README.md). The older repository snapshots document earlier analyses. Use this directory for the current models.
 
+
+## How to interpret the marker tables
+
+The differential tests use whole KOs and adjust over the full retained family. Symbols such as hoxH and entC identify registry rows. The heatmaps use screened TPM. Do not assign a whole-KO p value to a screened subset. The two workbooks accompany the article. Download the entire repository at the linked commit before running the commands above.
+
+| Question | Files in audit/results | Check |
+|---|---|---|
+| Which genes drive K00436? | Marker_scope, Name_breakdown, K00436_filter | One candidate passes the name screen. Replacing the whole-KO row with screened counts excludes it in all three designs. |
+| What changes in the two complete profiles? | Isochorismate | Compare means of surface and deep endpoints with and without K02361 (entC/menF). |
+| Which pstS values can be ranked together? | Pst_surface | The common ten-library TMM fit and screened TPM are separate descriptive comparisons. |
+| Which MAGs have Form I-like signatures? | Cox_signatures | The 341 entries in audit/K03520_coordinates.tsv come from MAG_calls. The script reads the archived assemblies and tests the reported motifs. The broader carrier definition remains separate. |
+
+The four-marker set for the isochorismate comparison comprises K00216, K01252, K02361 and K02363. K10535 has three hao-labelled gene entries with cytochrome descriptions. Neither a category label nor a sequence motif measures metabolic activity.
