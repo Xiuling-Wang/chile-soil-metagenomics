@@ -79,7 +79,7 @@ for dep in (False,True):
   with open('study_inputs/audit/results/normalization.tsv') as f:
    fit={(r['model'],r['reference']):r for r in csv.DictReader(f,delimiter='\t')}
   t(530,311,'Bar scale 0–30%',8.5,0,1,grey)
-  for j,(label,x,colr) in enumerate([('Full catalogue',159,'376F98'),('KO reference',301,'398173'),('Both',430,'536573')]):
+  for j,(label,x,colr) in enumerate([('Primary (gene TMM)',159,'376F98'),('Sensitivity (KO TMM)',301,'398173'),('Significant in both',430,'536573')]):
    t(x+50,332,label,9.4,1,.5,colr)
    for i,(lab,key) in enumerate([('Surface sites (n = 9)','A_surface'),('NA depths (n = 8)','AB_depth')]):
     r=fit[key,'control' if not j else 'KOref']; n=int(r['shared' if j==2 else 'significant']); m=int(r['tested'])

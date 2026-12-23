@@ -56,3 +56,30 @@ stopifnot(nrow(pst)==10)
 pst[,CPM:=1e6*m['K02040',sample_id]/effective_library_size]
 writeout(pst[,.(sample_id,CPM,CPM_rank=rank(-CPM),TPM,TPM_rank=rank(-TPM))],'Pst_surface')
 print(fil);print(endpts);print(pst)
+
+# Count allocation among overlapping KO annotations in the replicated sites.
+surface_ids=off[analysis=="A_surface",sample_id]
+stopifnot(identical(surface_ids,sprintf("C%02d",4:12)))
+idx=which(x$KO=="K05922")
+shared=x$GeneName[idx] %in% ann[KO=="K06281",GeneName]
+hd=data.table(Sample=surface_ids,Total=colSums(a[idx,surface_ids,drop=FALSE]),
+              Also_K06281=colSums(a[idx[shared],surface_ids,drop=FALSE]))
+hd=rbind(hd,hd[,.(Sample="All",Total=sum(Total),Also_K06281=sum(Also_K06281))])
+hd[,Other:=Total-Also_K06281]
+hd[,Shared_percent:=fifelse(Total>0,100*Also_K06281/Total,NA_real_)]
+stopifnot(all(hd$Other>=0),max(abs(hd$Total[1:9]-m["K05922",surface_ids]))<1e-6)
+writeout(hd,"K05922_allocation")
+
+# Exploratory context for K02361. Retain the omnibus FDR over the entire tested set.
+markers=c(K02551="menD",K08680="menH",K02549="menC",K02548="menA",K03183="ubiE")
+fits=list(Primary=fread("KO_results/AB_depth_omnibus.tsv"),
+          KO_reference=fread("validation/mult_AB_depth.tsv"),
+          Without_C10=fread("validation/influence.tsv")[omit=="C10"],
+          Complete_pits=fread("KO_results/AB_complete_depth_omnibus.tsv"))
+setnames(fits$KO_reference,"q","FDR")
+qcontext=rbindlist(lapply(names(fits),function(key){
+ tab=fits[[key]][match(names(markers),KO)]
+ stopifnot(identical(tab$KO,names(markers)))
+ tab[,.(Model=key,KO,Gene=unname(markers),logFC.group20_40cm,logFC.group60_80cm,FDR)]
+}))
+writeout(qcontext,"Quinone_context")

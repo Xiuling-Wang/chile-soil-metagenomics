@@ -24,6 +24,8 @@ python3 study_inputs/cox_signatures.py
 python3 study_inputs/compare.py
 ~~~
 
+Figure 2C uses the full gene catalogue for primary TMM normalisation and KO counts for the sensitivity analysis. Both fits use the same KO tests. The third column is the intersection of the two significant sets. The marker checks include [K05922 counts also assigned to K06281](audit/results/K05922_allocation.tsv) across the nine replicated surface libraries and an [exploratory comparison of five quinone-related KOs](audit/results/Quinone_context.tsv) across four NA depth fits. The FDR values come from the full omnibus tests for each fit.
+
 | Question | Data and procedure | Output |
 |---|---|---|
 | Which libraries were analysed? | [Identity audit](audit/sample_identity.tsv), distances to the 15 retained libraries, independent amplicon profiles and raw-read GC percentages. The comparison supports exclusion without assigning new labels. C02 did not yield a library. | [Sample key](counts/samples.tsv). NA is a site code. Set na.strings="" when reading this key in R. |
