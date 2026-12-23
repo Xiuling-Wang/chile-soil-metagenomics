@@ -27,7 +27,7 @@ def save(i):
 sites=['AZ','SG','LC','NA-S','NA-M','NA-D'];colors=['BE5032','C4891C','548B38','669DC0','366D99','153F62']
 ids=data('KO_PCoA.tsv')
 for dep in (False,True):
- page(542,550 if dep else 411)
+ page(542,550 if dep else 284)
  if dep:
   for k in [0,1]:
    a=k*269; t(a+3,15,'AB'[k],14,1);t(a+23,15,['Soil PC1 (59.0%)','Soil PC2 (12.9%)'][k]+'    ·    n = 15',11,1)
@@ -74,19 +74,6 @@ for dep in (False,True):
    t(x+dx,y1+dy,('C14' if dep and no=='C14' else row['pit_display']),8.3,0,.5)
  for i,label in enumerate(['5–10 cm','20–40 cm','60–80 cm'] if dep else ['AZ (descriptive in A)','SG','LC','NA']):
   x=([137,241,351] if dep else [120,257,321,385])[i];dot(x,off+271,colors[i+3] if dep else colors[i if i<3 else 4],3.8,i if dep else 0);t(x+9,off+274,label,9.5)
- if not dep:
-  l(4,290,537,290);t(3,311,'C',14,1);t(23,311,'KOs differing among groups (FDR < 0.05)',10.7,1)
-  with open('study_inputs/audit/results/normalization.tsv') as f:
-   fit={(r['model'],r['reference']):r for r in csv.DictReader(f,delimiter='\t')}
-  t(530,311,'Bar scale 0–30%',8.5,0,1,grey)
-  for j,(label,x,colr) in enumerate([('Primary (gene TMM)',159,'376F98'),('Sensitivity (KO TMM)',301,'398173'),('Significant in both',430,'536573')]):
-   t(x+50,332,label,9.4,1,.5,colr)
-   for i,(lab,key) in enumerate([('Surface sites (n = 9)','A_surface'),('NA depths (n = 8)','AB_depth')]):
-    r=fit[key,'control' if not j else 'KOref']; n=int(r['shared' if j==2 else 'significant']); m=int(r['tested'])
-    y=350+i*33
-    if not j:t(143,y+4,lab,9.4,0,1)
-    bar(x,y-4,x+100,y+1,'E7EDF0');bar(x,y-4,x+100*n/m/.30,y+1,colr)
-    t(x+50,y+13,f'{100*n/m:.1f}%  ({n:,}/{m:,})',9,0,.5)
  save('S1' if dep else 2)
 
 # Panel A. Use the fixed marker table and explicit display aliases.

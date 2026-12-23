@@ -21,10 +21,15 @@ Rscript --vanilla study_inputs/validation.R
 python3 study_inputs/carriers.py
 Rscript --vanilla study_inputs/marker_scope.R
 python3 study_inputs/cox_signatures.py
+python3 study_inputs/profiles.py
 python3 study_inputs/compare.py
 ~~~
 
-Figure 2C uses the full gene catalogue for primary TMM normalisation and KO counts for the sensitivity analysis. Both fits use the same KO tests. The third column is the intersection of the two significant sets. The marker checks include [K05922 counts also assigned to K06281](audit/results/K05922_allocation.tsv) across the nine replicated surface libraries and an [exploratory comparison of five quinone-related KOs](audit/results/Quinone_context.tsv) across four NA depth fits. The FDR values come from the full omnibus tests for each fit.
+Figure 2 shows KO composition. Supplementary Data S1 reports the [normalisation checks](audit/results/normalization.tsv) in KO_sensitivity and all eight leave-one-out fits in NA_influence. The primary depth model includes C10 and the seven other NA libraries. Gene-based and KO-based TMM use the same filtered KO set within each design. The overlap counts KOs with FDR below 0.05 under both normalisations.
+
+[Surface_tests](audit/results/Surface_tests.tsv) extracts the five surface markers after correction over all 6,934 tested KOs per contrast. [Pit_markers](audit/results/Pit_markers.tsv) pairs each subsoil library with its own topsoil using screened marker TPM. The five contrasts share three surface samples. [Profile_P](audit/results/Profile_P.tsv) links community *phoD* TPM to the distribution of carriers among 228 MAGs. [P_endpoints](audit/results/P_endpoints.tsv) gives changes in percentage points from 5–10 to 60–80 cm in the two complete profiles. These descriptive comparisons use the primary sample set.
+
+The marker checks include [K05922 counts also assigned to K06281](audit/results/K05922_allocation.tsv) across the nine replicated surface libraries and an [exploratory comparison of five quinone-related KOs](audit/results/Quinone_context.tsv) across four NA depth fits. The FDR values come from the full omnibus tests for each fit.
 
 | Question | Data and procedure | Output |
 |---|---|---|
