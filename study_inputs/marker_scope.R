@@ -57,17 +57,32 @@ pst[,CPM:=1e6*m['K02040',sample_id]/effective_library_size]
 writeout(pst[,.(sample_id,CPM,CPM_rank=rank(-CPM),TPM,TPM_rank=rank(-TPM))],'Pst_surface')
 print(fil);print(endpts);print(pst)
 
-# Count allocation among overlapping KO annotations in the replicated sites.
+# Retain the nine-library surface contrast and show the other libraries separately.
 surface_ids=off[analysis=="A_surface",sample_id]
-stopifnot(identical(surface_ids,sprintf("C%02d",4:12)))
+meta=fread(paste0(h,"samples.tsv"),na.strings="")
+stopifnot(identical(surface_ids,sprintf("C%02d",4:12)), setequal(ids,meta$sample_id))
 idx=which(x$KO=="K05922")
 shared=x$GeneName[idx] %in% ann[KO=="K06281",GeneName]
-hd=data.table(Sample=surface_ids,Total=colSums(a[idx,surface_ids,drop=FALSE]),
-              Also_K06281=colSums(a[idx[shared],surface_ids,drop=FALSE]))
-hd=rbind(hd,hd[,.(Sample="All",Total=sum(Total),Also_K06281=sum(Also_K06281))])
+single=idx[!shared]
+single=single[order(x$GeneName[single])]
+stopifnot(length(idx)==40L,sum(shared)==36L,all(x$n_valid_KO[single]==1L))
+hd=data.table(Sample=ids,Total=colSums(a[idx,ids,drop=FALSE]),
+              Also_K06281=colSums(a[idx[shared],ids,drop=FALSE]))
 hd[,Other:=Total-Also_K06281]
+for (gidx in single) hd[,(x$GeneName[gidx]):=as.numeric(a[gidx,ids])]
+stopifnot(all(hd$Other>=0),max(abs(hd$Total-m["K05922",ids]))<1e-6,
+          all(hd$Other==rowSums(hd[,x$GeneName[single],with=FALSE])))
+surface=hd[match(surface_ids,Sample)]
+subtotal=surface[,lapply(.SD,sum),.SDcols=setdiff(names(hd),"Sample")]
+subtotal[,Sample:="C04-C12"]
+hd=rbindlist(list(surface,subtotal,hd[!Sample%in%surface_ids][order(Sample)]),use.names=TRUE)
 hd[,Shared_percent:=fifelse(Total>0,100*Also_K06281/Total,NA_real_)]
-stopifnot(all(hd$Other>=0),max(abs(hd$Total[1:9]-m["K05922",surface_ids]))<1e-6)
+hd[,Other_percent:=fifelse(Total>0,100*Other/Total,NA_real_)]
+hd[,Pit:=meta$pit[match(Sample,meta$sample_id)]]
+hd[,Depth_cm:=meta$depth_cm[match(Sample,meta$sample_id)]]
+hd[Sample=="C04-C12",`:=`(Pit="Subtotal",Depth_cm="5-10")]
+setcolorder(hd,c("Sample","Total","Also_K06281","Other","Shared_percent","Other_percent",
+                 "Pit","Depth_cm",x$GeneName[single]))
 writeout(hd,"K05922_allocation")
 
 # Exploratory context for K02361. Retain the omnibus FDR over the entire tested set.

@@ -29,7 +29,9 @@ Figure 2 shows KO composition. Supplementary Data S1 reports the [normalisation 
 
 [Surface_tests](audit/results/Surface_tests.tsv) extracts the five surface markers after correction over all 6,934 tested KOs per contrast. [Pit_markers](audit/results/Pit_markers.tsv) pairs each subsoil library with its own topsoil using screened marker TPM. The five contrasts share three surface samples. [Profile_P](audit/results/Profile_P.tsv) links community *phoD* TPM to the distribution of carriers among 228 MAGs. [P_endpoints](audit/results/P_endpoints.tsv) gives changes in percentage points from 5–10 to 60–80 cm in the two complete profiles. These descriptive comparisons use the primary sample set.
 
-The marker checks include [K05922 counts also assigned to K06281](audit/results/K05922_allocation.tsv) across the nine replicated surface libraries and an [exploratory comparison of five quinone-related KOs](audit/results/Quinone_context.tsv) across four NA depth fits. The FDR values come from the full omnibus tests for each fit.
+[K05922 allocation](audit/results/K05922_allocation.tsv) reports counts assigned to K05922 after dividing each gene count by its number of valid KO annotations. Also_K06281 is the contribution from genes annotated with both KOs. Other is the sum of the four gene columns. Both percentages use the allocated K05922 count in that row as the denominator. C04-C12 is the subtotal for the replicated surface sites. Exclude this subtotal when aggregating the 15 individual libraries.
+
+The [exploratory comparison of five quinone-related KOs](audit/results/Quinone_context.tsv) covers four NA depth fits. The FDR values come from the full omnibus tests for each fit.
 
 | Question | Data and procedure | Output |
 |---|---|---|
