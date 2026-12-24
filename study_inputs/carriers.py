@@ -1,5 +1,6 @@
 """Audit marker decisions, Fig. 5B and reference-subset estimates (stdlib only)."""
 from pathlib import Path
+from study_keys import sample_key, mag_counts
 from collections import Counter,defaultdict
 from statistics import mean
 import csv, gzip, re
@@ -71,11 +72,11 @@ for p in ph:
         panel.append([p,len(ids),key,n,100*n/len(ids),mean(1000*hit[m,key]/int(mag[m]['total_ORFs'])for m in ids)])
 write('Figure5B.tsv',['phylum','n','category','carriers','prevalence_pct','mean_hits_per_1000_ORFs'],panel)
 sizes={r['MAG']:float(r['length_bp']) for r in rows(src/'genomes/index.tsv')}
-raw={r['Sample']:r for r in rows(src/'counts/mag_counts.tsv.gz')}
+raw=mag_counts()
 assert set(raw)==set(mag)==set(sizes)
 tips={r['MAG'] for r in rows(a/'archaea_tips.tsv')}
 assert tips==set(re.findall('MAG[0-9]+',(a/'gtdbtk.ar53.nwk').read_text())) and len(tips)==7
-samples=[r['sample_id'] for r in rows(src/'counts/samples.tsv')]
+samples=[r['sample_id'] for r in sample_key()]
 regions=[samples[7:10],samples[10:13],samples[13:15]]
 ps={'K02040','K02038','K02037','K02036','K00937'}
 for r in rows(a/'Pst_components.tsv'):

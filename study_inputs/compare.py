@@ -5,7 +5,35 @@ def equal(x,y):
     if x==y:return True
     try:return math.isclose(float(x),float(y),abs_tol=1e-8,rel_tol=1e-7)
     except ValueError:return False
-for path in sorted(Path('study_inputs/audit/results').glob('*.tsv')):
+required = (
+    'Cox_signatures.tsv',
+    'DRAM_summary.tsv',
+    'Figure5B.tsv',
+    'Isochorismate.tsv',
+    'K00436_filter.tsv',
+    'K05922_allocation.tsv',
+    'Marker_scope.tsv',
+    'Name_breakdown.tsv',
+    'P_by_library.tsv',
+    'P_endpoints.tsv',
+    'P_sensitivity.tsv',
+    'Pit_markers.tsv',
+    'Profile_P.tsv',
+    'Pst_surface.tsv',
+    'Quinone_context.tsv',
+    'Surface_tests.tsv',
+    'eggNOG_summary.tsv',
+    'leave_one.tsv',
+    'normalization.tsv',
+    'observed.tsv',
+)
+base = Path("study_inputs/audit/results")
+files = [(folder/name) for folder in (base, Path("validation")) for name in required]
+missing = [str(f) for f in files if not f.is_file()]
+if missing:
+    raise FileNotFoundError("Run the workflow from the repository root. Missing files: " + ", ".join(missing))
+for name in required:
+    path = base/name
     with path.open() as a,(Path('validation')/path.name).open() as b:
         expected=list(csv.reader(a,delimiter='\t'))
         actual=list(csv.reader(b,delimiter='\t'))
@@ -14,4 +42,4 @@ for path in sorted(Path('study_inputs/audit/results').glob('*.tsv')):
             if len(x)!=len(y) or not all(equal(c,d)for c,d in zip(x,y)):
                 raise ValueError((path.name,i))
         print(path.name,len(expected)-1,'rows matched')
-
+print(f"All {len(required)} reference tables matched.")

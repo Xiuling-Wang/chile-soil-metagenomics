@@ -265,6 +265,22 @@ top <- data.frame(layer=groups[ii4],both=colSums(ranks[,ii4]<=5 & pair),
 stopifnot(sum(pair)==132L,sum(joint)==112L,sum(ad3 & joint)==47L)
 ref5 <- as.data.frame(read_excel(dat,sheet="Summary",range=if(article) "A47:C50" else "A37:C40"))
 agree(top[2:3],ref5[2:3],"NA top-five phosphate traits")
+if (article) {
+  top$joint_share_pct <- colSums(gx[,ii4] * (ranks[,ii4] <= 5 & joint))
+  share <- read_excel(dat, sheet="Summary", range="E47:E50")
+  agree(top$joint_share_pct,share[[1]],"joint carriers among the top five as a share of total abundance")
+  heat <- sheet("Heatmap_TPM","A4:R63")
+  stopifnot(nrow(heat)==59L, !anyDuplicated(heat[[2]]), identical(names(heat)[4:18],id))
+  src <- file.path(here,"..","study_inputs","counts","curated_feature_sample_TPM.tsv.gz")
+  markers <- read.delim(src,na.strings="")
+  m <- subset(markers, tier=="primary" & analysis_variant=="primary_marker_fractional")
+  k <- paste(m$marker,m$sample_id)
+  stopifnot(nrow(m)==885L,!anyDuplicated(k))
+  ord <- match(as.vector(outer(heat[[2]],id,paste)),k)
+  stopifnot(!anyNA(ord))
+  agree(heat[4:18],m$TPM[ord],"screened heatmap TPM")
+  message("Matched 885 heatmap cells and all three top-five contributions.")
+}
 save_table(top,"P_top_five_NA.tsv")
 message("Matched 147 additional carrier percentages and the NA top-five counts.")
 

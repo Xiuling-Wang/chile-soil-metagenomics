@@ -59,7 +59,8 @@ print(fil);print(endpts);print(pst)
 
 # Retain the nine-library surface contrast and show the other libraries separately.
 surface_ids=off[analysis=="A_surface",sample_id]
-meta=fread(paste0(h,"samples.tsv"),na.strings="")
+source("study_inputs/sample_key.R")
+meta=read_sample_key()
 stopifnot(identical(surface_ids,sprintf("C%02d",4:12)), setequal(ids,meta$sample_id))
 idx=which(x$KO=="K05922")
 shared=x$GeneName[idx] %in% ann[KO=="K06281",GeneName]

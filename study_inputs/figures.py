@@ -1,5 +1,6 @@
 from pathlib import Path
 import csv, math, os
+from study_keys import mag_counts, sample_key
 import pymupdf as fitz
 B=Path('study_inputs/plot_data')
 P=Path("validation")
@@ -26,6 +27,17 @@ def save(i):
  d.subset_fonts();d.save(f,garbage=4,deflate=True);d.close()
 sites=['AZ','SG','LC','NA-S','NA-M','NA-D'];colors=['BE5032','C4891C','548B38','669DC0','366D99','153F62']
 ids=data('KO_PCoA.tsv')
+# Use the fitted models for the statistics and the archived scores for placement.
+with (P/'ordination_labels.tsv').open() as stream:
+ fitted=list(csv.DictReader(stream,delimiter='\t'))
+keys=[(s,m) for s in ('surface','depth') for m in ('PCoA','dbRDA')]
+if [(x['scope'],x['method']) for x in fitted]!=keys:
+ raise ValueError('Rebuild the four ordinations with study_inputs/ordination.R')
+def fmt(row,key,places):
+ value=float(row[key])
+ if not math.isfinite(value):raise ValueError((row,key))
+ return f'{value:.{places}f}'
+
 def box(x,y,w,h):
  p.draw_rect(fitz.Rect(x,y,x+w,y+h),color=c('455765'),width=.68)
 
@@ -49,7 +61,7 @@ for dep in (False,True):
    left=a+63;right=a+260;top=24;step=16.6;height=step*len(loads)
    scale=(right-left)/1.4
    z=left+.8*scale
-   t((left+right)/2,15,['PC1 (59.0%)','PC2 (12.9%)'][k],11,1,.5)
+   t((left+right)/2,15,f"PC{k+1} ("+fmt(fitted[0],"soil_PC"+str(k+1),1)+"%)",11,1,.5)
    for i,row in enumerate(loads):
     y=top+(i+.5)*step
     val=float(row['PC'+str(k+1)])
@@ -78,14 +90,14 @@ for dep in (False,True):
   y=off
   x0=a+47;y0=off+24;ww=213;hh=170
   t(a+4,off+15,'ABCD'[2*dep+j],14,1)
-  stats(x0+ww/2,off+14.4,*[('0.506','0.004'),('0.401','0.021'),('0.517','0.250'),('0.551','0.083')][2*dep+j])
+  stats(x0+ww/2,off+14.4,*[fmt(fitted[2*dep+j],field,3) for field in ('R2','adjusted_p')])
   mn,mx,lo,hi,xt,yt=[(-.146,.084,-.1,.085,[-.1,-.05,0,.05],[-.05,0,.05]),(-.76,.69,-.595,.70,[-.6,-.3,0,.3,.6],[-.5,-.25,0,.25,.5]),(-.149,.149,-.075,.085,[-.1,-.05,0,.05,.1],[-.05,0,.05]),(-.63,.78,-.67,.69,[-.6,-.3,0,.3,.6],[-.6,-.3,0,.3,.6])][dep*2+j]
   X=lambda v:x0+(v-mn)*ww/(mx-mn)
   Y=lambda v:y0+hh-(v-lo)*hh/(hi-lo)
   for v in xt:l(X(v),y0,X(v),y0+hh,grid if v else 'A1B1BC');t(X(v),y0+hh+12,str(v).replace('-','−'),8.5,0,.5)
   for v in yt:l(x0,Y(v),x0+ww,Y(v),grid if v else 'A1B1BC');t(x0-5,Y(v)+3,str(v).replace('-','−'),8.5,0,1)
   box(x0,y0,ww,hh)
-  nm='dbRDA' if j else 'PCoA';pct=[('47.4','17.4'),('82.2','17.8'),('69.1','13.7'),('83.5','16.5')][2*dep+j]
+  nm='dbRDA' if j else 'PCoA';pct=[fmt(fitted[2*dep+j],field,1) for field in ('axis1','axis2')]
   t(x0+ww/2,y0+hh+26,nm+'1 ('+pct[0]+'%)',10,0,.5);t(a+10,y0+hh/2,nm+'2 ('+pct[1]+'%)',10,0,.5,rot=90)
   scope='depth' if dep else 'surface'
   q={r['sample_id']:r for r in ids if r['scope']==scope}
@@ -139,6 +151,13 @@ labels=[
  ('Catecholate siderophore synthesis','','entABC',''),('EPS and aggregation','wza/gfcE','',''),
  ('Sulfur oxidation','fccB, soxABCXYZ','',''),('Sulfur redox (direction unresolved)','','',''),
  ('Hydrogenase homologues','','hyaA/hybO\nhyaB/hybC',''),('Putative CO oxidation','coxLMS\nI + II','coxLMS\nI + II','coxLMS\nII only'),('CBB carbon fixation',*['prk, rbcL, rbcS']*3)]
+def displayed_genes(cell):
+ compact={"ureABC","pqqBCDE","entABC","soxABCXYZ","coxLMS"}
+ genes=set()
+ for token in cell.replace("\n",", ").split(", "):
+  if token in compact:genes.update(token[:3]+letter for letter in token[3:])
+  elif token not in {"","I + II","II only"}:genes.add(token.split("/")[0])
+ return genes
 page(454,710)
 t(3,13,'A',13,1);t(21,13,'Resource-use markers',10.5,1)
 for k,lab in enumerate(['Genus','Phylum','Completeness / contamination','Assembly sample']):t(184,26+10*k,lab,8.2,1,1)
@@ -159,7 +178,8 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
   t(185,y+h/2+2.8,title,min(8.05,114/ft[0].text_length(title,1)),0,1)
   for j,cell in enumerate(r[1:]):
    key='Organic-acid weathering' if r[0]=='PQQ biosynthesis' else r[0]
-   assert bool(cell)==bool(calls[mags[j],key]),(key,j,cell)
+   actual={name.split("/")[0] for name in calls[mags[j],key]}
+   if displayed_genes(cell)!=actual:raise ValueError((key,mags[j],cell,actual))
    x=cols[j]
    if not cell:t(x,y+h/2+2.8,'–',8.4,0,0,grey);continue
    dot(x+2.8,y+h/2,color,3.1)
@@ -176,9 +196,9 @@ for x in [189.5,275,362]:l(x,64,x,y-3.5,grid,.5)
 y-=3.5
 # Panel B. Scale mapped reads by MAG length before computing each sample's share.
 import gzip
-with gzip.open('study_inputs/counts/mag_counts.tsv.gz','rt')as f:raw=list(csv.DictReader(f,delimiter='\t'))
+raw=list(mag_counts().values())
 with open('study_inputs/genomes/index.tsv')as f:sizes={r['MAG']:float(r['length_bp'])for r in csv.DictReader(f,delimiter='\t')}
-with open('study_inputs/counts/samples.tsv')as f:ids=[r['sample_id']for r in csv.DictReader(f,delimiter='\t')]
+ids=[r['sample_id']for r in sample_key()]
 mat={r['Sample']:[float(r[i])/sizes[r['Sample']]for i in ids]for r in raw}
 den=[sum(v[i]for v in mat.values()) for i in range(15)]
 y+=43

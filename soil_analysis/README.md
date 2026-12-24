@@ -2,9 +2,7 @@
 
 ## Journal article
 
-Place the two supplementary files provided with the article in a folder named `supplements` at the repository root. Use `Tables_S1-S4.xlsx` (Additional file 1) and `Supplementary_Data_S1.xlsx` (Additional file 2). They contain all workbook inputs for the soil, gene and genome analyses. The scripts use sheet names and the first data rows, so keep the workbook structure intact.
-
-The [journal workflow](../study_inputs/README.md) lists the commands and software versions. For the article, the S1A, S3B and S4 sheets supply the corresponding metadata, soil models and MAG records. The three KO analyses are worksheets in Supplementary Data S1. The same scripts also support the separately archived dissertation files below. Keep the two sets in different directories.
+Follow the [article instructions](../study_inputs/README.md#rebuild-the-reported-results) for the commands and tested software. Use the two workbooks supplied with the article in their own directory. Table S1A provides soil measurements, Table S3B the soil models and Table S4 the reference genomes. Supplementary Data S1 provides KO results, marker abundances, genome contributions and the complete heatmap matrix. The article runs the soil analysis before the additional measured-only checks.
 
 ## Dissertation only
 

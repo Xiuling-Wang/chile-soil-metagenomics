@@ -1,16 +1,14 @@
-# Chilean soil metagenomics: resource-use potential
-
-Code for **“Regional differentiation and genomic context of microbial resource-use potential along the Chilean Coastal Cordillera.”**
-
-**Sample identities.** The ENA archive [PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) contains 17 libraries. C03 (ERR17676175) and C18 (ERR17676190) retain their recorded labels, but their soil identities remain unresolved. We excluded both from every sample comparison. The pooled catalogue and the fixed reference retain their sequences, including 46 MAGs from the two libraries. Use [the run key](study_inputs/audit/ENA_runs.tsv) and [the identity checks](study_inputs/audit/sample_identity.tsv) to select the 15 analysed libraries. C02 yielded no library.
+# Regional differentiation and genomic context of soil microbial resource-use potential along the Chilean Coastal Cordillera
 
 ## Journal article
 
-[Rebuild Tables S2B and S3A, audit marker assignments and inspect the sensitivity analyses](study_inputs/README.md#rebuild-the-reported-results). [Validation tables for the article and Chapter 4](study_inputs/audit/results/) include the original and alternative normalisations, measured-only soil models, genome subsets and Fig. 5B source values.
+Download the repository and place the two article supplements, `Tables_S1-S4.xlsx` and `Supplementary_Data_S1.xlsx`, in `supplements/` at the repository root. Follow the [article workflow](study_inputs/README.md#rebuild-the-reported-results) from that root.
 
-[Start here for the public analysis inputs and reproduction instructions](study_inputs/README.md). The package includes the 15-library count matrices, model-specific TMM offsets and designs, fixed 228-genome reference, protein alignments and figure source data. The [raw reads](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235) are public. For the article, use the two supplied workbooks, `Tables_S1-S4.xlsx` and `Supplementary_Data_S1.xlsx`. The journal workflow reads them directly.
+The workflow starts from archived counts and marker tables. The [sample key](study_inputs/counts/samples.tsv) identifies the 15 samples used in comparisons. Raw reads for the 17 sequenced libraries are available from [ENA PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235).
 
-See the [marker evidence](study_inputs/README.md#how-to-interpret-the-marker-tables) for K00436, K02361, the ten-sample pstS comparison and the MAG-level CO dehydrogenase signatures.
+- [Figure sources](study_inputs/README.md#figure-sources) link all ten figures to their inputs. The plotting script regenerates Figs. 2, 6 and S1.
+- [Marker evidence](study_inputs/README.md#how-to-interpret-the-marker-tables) covers hydrogenase candidates, isochorismate synthase, phosphate uptake and CO dehydrogenase homologues.
+- [Reference genomes](study_inputs/README.md#reference-genomes) include 228 MAGs and their assembly records.
 
 ## Separate dissertation archive · Chapter 4
 

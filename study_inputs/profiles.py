@@ -1,5 +1,6 @@
 """Within-pit contrasts and surface marker tests. Run from the repository root."""
 from pathlib import Path
+from study_keys import sample_key, mag_counts
 from collections import defaultdict
 import csv, gzip
 
@@ -36,7 +37,7 @@ for ko, gene in [("K02567", "napA"), ("K00368", "nirK"), ("K05922", "hydrogenase
                     *(t[ko]["FDR"] for t in pairs)])
 save("Surface_tests", "KO Marker Site_FDR KOref_site_FDR log2FC_NA_vs_SG FDR_NA_vs_SG FDR_LC_vs_SG FDR_NA_vs_LC", surface)
 
-na = {r["sample_id"]: (r["pit"], r["depth_cm"]) for r in read(src / "counts/samples.tsv")
+na = {r["sample_id"]: (r["pit"], r["depth_cm"]) for r in sample_key()
       if r["site"] == "NA"}
 top = {p: s for s, (p, d) in na.items() if d == "5-10"}
 tpm = {}
@@ -59,7 +60,7 @@ save("Pit_markers", "Pit Surface Subsoil Subsoil_cm KO Marker Surface_TPM Subsoi
 # Denominator is the sum of length-normalised counts for all 228 recovered MAGs.
 phy = {r["MAG"]: r["phylum"] for r in read(src / "audit/MAG_ORFs.tsv")}
 sizes = {r["MAG"]: float(r["length_bp"]) for r in read(src / "genomes/index.tsv")}
-counts = {r["Sample"]: r for r in read(src / "counts/mag_counts.tsv.gz")}
+counts = mag_counts()
 genes = defaultdict(set)
 for name in ("MAG_calls_reference", "Pst_components"):
     for r in read(src / ("audit/" + name + ".tsv")):

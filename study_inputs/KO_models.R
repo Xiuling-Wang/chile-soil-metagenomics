@@ -1,4 +1,4 @@
-# From the repository root: Rscript --vanilla study_inputs/KO_models.R output
+# From the repository root: Rscript --vanilla study_inputs/KO_models.R KO_results
 # Inputs are the archived subset-specific offsets and fixed fractional KO counts.
 suppressPackageStartupMessages(library(edgeR))
 if (as.character(packageVersion("edgeR"))!="4.6.3" || as.character(packageVersion("limma"))!="3.64.3")
@@ -10,7 +10,8 @@ stopifnot(length(args)==1L)
 dir.create(args[1],recursive=TRUE,showWarnings=FALSE)
 base <- file.path("study_inputs","counts")
 tab <- function(n) read.delim(file.path(base,n),check.names=FALSE,stringsAsFactors=FALSE)
-samples <- tab("samples.tsv")
+source("study_inputs/sample_key.R")
+samples <- read_sample_key()
 counts <- readRDS(file.path(base,"KO_counts_15.rds"))
 off <- tab("TMM_offsets.tsv")
 membership <- tab("KO_filter_membership.tsv.gz")
@@ -20,6 +21,15 @@ n <- c(A_surface=6934L,AB_depth=7704L,AB_complete_depth=7500L)
 for (key in names(n)) {
   dm <- tab(paste0("KO_design_",key,".tsv"))
   id <- dm$sample_id
+  key_rows <- samples[match(id,samples$sample_id),]
+  stopifnot(!anyNA(key_rows))
+  if (key == "A_surface") {
+    stopifnot(all(dm$groupNB == (key_rows$site == "NA")), all(dm$groupLC == (key_rows$site == "LC")))
+  } else {
+    stopifnot(all(key_rows$site == "NA"))
+    for (pit in intersect(c("pitNB2","pitNB3"),names(dm)))
+      stopifnot(all(dm[[pit]] == (key_rows$pit == sub("^pitNB","NA",pit))))
+  }
   design <- as.matrix(dm[,-1,drop=FALSE])
   rownames(design) <- id
   coeff <- grep("^group",colnames(design))

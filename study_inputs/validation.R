@@ -8,7 +8,8 @@ library(data.table); library(vegan); library(permute);library(edgeR)
 setDTthreads(2)
 readc=function(file,head=TRUE) fread(cmd=paste("gzip -cd study_inputs/counts/",file,".tsv.gz",sep=""),header=head,na.strings="")
 k=readRDS("study_inputs/counts/KO_counts_15.rds")
-meta=fread("study_inputs/counts/samples.tsv",na.strings="")
+source("study_inputs/sample_key.R")
+meta=read_sample_key()
 g=readc("gene_counts");leng=readc("gene_lengths",FALSE);ann=readc('gene_to_KO')
 id=meta$sample_id;stopifnot(identical(names(g)[-1],id),!anyDuplicated(g$GeneName),!anyDuplicated(leng[[1]]))
 idx=match(ann$GeneName,g$GeneName);l=leng[[2]][match(g$GeneName,leng[[1]])]
@@ -24,6 +25,7 @@ cat("KO raw max dif",err,"\n")
 rm(leng,ann,idx,raw,z);invisible(gc())
 hbray=function(x)as.matrix(vegdist(decostand(t(x),"hellinger"),"bray"))
 mc=readc("mag_counts");mg=fread("study_inputs/genomes/index.tsv")
+stopifnot(nrow(mc)==228L,!anyDuplicated(mc$Sample),setequal(mc$Sample,mg$MAG))
 mt=as.matrix(mc[,..id])/mg$length_bp[match(mc$Sample,mg$MAG)]
 rownames(mt)=mc$Sample
 dists=list(gene=as.matrix(read.delim('soil_analysis/inputs/gene_Hellinger_Bray_15.tsv',row.names=1)),KO=hbray(kt),MAG=hbray(mt))
