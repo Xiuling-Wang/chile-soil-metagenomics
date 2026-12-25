@@ -50,7 +50,7 @@ txt=function(x,y,t,size=9.5,face='plain',just='left')grid.text(t,x,y,just=just,g
 txt(.012,.97,"A",14,'bold')
 txt(.204,.262,"Mean relative abundance",9.6,'bold')
 if (article) {
-  txt(.204,.229,expression("‰,"~log[10]~"scale"),9.2)
+  txt(.204,.229,expression(log[10]*"("*"‰"*" + 0.001)"),9.2)
 } else {
   txt(.204,.229,"log10 per mille",9.2)
 }

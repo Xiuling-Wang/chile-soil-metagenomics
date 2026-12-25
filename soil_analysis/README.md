@@ -48,7 +48,7 @@ For each of 228 MAGs the script checks pstS, ppk1 and phoD against MAG_calls and
 
 ## Supporting measurements
 
-The mapped fraction uses SAMtools reads_mapped divided by raw_total_sequences in inputs/mapping_counts.tsv. Per-genome relative abundances use the counts and genome lengths in the `MAG_reads` sheet of Data C1. For Figure C2A, use the supplied bacterial tree, Table C4 and the same sheet in Data C1 with ape, dplyr, ggplot2, ggtree, ggnewscale, grid, ragg, RColorBrewer and readxl. The plot identifies MAG166 as the sister of MAG122.
+The [library totals](inputs/mapping_counts.tsv) use individual reads for the mapped fraction. Genome abundance uses length-normalised CoveragePileup counts in physical coverage mode. See [count definitions](../study_inputs/README.md#read-counts-and-mag-abundance). For Figure C2A, use the supplied bacterial tree, Table C4 and the same sheet in Data C1 with ape, dplyr, ggplot2, ggtree, ggnewscale, grid, ragg, RColorBrewer and readxl. The plot identifies MAG166 as the sister of MAG122.
 
 Run with Python 3.9 or later from the repository root. The script writes TSV files in the output directory.
 

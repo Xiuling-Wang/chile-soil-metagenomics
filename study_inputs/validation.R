@@ -60,7 +60,16 @@ mods=readc("curated_feature_sample_TPM")[tier=="primary"]
 ans=list()
 for(variant in unique(mods$analysis_variant))for(mod in unique(mods$module))for(key in c('surface','depth')){
  ii=sets[[key]]
- z=mods[analysis_variant==variant&module==mod];mm=xtabs(TPM~marker+sample_id,z);x=as.matrix(mm[,id[ii]]);d=as.dist(hbray(x))
+ z=mods[analysis_variant==variant & module==mod]
+ # Preserve the archived category order independently of display names and locale.
+ # Reordering rows can shift the last digits of the spatial median in PERMDISP.
+ if (variant == "sensitivity_category_fractional" && mod == "pedogenic_resource_acquisition") {
+   features <- c("Catecholate siderophore synthesis", "EPS and aggregation",
+                 "PQQ biosynthesis genes and gcd", "P acquisition")
+   stopifnot(setequal(z$marker, features))
+   z[, marker := factor(marker, levels = features)]
+ }
+ mm=xtabs(TPM~marker+sample_id,z);x=as.matrix(mm[,id[ii]]);d=as.dist(hbray(x))
  ans[[length(ans)+1]]=cbind(data.frame(variant,mod,key),fit(d,ii,key,TRUE))
 }
 df=as.data.table(do.call(rbind,ans));df[,c("BH","dBH"):=list(p.adjust(p,"BH"),p.adjust(dp,"BH")),by=variant]

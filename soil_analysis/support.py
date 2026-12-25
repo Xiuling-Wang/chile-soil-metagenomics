@@ -19,7 +19,13 @@ rows=[]
 for x in read(src/'inputs/mapping_counts.tsv'):
     a,b=int(x['reads_mapped']),int(x['raw_total_sequences'])
     assert 0<a<=b
-    rows.append([x['Sample'],a,b,100*a/b])
+    paired = int(x['reads_properly_paired'])
+    extra = int(x['supplementary_alignments'])
+    physical = int(x['pileup_physical'])
+    if paired % 2 or physical != a - paired // 2 + extra:
+        raise ValueError(f"CoveragePileup tally differs for {x['Sample']}")
+    rows.append([x['Sample'], a, b, 100*a/b, paired, extra, physical])
 assert len(set(x[0]for x in rows))==len(rows)==15
 assert [round(f([r[3]for r in rows]),2)for f in (min,median,max)]==[16.58,24.44,56.68]
-save('MAG_mapping',['Sample ID','Mapped reads','All reads','Mapped (%)'],rows)
+save('MAG_mapping',['Sample ID','Mapped reads','All reads','Mapped (%)',
+                    'Properly paired reads','Supplementary alignments','Physical counts'],rows)

@@ -26,6 +26,7 @@ python3 study_inputs/cox_signatures.py
 python3 study_inputs/profiles.py
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
+Rscript --vanilla study_inputs/reporting.R
 ~~~
 
 The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 20 [reference tables](audit/results/). The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
@@ -42,6 +43,24 @@ The workflow checks the retained KO set against the frozen filtering decisions. 
 
 The soil script fits the first 16 models in Table S3B and writes S3B_environment.tsv. The last four rows are measured-only models. Reproduce those rows with study_inputs/validation.R, using scenarios all-observed-PCA12 and also-no-AZ-PCA11 in validation/observed.tsv.
 
+### Read counts and MAG abundance
+
+[Library statistics](../soil_analysis/inputs/mapping_counts.tsv) and [per-genome counts](counts/mag_counts.tsv.gz) originate from the same alignments. In Fig. S3 the unit is a single quality-filtered read. Divide SAMtools `reads_mapped` by `raw_total_sequences` and multiply by 100. Each mate counts separately. The median across the 15 libraries is 24.4%.
+
+For genome abundances, CoveragePileup 39.06 used `physical=t` and `minmapq=0`. Secondary alignments were excluded. A properly paired fragment counts once. In these 15 libraries the sum across 228 genomes equals `reads_mapped - reads_properly_paired / 2 + supplementary_alignments`. The `pileup_physical` column records the independent total from each log. Divide each genome's physical count by its length, then divide by the sum of all 228 length-normalised counts in that sample. Multiply by 100 for percentages. For the 182-genome comparison, omit MAGs assembled from C03 or C18 and rescale within each sample before ranking.
+
+[Reporting checks](reporting.R) write these tables under `validation/`.
+
+| File | Interpretation |
+|---|---|
+| mapping_units.tsv | Library-level SAMtools counts, physical counts and sums from the individual MAGs |
+| marker_overlap.tsv | Omnibus tests passing BH FDR < 0.05 under both sets of TMM offsets, for all KOs and for the marker panel |
+| category_directions.tsv | Sign of the change from 5–10 to 60–80 cm for each complete profile and the two-pit mean. The columns compare screened TPM and whole-KO TMM-CPM. |
+| wza_carriers.tsv | Combined relative abundance of the 33 MAGs carrying wza/gfcE |
+| ranked_Pst_Ppk1.tsv | Joint carriers among the five most abundant genomes and their contribution to total MAG abundance in each reference set |
+
+The three KO test sheets in Supplementary Data S1 use KO IDs as keys. The two example fields contain gene-level annotations where available. The panel symbol comes from the 70 markers in Table S2A. A blank panel symbol means the KO is outside this panel. For K02361 the catalogue label entC and the panel label entC/menF refer to the same KO.
+
 ### Figure sources
 
 | Figure | Input | Check |
@@ -49,13 +68,15 @@ The soil script fits the first 16 models in Table S3B and writes S3B_environment
 | 1 | Table S1A and [soil means](plot_data/soil_observed_group_means.tsv) | Panel D uses measured means. The soil PCA uses 144 measurements and 21 estimates. |
 | 2 and S1 | [Distances](../soil_analysis/inputs/), [scores and loadings](plot_data/), Tables S3A and S3B | The [ordination script](ordination.R) checks coordinates and writes fitted statistics and axis percentages to validation/ordination_labels.tsv. Surface PCoA displays AZ but the site test uses the three replicated sites. |
 | 3 and 4 | [Screened TPM](counts/curated_feature_sample_TPM.tsv.gz) and Heatmap_TPM in Supplementary Data S1 | Select `primary_marker_fractional` and `tier = primary`. Standardize log10(TPM + 1) within each marker using the sample SD. The colour scale ends at ±2.5. Marker_samples covers the tests only. |
-| 5 | Table S4, MAG_calls and [mapped read counts](counts/mag_counts.tsv.gz) | Scale by MAG length and sum across 228 MAGs. Panel B includes phyla with ≥5 genomes and includes zero values in mean marker density. |
+| 5 | Table S4, MAG_calls and [physical counts](counts/mag_counts.tsv.gz) | Scale by MAG length and sum across 228 MAGs. Panel B includes phyla with ≥5 genomes and includes zero values in mean marker density. |
 | 6 | [Selected markers](audit/Selected_MAG_markers.tsv), [motifs](audit/results/Cox_signatures.tsv) and [31 displayed ORFs](audit/Selected_MAG_neighbourhoods.tsv) | Check gene labels against the calls. Coordinates are 1-based and inclusive. Only MAG156 contig 25 is reversed for display. |
 | 7 | [K10944 proteins and provenance](AmoA/) | See the optional protein analysis below and the accession metadata for reference attribution. |
 | S2 | [Bacterial tree](../soil_analysis/inputs/bacteria.nwk), [archaeal tree](audit/gtdbtk.ar53.nwk) and [tips](audit/archaea_tips.tsv) | Compare whole-study bacterial means and group-specific archaeal means with MAG_by_sample. |
 | S3 | [Mapped and total reads](../soil_analysis/inputs/mapping_counts.tsv) | Compare with MAG_mapping using all quality-filtered reads per sample. |
 
 For Fig. 6C, the four regions use a common 0–11 kb axis. On MAG156 contig 5 the interval covers positions 27,655–38,439, from ppk1 through pstB. The gap between ppk1 and pstS is 4,777 bp. The [Pst component calls](audit/Pst_components.tsv) give the corresponding ORF identifiers. The expanded neighbourhood table in Supplementary Data S1 includes five additional MAG166 ORFs. The curated marker panel in Fig. 6A and the neighbourhood annotations in Fig. 6C serve different purposes.
+
+Figs. 4A and 5B group the PQQ biosynthesis genes pqqA–E with gcd. Any qualifying gene contributes to the category. Among the recovered genomes, 67 have a pqq gene and only MAG089 has gcd. The three genomes in Fig. 6A carry pqq genes and lack gcd. The CO dehydrogenase category in Fig. 5B counts any coxS, coxM or coxL homologue. Motif assignments apply only to CoxL.
 
 In Fig. 5B, blank cells indicate no accepted marker in that category. The mean includes genomes with zero hits. The reporting script uses “Hydrogenase homologues” for the archived “Hydrogenase homologs” category.
 

@@ -182,7 +182,7 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
   title={'Putative CO oxidation':'CO dehydrogenase homologues','Catecholate siderophore synthesis':'Catecholate-related genes','Hydroxylamine oxidation':'K10535 candidates'}.get(r[0],r[0])
   t(185,y+h/2+2.8,title,min(8.05,114/ft[0].text_length(title,1)),0,1)
   for j,cell in enumerate(r[1:]):
-   key='Organic-acid weathering' if r[0]=='PQQ biosynthesis' else r[0]
+   key='PQQ biosynthesis genes and gcd' if r[0]=='PQQ biosynthesis' else r[0]
    actual={name.split("/")[0] for name in calls[mags[j],key]}
    if displayed_genes(cell)!=actual:raise ValueError((key,mags[j],cell,actual))
    x=cols[j]

@@ -5,10 +5,10 @@ MAG122	Bradyrhizobium	Pseudomonadota	Nitrogen transformations	Urea hydrolysis	ur
 MAG122	Bradyrhizobium	Pseudomonadota	Nitrogen transformations	Urea hydrolysis	ureB	K01429	MAG122_MAG122_265_6	MAG122_265	3610	3915	-	urease subunit beta [EC:3.5.1.5]	
 MAG122	Bradyrhizobium	Pseudomonadota	Nitrogen transformations	Urea hydrolysis	ureA	K01430	MAG122_MAG122_265_7	MAG122_265	4103	4405	-	urease subunit gamma [EC:3.5.1.5]	
 MAG122	Bradyrhizobium	Pseudomonadota	Nitrogen transformations	Urea hydrolysis	ureC	K01428	MAG122_MAG122_56_3	MAG122_56	1343	3052	-	urease subunit alpha [EC:3.5.1.5]	
-MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	Organic-acid weathering	pqqE	K06139	MAG122_MAG122_115_1	MAG122_115	2	1006	-	PqqA peptide cyclase [EC:1.21.98.4]	
-MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	Organic-acid weathering	pqqD	K06138	MAG122_MAG122_115_2	MAG122_115	1003	1320	-	pyrroloquinoline quinone biosynthesis protein D	
-MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	Organic-acid weathering	pqqC	K06137	MAG122_MAG122_115_3	MAG122_115	1398	2177	-	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
-MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	Organic-acid weathering	pqqB	K06136	MAG122_MAG122_115_4	MAG122_115	2174	3103	-	pyrroloquinoline quinone biosynthesis protein B	
+MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqE	K06139	MAG122_MAG122_115_1	MAG122_115	2	1006	-	PqqA peptide cyclase [EC:1.21.98.4]	
+MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqD	K06138	MAG122_MAG122_115_2	MAG122_115	1003	1320	-	pyrroloquinoline quinone biosynthesis protein D	
+MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqC	K06137	MAG122_MAG122_115_3	MAG122_115	1398	2177	-	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
+MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqB	K06136	MAG122_MAG122_115_4	MAG122_115	2174	3103	-	pyrroloquinoline quinone biosynthesis protein B	
 MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	P acquisition	phoD	K01113	MAG122_MAG122_12_39	MAG122_12	41044	42594	-	alkaline phosphatase D [EC:3.1.3.1]	
 MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	P acquisition	pstS	K02040	MAG122_MAG122_143_15	MAG122_143	14513	15523	-	phosphate transport system substrate-binding protein	
 MAG122	Bradyrhizobium	Pseudomonadota	Mineral-resource acquisition	P acquisition	phoD	K01113	MAG122_MAG122_147_16	MAG122_147	13270	14739	+	alkaline phosphatase D [EC:3.1.3.1]	
@@ -66,13 +66,13 @@ MAG138	Actinophytocola	Actinomycetota	Nitrogen transformations	Assimilatory nitr
 MAG138	Actinophytocola	Actinomycetota	Nitrogen transformations	Urea hydrolysis	ureA	K01430	MAG138_MAG138_80_5	MAG138_80	4610	4912	+	urease subunit gamma [EC:3.5.1.5]	
 MAG138	Actinophytocola	Actinomycetota	Nitrogen transformations	Urea hydrolysis	ureB	K01429	MAG138_MAG138_80_6	MAG138_80	4925	5236	+	urease subunit beta [EC:3.5.1.5]	
 MAG138	Actinophytocola	Actinomycetota	Nitrogen transformations	Urea hydrolysis	ureC	K01428	MAG138_MAG138_80_7	MAG138_80	5233	6954	+	urease subunit alpha [EC:3.5.1.5]	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqC	K06137	MAG138_MAG138_162_9	MAG138_162	7347	8042	+	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqD	K06138	MAG138_MAG138_162_10	MAG138_162	8050	8361	+	pyrroloquinoline quinone biosynthesis protein D	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqE	K06139	MAG138_MAG138_162_11	MAG138_162	8352	9449	+	PqqA peptide cyclase [EC:1.21.98.4]	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqB	K06136	MAG138_MAG138_162_12	MAG138_162	9446	10312	+	pyrroloquinoline quinone biosynthesis protein B	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqC	K06137	MAG138_MAG138_51_21	MAG138_51	20842	21573	+	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqD	K06138	MAG138_MAG138_51_22	MAG138_51	21570	21827	+	pyrroloquinoline quinone biosynthesis protein D	
-MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	Organic-acid weathering	pqqE	K06139	MAG138_MAG138_51_23	MAG138_51	21824	22942	+	PqqA peptide cyclase [EC:1.21.98.4]	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqC	K06137	MAG138_MAG138_162_9	MAG138_162	7347	8042	+	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqD	K06138	MAG138_MAG138_162_10	MAG138_162	8050	8361	+	pyrroloquinoline quinone biosynthesis protein D	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqE	K06139	MAG138_MAG138_162_11	MAG138_162	8352	9449	+	PqqA peptide cyclase [EC:1.21.98.4]	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqB	K06136	MAG138_MAG138_162_12	MAG138_162	9446	10312	+	pyrroloquinoline quinone biosynthesis protein B	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqC	K06137	MAG138_MAG138_51_21	MAG138_51	20842	21573	+	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqD	K06138	MAG138_MAG138_51_22	MAG138_51	21570	21827	+	pyrroloquinoline quinone biosynthesis protein D	
+MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqE	K06139	MAG138_MAG138_51_23	MAG138_51	21824	22942	+	PqqA peptide cyclase [EC:1.21.98.4]	
 MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	P acquisition	phoD	K01113	MAG138_MAG138_114_10	MAG138_114	9958	11499	-	alkaline phosphatase D [EC:3.1.3.1]	
 MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	P acquisition	pstS	K02040	MAG138_MAG138_241_9	MAG138_241	5600	6733	-	phosphate transport system substrate-binding protein	
 MAG138	Actinophytocola	Actinomycetota	Mineral-resource acquisition	P acquisition	pstS	K02040	MAG138_MAG138_26_49	MAG138_26	46825	48483	-	phosphate transport system substrate-binding protein	
@@ -97,7 +97,7 @@ MAG138	Actinophytocola	Actinomycetota	Alternative-energy chemolithotrophy	Putati
 MAG138	Actinophytocola	Actinomycetota	Alternative-energy chemolithotrophy	CBB carbon fixation	rbcL/cbbL	K01601	MAG138_MAG138_53_30	MAG138_53	31631	33097	+	ribulose-bisphosphate carboxylase large chain [EC:4.1.1.39]	contig 53 (CBB)
 MAG138	Actinophytocola	Actinomycetota	Alternative-energy chemolithotrophy	CBB carbon fixation	rbcS/cbbS	K01602	MAG138_MAG138_53_31	MAG138_53	33108	33425	+	ribulose-bisphosphate carboxylase small chain [EC:4.1.1.39]	contig 53 (CBB)
 MAG138	Actinophytocola	Actinomycetota	Alternative-energy chemolithotrophy	CBB carbon fixation	prk	K00855	MAG138_MAG138_53_36	MAG138_53	37437	38318	+	phosphoribulokinase [EC:2.7.1.19]	contig 53 (CBB)
-MAG156	CF-13	Dormibacterota (AD3)	Mineral-resource acquisition	Organic-acid weathering	pqqC	K06137	MAG156_MAG156_29_10	MAG156_29	11499	12158	-	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
+MAG156	CF-13	Dormibacterota (AD3)	Mineral-resource acquisition	PQQ biosynthesis genes and gcd	pqqC	K06137	MAG156_MAG156_29_10	MAG156_29	11499	12158	-	pyrroloquinoline-quinone synthase [EC:1.3.3.11]	
 MAG156	CF-13	Dormibacterota (AD3)	Mineral-resource acquisition	P acquisition	ppk1	K00937	MAG156_MAG156_5_23	MAG156_5	27655	29877	+	polyphosphate kinase [EC:2.7.4.1]	contig 5 (ppk1–pstS)
 MAG156	CF-13	Dormibacterota (AD3)	Mineral-resource acquisition	P acquisition	pstS	K02040	MAG156_MAG156_5_30	MAG156_5	34655	35764	+	phosphate transport system substrate-binding protein	contig 5 (ppk1–pstS)
 MAG156	CF-13	Dormibacterota (AD3)	Alternative-energy chemolithotrophy	Putative CO oxidation	coxL/cutL	K03520	MAG156_MAG156_131_8	MAG156_131	5953	8118	-	aerobic carbon-monoxide dehydrogenase large subunit [EC:1.2.5.3]	
