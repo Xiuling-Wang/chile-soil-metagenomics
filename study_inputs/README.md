@@ -76,13 +76,24 @@ The three KO test sheets in Supplementary Data S1 use KO IDs as keys. The two ex
 
 For Fig. 6C, the four regions use a common 0–11 kb axis. On MAG156 contig 5 the interval covers positions 27,655–38,439, from ppk1 through pstB. The gap between ppk1 and pstS is 4,777 bp. The [Pst component calls](audit/Pst_components.tsv) give the corresponding ORF identifiers. The expanded neighbourhood table in Supplementary Data S1 includes five additional MAG166 ORFs. The curated marker panel in Fig. 6A and the neighbourhood annotations in Fig. 6C serve different purposes.
 
-Figs. 4A and 5B group the PQQ biosynthesis genes pqqA–E with gcd. Any qualifying gene contributes to the category. Among the recovered genomes, 67 have a pqq gene and only MAG089 has gcd. The three genomes in Fig. 6A carry pqq genes and lack gcd. The CO dehydrogenase category in Fig. 5B counts any coxS, coxM or coxL homologue. Motif assignments apply only to CoxL.
+Figs. 4A and 5B group the PQQ biosynthesis genes pqqA–E with gcd. Any qualifying gene contributes to the category. Among the recovered genomes, 67 have a pqq gene and only MAG089 has gcd. The three genomes in Fig. 6A carry pqq genes and lack gcd.
 
 In Fig. 5B, blank cells indicate no accepted marker in that category. The mean includes genomes with zero hits. The reporting script uses “Hydrogenase homologues” for the archived “Hydrogenase homologs” category.
 
 For Fig. S2 the colour scales show mean relative abundance in parts per thousand on a log10 scale. For each sample, divide each genome's length-normalised count by the total across all 228 MAGs. Average across the 15 samples for panel A or within each group for panel B. Transform each mean as log10(mean fraction × 1,000 + 0.001). The [panel A script](../soil_analysis/figure_C2A.R) uses the two article workbooks when invoked as Rscript soil_analysis/figure_C2A.R supplements validation/Figures.
 
 To regenerate Figs. 2, 6 and S1 after the checks, run `python3 study_inputs/figures.py` with PyMuPDF and set `FIG_FONT_DIR` to the folder containing the Arial, Arial Bold, Arial Italic and Arial Bold Italic TTF files. The PDFs are written to `validation/Figures/`. The historical root requirements file covers earlier scripts.
+
+#### Figure 5B marker labels
+
+The [reference table](audit/results/Figure5B.tsv) retains the category names used to group hits. The figure labels describe the evidence for each group. The same genes contribute to each pair of labels.
+
+| Archived category | Figure 5B label | Interpretation |
+|---|---|---|
+| DNRA | Nitrite-to-ammonium reduction | NirBD can reduce nitrite to ammonium in both assimilatory and dissimilatory pathways. The MAG calls in Supplementary Data S1 use the reaction name. |
+| Hydroxylamine oxidation | K10535 candidates | Three candidate genes occur in the community catalogue. None qualified in the recovered MAGs. |
+| Catecholate siderophore synthesis | Catecholate-related genes | The K02361 product also contributes to menaquinone biosynthesis. |
+| Putative CO oxidation | CO dehydrogenase homologues | Any coxS, coxM or coxL homologue counts. Motif assignments apply only to CoxL. |
 
 ### Reference genomes
 

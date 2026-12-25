@@ -7,7 +7,7 @@ Download the repository and place the two article supplements, `Tables_S1-S4.xls
 The workflow starts from archived counts and marker tables. The [sample key](study_inputs/counts/samples.tsv) identifies the 15 samples used in comparisons. Raw reads for the 17 sequenced libraries are available from [ENA PRJEB123235](https://www.ebi.ac.uk/ena/browser/view/PRJEB123235).
 
 - [Read counts and MAG abundance](study_inputs/README.md#read-counts-and-mag-abundance) explains the two counting units. The [article checks](study_inputs/reporting.R) compare the 15 libraries, both TMM references, paired depth contrasts and the top five genomes in each layer.
-- [Figure sources](study_inputs/README.md#figure-sources) link all ten figures to their inputs. The plotting script regenerates Figs. 2, 6 and S1. The [Fig. 6C regions](study_inputs/audit/Selected_MAG_neighbourhoods.tsv) include the complete phosphate transport gene cluster in MAG156.
+- [Figure sources](study_inputs/README.md#figure-sources) link all ten figures to their inputs. The [Fig. 5B label key](study_inputs/README.md#figure-5b-marker-labels) matches archived categories to the terms used in the article. The plotting script regenerates Figs. 2, 6 and S1. The [Fig. 6C regions](study_inputs/audit/Selected_MAG_neighbourhoods.tsv) include the complete phosphate transport gene cluster in MAG156.
 - [Marker evidence](study_inputs/README.md#how-to-interpret-the-marker-tables) covers hydrogenase candidates, isochorismate synthase, phosphate uptake and CO dehydrogenase homologues.
 - [Reference genomes](study_inputs/README.md#reference-genomes) include 228 MAGs and their assembly records.
 
