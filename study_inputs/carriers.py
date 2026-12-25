@@ -31,6 +31,10 @@ def decide(rule,name,d):
     return token('(cox|cut)'+rule[3].lower()) or bool(re.search('carbon monoxide dehydrogenase.{0,40}'+size,d))
 
 registry=list(rows(src/'counts/curated_marker_registry.tsv.gz'))
+# Retain the original registry and harmonise the reported category spelling.
+for row in registry:
+    if row['category']=='Hydrogenase homologs':
+        row['category']='Hydrogenase homologues'
 rules=defaultdict(list)
 for r in registry:rules[r['KO']].append(r)
 accepted=set()

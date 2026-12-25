@@ -41,10 +41,11 @@ def fmt(row,key,places):
 def box(x,y,w,h):
  p.draw_rect(fitz.Rect(x,y,x+w,y+h),color=c('455765'),width=.68)
 
-def stats(x,y,r2,q):
+def stats(x,y,r2,q,rightalign):
  # Only the statistical symbols are italic. Keep the squared exponent upright.
- pieces=[('R',10.4,2,0),('2',7.1,0,-4.1),(' = '+r2,10,0,0),('      adjusted ',10,0,0),('p',10.4,2,0),(' = '+q,10,0,0)]
- x-=sum(ft[i].text_length(txt,size) for txt,size,i,_ in pieces)/2
+ pieces=[('R',10.4,2,0),('2',7.1,0,-4.1),(' = '+r2,10,0,0),('    adjusted ',10,0,0),('p',10.4,2,0),(' = '+q,10,0,0)]
+ if rightalign:x-=sum(ft[i].text_length(txt,size) for txt,size,i,_ in pieces)
+ bar(x-1.4,y-10.8,x+sum(ft[i].text_length(txt,size) for txt,size,i,_ in pieces)+1.4,y+2.2,'FFFFFF')
  for txt,size,i,dy in pieces:
   t(x,y+dy,txt,size,i)
   x+=ft[i].text_length(txt,size)
@@ -83,14 +84,14 @@ for dep in (False,True):
     x=z+val*scale
     l(x,bottom,x,bottom+2.6,grey,.65)
     t(x,bottom+12,str(val).replace('-','−'),8.5,0,.5)
-   t((left+right)/2,bottom+25,'Loading',10,0,.5)
+   t((left+right)/2,bottom+25,f'Loading on PC{k+1}',10.8,0,.5)
  off=264 if dep else 0
  for j in [0,1]:
   a=j*pitch
   y=off
   x0=a+47;y0=off+24;ww=213;hh=170
   t(a+4,off+15,'ABCD'[2*dep+j],14,1)
-  stats(x0+ww/2,off+14.4,*[fmt(fitted[2*dep+j],field,3) for field in ('R2','adjusted_p')])
+
   mn,mx,lo,hi,xt,yt=[(-.146,.084,-.1,.085,[-.1,-.05,0,.05],[-.05,0,.05]),(-.76,.69,-.595,.70,[-.6,-.3,0,.3,.6],[-.5,-.25,0,.25,.5]),(-.149,.149,-.075,.085,[-.1,-.05,0,.05,.1],[-.05,0,.05]),(-.63,.78,-.67,.69,[-.6,-.3,0,.3,.6],[-.6,-.3,0,.3,.6])][dep*2+j]
   X=lambda v:x0+(v-mn)*ww/(mx-mn)
   Y=lambda v:y0+hh-(v-lo)*hh/(hi-lo)
@@ -98,7 +99,7 @@ for dep in (False,True):
   for v in yt:l(x0,Y(v),x0+ww,Y(v),grid if v else 'A1B1BC');t(x0-5,Y(v)+3,str(v).replace('-','−'),8.5,0,1)
   box(x0,y0,ww,hh)
   nm='dbRDA' if j else 'PCoA';pct=[fmt(fitted[2*dep+j],field,1) for field in ('axis1','axis2')]
-  t(x0+ww/2,y0+hh+26,nm+'1 ('+pct[0]+'%)',10,0,.5);t(a+10,y0+hh/2,nm+'2 ('+pct[1]+'%)',10,0,.5,rot=90)
+  t(x0+ww/2,y0+hh+25,nm+'1 ('+pct[0]+'%)',11,0,.5);t(a+(13.2 if not dep else 13.7),Y(0),nm+'2 ('+pct[1]+'%)',11,0,.5,rot=90)
   scope='depth' if dep else 'surface'
   q={r['sample_id']:r for r in ids if r['scope']==scope}
   if j:
@@ -112,19 +113,23 @@ for dep in (False,True):
    key='dbRDA' if j else 'Axis';x=X(float(row[key+'1']));y1=Y(float(row[key+'2']));idx=sites.index(row['group'])
    dot(x,y1,colors[idx] if dep or idx!=3 else colors[4],3.8,(idx-3) if dep else 0)
    dx,dy=([[(0,15),(-14,2),(14,-6),(16,6),(-17,-6),(5,-9),(-17,-6),(9,15)],[(0,-9),(15,0),(-10,13),(-17,-6),(18,6),(-5,15),(16,4),(-7,-9)]] if dep else [[(0,15),(-15,6),(-11,16),(0,-9),(-5,-10),(-13,-7),(13,13),(16,-2),(1,15),(-1,15)],[(-1,-9),(-1,-9),(-18,2),(-1,-9),(4,15),(12,-10),(15,8),(-10,-9),(1,-9),(15,4)]] )[j][list(q).index(no)]
+   if j and not dep and no=='C04':dx,dy=(0,15)
+   if dep and j and no=='C17':dx,dy=(-17,-1)
    label='C14' if dep and no=='C14' else row['pit_display']
    u=ft[0].text_length(label,8.3)/2+.55
    bar(x+dx-u,y1+dy-6.55,x+dx+u,y1+dy+1.3,'FFFFFF')
    t(x+dx,y1+dy,label,8.3,0,.5)
+  stats(x0+ww-6 if j else x0+6,y0+14.5,*[fmt(fitted[2*dep+j],field,3) for field in ('R2','adjusted_p')],rightalign=bool(j))
 
  base=off+239
  if dep:
-  t(145,base+3,'Depth (cm)',9.6,1)
+  t(47,base+3,'Depth (cm)',9.6,1)
   keys=[(226,'5–10'),(295,'20–40'),(369,'60–80')]
  else:
-  t(146,base+3,'Site',9.8,1)
+  t(47,base+3,'Site',9.8,1)
   keys=[(193,'AZ'),(250,'SG'),(309,'LC'),(366,'NA')]
  for i,(x,label) in enumerate(keys):
+  x-=98 if dep else 99
   dot(x,base,colors[i+3] if dep else colors[i if i<3 else 4],3.8,i if dep else 0)
   t(x+9,base+3.3,label,9.7)
  save('S1' if dep else 2)
@@ -188,7 +193,10 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
     if r[0]=='Putative CO oxidation' and k:style=0
     if v=='entABC':v='entAB, K02361'
     assert ft[style].text_length(v,8.25)<77,(v,ft[style].text_length(v,8.25))
-    t(x+9,y+9+k*9.3,v,8.25,style)
+    if v=='entAB, K02361':
+     t(x+9,y+9,'entAB',8.25,2)
+     t(x+9+ft[2].text_length('entAB',8.25),y+9,', K02361',8.25)
+    else:t(x+9,y+9+k*9.3,v,8.25,style)
   y+=h
  y+=3.5
 for x in [189.5,275,362]:l(x,64,x,y-3.5,grid,.5)
@@ -223,6 +231,16 @@ dot(9,y+111,grey,2.7);t(16,y+114,'Sample',8);l(61,y+106,61,y+115,dark,1.2);t(67,
 y+=159
 t(3,y,'C',13,1);t(21,y,'Gene neighbourhoods',10.5,1)
 genes=tab('Selected_MAG_neighbourhoods.tsv')
+# Coordinates are inclusive. The displayed MAG156 region ends at pstB.
+pgenes={a['gene_label']:a for a in genes if a['contig']=='MAG156_5' and a['gene_label']}
+assert len(genes)==31
+for tag in ['ppk1','pstS','pstC','pstA','pstB']:
+ assert tag in pgenes
+assert pgenes['pstB']['gene_id'] in {a['GeneName'] for a in tab('Pst_components.tsv') if a['KO']=='K02036'}
+assert int(pgenes['pstS']['start_bp'])-int(pgenes['ppk1']['end_bp'])-1==4777
+assert int(pgenes['pstB']['start_bp'])-int(pgenes['pstA']['end_bp'])-1==17
+width_kb=11
+units=353/width_kb
 palette={'CBB markers':'287C70','Other CBB-cycle enzymes':'B8DCD2','P markers':'865390','Other pst genes':'DDC6E6','Other KO-annotated genes':'D6DBDD','No KO assignment':'FFFFFF'}
 for i,num in enumerate(['MAG122_3','MAG138_53','MAG156_25','MAG156_5']):
  yy=y+26+i*26;mid,no=num.split('_')
@@ -233,9 +251,10 @@ for i,num in enumerate(['MAG122_3','MAG138_53','MAG156_25','MAG156_5']):
  sub=[g for g in genes if g['contig']==num];assert sub,num
  for g in sub:
   left,right,start,end,strand=[int(g[a]) for a in ['region_start_bp','region_end_bp','start_bp','end_bp','strand']]
+  assert left<=start<=end<=right and right-left+1<=width_kb*1000
   lo,hi=(start-left,end+1-left) if g['reverse_display']=='False' else (right-end,right-start+1)
   direction=strand*(1 if g['reverse_display']=='False' else -1)
-  x,X=93+lo*.0353,93+hi*.0353
+  x,X=93+lo*(units/1000),93+hi*(units/1000)
   if direction<0:x,X=X,x
   b=X-direction*min(4,abs(X-x)*.45)
   p.draw_polyline([(x,yy-2.7),(b,yy-2.7),(b,yy-4.5),(X,yy),(b,yy+4.5),(b,yy+2.7),(x,yy+2.7)],closePath=True,width=.45,color=c('546473'),fill=c(palette[g['functional_class']]))
@@ -243,7 +262,7 @@ for i,num in enumerate(['MAG122_3','MAG138_53','MAG156_25','MAG156_5']):
    dx={'rbcL':-3,'rbcS':3,'pstC':-1,'pstA':1}.get(g['gene_label'],0)
    t((x+X)/2+dx,yy-6,g['gene_label'],8.05,3 if g['functional_class'] in ['CBB markers','P markers'] else 2,.5)
 l(93,y+114,446,y+114,dark)
-for v in range(0,11,2):x=93+35.3*v;l(x,y+114,x,y+117,dark);t(x,y+126,v,7.9,0,.5)
+for v in [*range(0,width_kb,2),width_kb]:x=93+units*v;l(x,y+114,x,y+117,dark);t(x,y+126,v,7.9,0,.5)
 t(268,y+138,'Position in region (kb)',8.25,0,.5)
 for i,lab in enumerate(palette):
  x=[9,166,296][i//2];yy=y+152+i%2*11
@@ -266,6 +285,21 @@ def check_layout():
             symbols = [s for b in pg.get_text('dict')['blocks'] for row in b.get('lines', [])
                        for s in row['spans'] if s['text'] in ('R', 'p')]
             assert len(symbols) == 4 and all('Italic' in s['font'] for s in symbols)
+            # The two ordinations occupy the bottom row. Check the actual PDF, not label settings.
+            plots=sorted([r['rect'] for r in frames if abs(r['rect'].height-170)<.05],key=lambda r:r.x0)
+            spans=[s for b in pg.get_text('dict')['blocks'] for row in b.get('lines',[]) for s in row['spans']]
+            assert len(plots)==2
+            key='Depth (cm)' if label=='S1' else 'Site'
+            assert abs(next(s['origin'][0] for s in spans if ' '.join(s['text'].split())==key)-plots[0].x0)<.1
+            pads=[r['rect'] for r in paths if r['fill']==(1.,1.,1.) and r['rect'].width>100]
+            other=[r['rect'] for r in paths if r['fill'] and r['rect'].width<95]
+            assert len(pads)==2 and not any(r.intersects(o) for r in pads for o in other)
+            for r,pad,title in zip(plots,pads,['PCoA2','dbRDA2']):
+                assert r.contains(pad)
+                assert sum(r.contains(fitz.Point(*s['origin'])) for s in symbols)==2
+                axis=next(s for s in spans if s['text'].startswith(title))
+                zero=next(s for s in spans if s['text']=='0' and 0<r.x0-s['bbox'][2]<9 and r.y0<s['origin'][1]<r.y1)
+                assert axis['size']>=11 and abs((axis['bbox'][1]+axis['bbox'][3])/2-(zero['origin'][1]-3))<.2
             if label == 'S1':
                 guides = [a['rect'] for a in paths if '2.25' in (a.get('dashes') or '')]
                 bars = [a['rect'] for a in paths if a['type'] == 'f' and abs(a['rect'].height - 10) < .02]
@@ -277,6 +311,7 @@ def check_layout():
                 assert 'Site' in pg.get_text().split()
     with fitz.open(P / 'Figures' / 'Figure_6.pdf') as doc:
         pg = doc[0]
+        assert 'pstB' in pg.get_text().split()
         tags = [next(w for w in pg.get_text('words') if w[4] == tag) for tag in 'ABC']
         assert max(w[0] for w in tags) - min(w[0] for w in tags) < .1
         for tag in tags[1:]:

@@ -49,7 +49,11 @@ print(p,vp=viewport(x=.5,y=.646,width=1,height=.708),newpage=FALSE)
 txt=function(x,y,t,size=9.5,face='plain',just='left')grid.text(t,x,y,just=just,gp=gpar(fontfamily='Arial',fontsize=size,fontface=face))
 txt(.012,.97,"A",14,'bold')
 txt(.204,.262,"Mean relative abundance",9.6,'bold')
-txt(.204,.229,"log10 per mille",9.2)
+if (article) {
+  txt(.204,.229,expression("‰,"~log[10]~"scale"),9.2)
+} else {
+  txt(.204,.229,"log10 per mille",9.2)
+}
 grid.raster(as.raster(matrix(colorRampPalette(co)(256),nrow=1)),x=.298,y=.197,width=.188,height=.017)
 for (v in c(lim[1],.5,lim[2]))txt(.204+.188*(v-lim[1])/diff(lim),.169,format(round(v,2)),8.5,just='center')
 txt(.49,.262,"Selected bacterial MAGs",9.6,'bold')

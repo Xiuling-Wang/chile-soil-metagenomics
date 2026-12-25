@@ -5,7 +5,7 @@ Acidobacteriota	14	Catecholate siderophore synthesis	0	0.0	0.0
 Acidobacteriota	14	DNRA	0	0.0	0.0
 Acidobacteriota	14	Denitrification	0	0.0	0.0
 Acidobacteriota	14	EPS and aggregation	14	100.0	0.9259040656458548
-Acidobacteriota	14	Hydrogenase homologs	0	0.0	0.0
+Acidobacteriota	14	Hydrogenase homologues	0	0.0	0.0
 Acidobacteriota	14	Hydroxylamine oxidation	0	0.0	0.0
 Acidobacteriota	14	N fixation	0	0.0	0.0
 Acidobacteriota	14	Nitrate/nitrite redox	0	0.0	0.0
@@ -21,7 +21,7 @@ Actinomycetota	97	Catecholate siderophore synthesis	6	6.185567010309279	0.016437
 Actinomycetota	97	DNRA	15	15.463917525773196	0.0731489779418714
 Actinomycetota	97	Denitrification	13	13.402061855670103	0.0496194140378814
 Actinomycetota	97	EPS and aggregation	32	32.98969072164948	0.11553583989957611
-Actinomycetota	97	Hydrogenase homologs	11	11.34020618556701	0.06197160727023459
+Actinomycetota	97	Hydrogenase homologues	11	11.34020618556701	0.06197160727023459
 Actinomycetota	97	Hydroxylamine oxidation	0	0.0	0.0
 Actinomycetota	97	N fixation	0	0.0	0.0
 Actinomycetota	97	Nitrate/nitrite redox	0	0.0	0.0
@@ -37,7 +37,7 @@ Chloroflexota	10	Catecholate siderophore synthesis	0	0.0	0.0
 Chloroflexota	10	DNRA	0	0.0	0.0
 Chloroflexota	10	Denitrification	0	0.0	0.0
 Chloroflexota	10	EPS and aggregation	0	0.0	0.0
-Chloroflexota	10	Hydrogenase homologs	0	0.0	0.0
+Chloroflexota	10	Hydrogenase homologues	0	0.0	0.0
 Chloroflexota	10	Hydroxylamine oxidation	0	0.0	0.0
 Chloroflexota	10	N fixation	0	0.0	0.0
 Chloroflexota	10	Nitrate/nitrite redox	0	0.0	0.0
@@ -53,7 +53,7 @@ Dormibacterota (AD3)	62	Catecholate siderophore synthesis	2	3.225806451612903	0.
 Dormibacterota (AD3)	62	DNRA	0	0.0	0.0
 Dormibacterota (AD3)	62	Denitrification	0	0.0	0.0
 Dormibacterota (AD3)	62	EPS and aggregation	0	0.0	0.0
-Dormibacterota (AD3)	62	Hydrogenase homologs	0	0.0	0.0
+Dormibacterota (AD3)	62	Hydrogenase homologues	0	0.0	0.0
 Dormibacterota (AD3)	62	Hydroxylamine oxidation	0	0.0	0.0
 Dormibacterota (AD3)	62	N fixation	0	0.0	0.0
 Dormibacterota (AD3)	62	Nitrate/nitrite redox	1	1.6129032258064515	0.004970425965505243
@@ -69,7 +69,7 @@ Gemmatimonadota	14	Catecholate siderophore synthesis	0	0.0	0.0
 Gemmatimonadota	14	DNRA	0	0.0	0.0
 Gemmatimonadota	14	Denitrification	1	7.142857142857143	0.024596615505706413
 Gemmatimonadota	14	EPS and aggregation	14	100.0	0.7174611053998932
-Gemmatimonadota	14	Hydrogenase homologs	0	0.0	0.0
+Gemmatimonadota	14	Hydrogenase homologues	0	0.0	0.0
 Gemmatimonadota	14	Hydroxylamine oxidation	0	0.0	0.0
 Gemmatimonadota	14	N fixation	0	0.0	0.0
 Gemmatimonadota	14	Nitrate/nitrite redox	0	0.0	0.0
@@ -85,7 +85,7 @@ Pseudomonadota	14	Catecholate siderophore synthesis	0	0.0	0.0
 Pseudomonadota	14	DNRA	2	14.285714285714286	0.04098902062167504
 Pseudomonadota	14	Denitrification	2	14.285714285714286	0.02707489317119954
 Pseudomonadota	14	EPS and aggregation	10	71.42857142857143	0.33327151368962166
-Pseudomonadota	14	Hydrogenase homologs	0	0.0	0.0
+Pseudomonadota	14	Hydrogenase homologues	0	0.0	0.0
 Pseudomonadota	14	Hydroxylamine oxidation	0	0.0	0.0
 Pseudomonadota	14	N fixation	0	0.0	0.0
 Pseudomonadota	14	Nitrate/nitrite redox	0	0.0	0.0
@@ -101,7 +101,7 @@ Thermoproteota	6	Catecholate siderophore synthesis	0	0.0	0.0
 Thermoproteota	6	DNRA	0	0.0	0.0
 Thermoproteota	6	Denitrification	2	33.333333333333336	0.23543181745262534
 Thermoproteota	6	EPS and aggregation	0	0.0	0.0
-Thermoproteota	6	Hydrogenase homologs	0	0.0	0.0
+Thermoproteota	6	Hydrogenase homologues	0	0.0	0.0
 Thermoproteota	6	Hydroxylamine oxidation	0	0.0	0.0
 Thermoproteota	6	N fixation	0	0.0	0.0
 Thermoproteota	6	Nitrate/nitrite redox	0	0.0	0.0
