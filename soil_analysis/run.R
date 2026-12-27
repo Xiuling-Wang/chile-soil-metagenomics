@@ -284,5 +284,74 @@ if (article) {
 save_table(top,"P_top_five_NA.tsv")
 message("Matched 147 additional carrier percentages and the NA top-five counts.")
 
+
+# Distinguish per-genome carriage, within-family frequency by abundance,
+# and the family's contribution to the NA minus SG topsoil difference.
+sxc <- has("soxC")
+nORF <- tabulate(match(calls[[1]][calls[[2]]=="soxC"],mag),nbins=length(mag))
+stopifnot(all((nORF>0)==sxc),sum(nORF)==25L,sum(sxc)==10L,sum(sox)==4L)
+ss <- if(article) "AS3:AS231" else "AV3:AV231"
+new <- sheet("MAG_by_sample",ss)
+check_new <- identical(names(new),"soxC ORFs")
+if(check_new) agree(nORF,new[[1]],"soxC ORFs")
+save_table(data.frame(MAG=mag,family=tax[[13]],soxC_ORFs=nORF,check.names=FALSE),
+           "soxC_membership.tsv")
+select <- list(all=rep(TRUE,length(mag)),
+               assembly=!(tax[[8]] %in% c("C03","C18")),
+               quality=tax[[2]]>=90 & tax[[3]]<5)
+stopifnot(all(vapply(select,sum,integer(1))==c(228,182,60)))
+sox_out <- list()
+both_out <- list()
+for (key in names(select)) {
+  keep <- select[[key]]
+  scaled <- 100*sweep(x,2,colSums(x[keep,,drop=FALSE]),"/")
+  share <- function(flag) colSums(scaled[keep & flag,,drop=FALSE])
+  val <- rbind(share(sxc),share(sox),share(sxc & !fam))
+  ns <- c(sum(keep & sxc),sum(keep & sox),sum(keep & sxc & !fam))
+  surf <- group_mean(val)[,c("SG","LC","NA-S")]
+  gap <- surf[,3]-surf[,1]
+  stopifnot(abs(gap[1]-sum(gap[2:3]))<1e-8,gap[1]>0)
+  st <- data.frame(reference=key,MAGs=sum(keep),
+                   carriers=c("All","Xanthobacteraceae","Other"),n=ns,
+                   SG=surf[,1],LC=surf[,2],NA_topsoil=surf[,3],
+                   NA_minus_SG_pp=gap,share_of_gap_pct=100*gap/gap[1])
+  sox_out[[key]] <- st
+  if(key=="all" && check_new) {
+    cmp_sox <- sheet("MAG_comparisons","A34:G37")
+    agree(st[4:9],cmp_sox[2:7],"soxC topsoil contrasts")
+    all_sox <- sheet("MAG_comparisons","A3:X31")[28,]
+    agree(c(group_mean(val)[1,],val[1,]),all_sox[3:23],"all soxC carriers")
+  }
+  sample_ids <- which(group %in% c("NA-S","NA-M","NA-D"))
+  joint_total <- share(joint)[sample_ids]
+  both <- share(joint & has("phoD"))[sample_ids]
+  stopifnot(all(joint_total>0))
+  both_out[[key]] <- data.frame(reference=key,MAGs=sum(keep),sample=id[sample_ids],
+                                  Pst_Ppk1_pct=joint_total,also_phoD_pct=both,
+                                  phoD_within_Pst_Ppk1_pct=100*both/joint_total)
+}
+save_table(do.call(rbind,sox_out),"soxC_topsoil.tsv")
+overlap <- do.call(rbind,both_out)
+if(!article && "P_overlap" %in% readxl::excel_sheets(dat)) {
+  ov <- sheet("P_overlap","A3:I27")
+  stopifnot(identical(ov[[2]],overlap$sample))
+  agree(ov[[1]],overlap$MAGs,"reference sets")
+  agree(ov[5:7],overlap[4:6],"Pst, Ppk1 and phoD denominators")
+}
+save_table(overlap,"P_overlap.tsv")
+# Figure 6A contrasts compare each of C13 and C14 with C15.
+p_part <- rbind(joint,joint & act,joint & ad3,joint & tax[[10]]=="Pseudomonadota")
+p_rel <- p_part %*% x
+p_delta <- t(p_rel[,c("C13","C14")]-p_rel[,"C15"])
+p_diff <- data.frame(comparison=c("C13-C15","C14-C15"),total=p_delta[,1],
+                     Actinomycetota=p_delta[,2],AD3=p_delta[,3],
+                     Pseudomonadota=p_delta[,4],other=p_delta[,1]-rowSums(p_delta[,2:4]))
+if("P_carriers" %in% readxl::excel_sheets(dat)) {
+  foot <- if(article) "D21:H23" else "D132:H134"
+  if(check_new) agree(p_diff[2:6],sheet("P_carriers",foot),"within-layer phosphate contrasts")
+}
+save_table(p_diff,"P_contrasts_pp.tsv")
+message("Reconstructed soxC carriers, two within-layer contrasts and 24 phosphorus summaries.")
+
 writeLines(capture.output(sessionInfo()),file.path(out,"session.txt"))
 message("Matched all 228 marker summaries and 22,138 omnibus KO adjustments.")

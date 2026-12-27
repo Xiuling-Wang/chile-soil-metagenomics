@@ -28,13 +28,17 @@ required = (
     'observed.tsv',
 )
 base = Path("study_inputs/audit/results")
-files = [(folder/name) for folder in (base, Path("validation")) for name in required]
+genome_tables = ('soxC_membership.tsv', 'soxC_topsoil.tsv', 'P_overlap.tsv', 'P_contrasts_pp.tsv')
+required += genome_tables
+def output(name):
+    return (Path("soil_results") if name in genome_tables else Path("validation")) / name
+files = [p for name in required for p in (base/name, output(name))]
 missing = [str(f) for f in files if not f.is_file()]
 if missing:
     raise FileNotFoundError("Run the workflow from the repository root. Missing files: " + ", ".join(missing))
 for name in required:
     path = base/name
-    with path.open() as a,(Path('validation')/path.name).open() as b:
+    with path.open() as a,output(name).open() as b:
         expected=list(csv.reader(a,delimiter='\t'))
         actual=list(csv.reader(b,delimiter='\t'))
         if not expected or len(actual)!=len(expected):raise ValueError(path.name)

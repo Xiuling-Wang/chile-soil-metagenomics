@@ -147,7 +147,7 @@ sig=tab('results/Cox_signatures.tsv')
 for g,n in zip(mags,[1,2,0]):
  assert sum(r['Form_I_like']!='-' for r in sig if r['MAG']==g)==n
  assert any(r['Form_II_like']!='-' for r in sig if r['MAG']==g)
-quality=tab('figure6_metadata.tsv')
+quality=tab('figure7_metadata.tsv')
 labels=[
  ('N fixation','','',''),('Hydroxylamine oxidation','','',''),('Nitrate/nitrite redox','','',''),
  ('Denitrification','','nirK',''),('Nitrite-to-ammonium reduction','','nirB, nirD',''),
@@ -270,7 +270,7 @@ for i,lab in enumerate(palette):
 print('Final height',y+169)
 assert y+169<690
 p.set_cropbox(fitz.Rect(0,0,454,y+169))
-save(6)
+save(7)
 
 
 def check_layout():
@@ -309,7 +309,7 @@ def check_layout():
                     assert abs(rect.x0 - guide.x1 - 1) < .02
             else:
                 assert 'Site' in pg.get_text().split()
-    with fitz.open(P / 'Figures' / 'Figure_6.pdf') as doc:
+    with fitz.open(P / 'Figures' / 'Figure_7.pdf') as doc:
         pg = doc[0]
         assert 'pstB' in pg.get_text().split()
         tags = [next(w for w in pg.get_text('words') if w[4] == tag) for tag in 'ABC']

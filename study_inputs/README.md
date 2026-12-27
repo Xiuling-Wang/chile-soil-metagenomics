@@ -29,7 +29,7 @@ Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 20 [reference tables](audit/results/). The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 24 [reference tables](audit/results/), including four outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Expected KO results
 
@@ -69,20 +69,27 @@ The three KO test sheets in Supplementary Data S1 use KO IDs as keys. The two ex
 | 2 and S1 | [Distances](../soil_analysis/inputs/), [scores and loadings](plot_data/), Tables S3A and S3B | The [ordination script](ordination.R) checks coordinates and writes fitted statistics and axis percentages to validation/ordination_labels.tsv. Surface PCoA displays AZ but the site test uses the three replicated sites. |
 | 3 and 4 | [Screened TPM](counts/curated_feature_sample_TPM.tsv.gz) and Heatmap_TPM in Supplementary Data S1 | Select `primary_marker_fractional` and `tier = primary`. Standardize log10(TPM + 1) within each marker using the sample SD. The colour scale ends at ±2.5. Marker_samples covers the tests only. |
 | 5 | Table S4, MAG_calls and [physical counts](counts/mag_counts.tsv.gz) | Scale by MAG length and sum across 228 MAGs. Panel B includes phyla with ≥5 genomes and includes zero values in mean marker density. |
-| 6 | [Selected markers](audit/Selected_MAG_markers.tsv), [motifs](audit/results/Cox_signatures.tsv) and [31 displayed ORFs](audit/Selected_MAG_neighbourhoods.tsv) | Check gene labels against the calls. Coordinates are 1-based and inclusive. Only MAG156 contig 25 is reversed for display. |
-| 7 | [K10944 proteins and provenance](AmoA/) | See the optional protein analysis below and the accession metadata for reference attribution. |
+| 6 | [Phosphate carrier plot](phosphate_figure.py), P_carriers and MAG_by_sample in Supplementary Data S1 | For each of eight NA libraries, sum each phylum’s share of total MAG abundance. Panel A requires all four Pst components and Ppk1. Panel B requires PhoD. The two groups can overlap. |
+| 7 | [Selected markers](audit/Selected_MAG_markers.tsv), [motifs](audit/results/Cox_signatures.tsv) and [31 displayed ORFs](audit/Selected_MAG_neighbourhoods.tsv) | Check gene labels against the calls. Coordinates are 1-based and inclusive. Only MAG156 contig 25 is reversed for display. |
 | S2 | [Bacterial tree](../soil_analysis/inputs/bacteria.nwk), [archaeal tree](audit/gtdbtk.ar53.nwk) and [tips](audit/archaea_tips.tsv) | Compare whole-study bacterial means and group-specific archaeal means with MAG_by_sample. |
 | S3 | [Mapped and total reads](../soil_analysis/inputs/mapping_counts.tsv) | Compare with MAG_mapping using all quality-filtered reads per sample. |
+| S4 | [K10944 proteins and provenance](AmoA/) | See the optional protein analysis below and the accession metadata for reference attribution. |
 
-For Fig. 6C, the four regions use a common 0–11 kb axis. On MAG156 contig 5 the interval covers positions 27,655–38,439, from ppk1 through pstB. The gap between ppk1 and pstS is 4,777 bp. The [Pst component calls](audit/Pst_components.tsv) give the corresponding ORF identifiers. The expanded neighbourhood table in Supplementary Data S1 includes five additional MAG166 ORFs. The curated marker panel in Fig. 6A and the neighbourhood annotations in Fig. 6C serve different purposes.
+For Fig. 7C, the four regions use a common 0–11 kb axis. On MAG156 contig 5 the interval covers positions 27,655–38,439, from ppk1 through pstB. The gap between ppk1 and pstS is 4,777 bp. The [Pst component calls](audit/Pst_components.tsv) give the corresponding ORF identifiers. The expanded neighbourhood table in Supplementary Data S1 includes five additional MAG166 ORFs. The curated marker panel in Fig. 7A and the neighbourhood annotations in Fig. 7C serve different purposes.
 
-Figs. 4A and 5B group the PQQ biosynthesis genes pqqA–E with gcd. Any qualifying gene contributes to the category. Among the recovered genomes, 67 have a pqq gene and only MAG089 has gcd. The three genomes in Fig. 6A carry pqq genes and lack gcd.
+Figs. 4A and 5B group the PQQ biosynthesis genes pqqA–E with gcd. Any qualifying gene contributes to the category. Among the recovered genomes, 67 have a pqq gene and only MAG089 has gcd. The three genomes in Fig. 7A carry pqq genes and lack gcd.
 
 In Fig. 5B, blank cells indicate no accepted marker in that category. The mean includes genomes with zero hits. The reporting script uses “Hydrogenase homologues” for the archived “Hydrogenase homologs” category.
 
 For Fig. S2 the colour scales show mean relative abundance in parts per thousand on a log10 scale. For each sample, divide each genome's length-normalised count by the total across all 228 MAGs. Average across the 15 samples for panel A or within each group for panel B. Transform each mean as log10(mean fraction × 1,000 + 0.001). The [panel A script](../soil_analysis/figure_C2A.R) uses the two article workbooks when invoked as Rscript soil_analysis/figure_C2A.R supplements validation/Figures.
 
-To regenerate Figs. 2, 6 and S1 after the checks, run `python3 study_inputs/figures.py` with PyMuPDF and set `FIG_FONT_DIR` to the folder containing the Arial, Arial Bold, Arial Italic and Arial Bold Italic TTF files. The PDFs are written to `validation/Figures/`. The historical root requirements file covers earlier scripts.
+To regenerate Figs. 2, 7 and S1 after the checks, run `python3 study_inputs/figures.py` with PyMuPDF and set `FIG_FONT_DIR` to the folder containing the Arial, Arial Bold, Arial Italic and Arial Bold Italic TTF files. The PDFs are written to `validation/Figures/`. For Fig. 6 use Python 3 with NumPy, openpyxl and PyMuPDF, plus R with Cairo graphics and Arial installed. Run this command after creating the figure directory above.
+
+~~~sh
+python3 study_inputs/phosphate_figure.py supplements/Supplementary_Data_S1.xlsx validation/Figures/Figure_6.pdf --audit-dir validation/figure_6_audit
+~~~
+
+The script checks the bars against all 228 MAGs and reports the largest plotting difference in percentage points. The historical root requirements file covers earlier scripts.
 
 #### Figure 5B marker labels
 
@@ -98,6 +105,17 @@ The [reference table](audit/results/Figure5B.tsv) retains the category names use
 ### Reference genomes
 
 The first column of mag_counts.tsv.gz is labelled Sample and contains 228 MAG IDs. The [genome index](genomes/index.tsv) lists the fixed reference. Each [archive](genomes/) contains 19 genomes in identifier order. To build the reference FASTA, run `gzip -dc study_inputs/genomes/MAG*.fna.gz > MAG_reference.fna` from the repository root.
+
+### Lineage contributions
+
+[The soil and genome script](../soil_analysis/run.R) reads Table S4 and Supplementary Data S1, then writes four tables to `soil_results/`. The same calculations use Table C4 and Data C1 in the dissertation workflow.
+
+- [Genome membership](audit/results/soxC_membership.tsv) counts curated *soxC* calls within each MAG. Each carrier contributes its abundance once, regardless of gene copy number.
+- [Topsoil comparisons](audit/results/soxC_topsoil.tsv) give the difference between Nahuelbuta and Santa Gracia in percentage points. The denominator for the contribution of Xanthobacteraceae is the difference for all *soxC* carriers. Community KO abundance is measured separately.
+- [Phosphate contrasts](audit/results/P_contrasts_pp.tsv) partition C13 minus C15 and C14 minus C15 by phylum for MAGs encoding the complete Pst system and Ppk1 (Fig. 6A).
+- [Overlap](audit/results/P_overlap.tsv) reports the abundance of Pst and Ppk1 carriers and of the subset also carrying *phoD*, each relative to all MAGs in the reference set. The last column uses only the Pst and Ppk1 carriers as its denominator.
+
+The primary reference contains 228 genomes. Two separate checks retain 182 genomes after excluding C03 and C18 assemblies or 60 genomes with at least 90% completeness and less than 5% contamination. Each check keeps the read assignments and rescales within each sample before averaging.
 
 ### Sensitivity and marker checks
 

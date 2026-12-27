@@ -6,7 +6,7 @@ Follow the [article instructions](../study_inputs/README.md#rebuild-the-reported
 
 ## Dissertation only
 
-Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx` and `Data_C4_NA_complete_pits.xlsx` from [Zenodo 1.1.4](https://doi.org/10.5281/zenodo.25438294). `SUPP` must point to the folder containing the downloaded files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_C1-C4_Metagenomics.xlsx`, `Data_C1_Metagenomics.xlsx`, `Data_C2_Surface_sites.xlsx`, `Data_C3_NA_depth.xlsx` and `Data_C4_NA_complete_pits.xlsx` from [Zenodo 1.1.5](https://doi.org/10.5281/zenodo.25698333). `SUPP` must point to the folder containing the downloaded files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, readxl 1.4.5.
 
@@ -56,3 +56,7 @@ Run with Python 3.9 or later from the repository root. The script writes TSV fil
 python3 soil_analysis/support.py "$OUT"
 Rscript --vanilla soil_analysis/figure_C2A.R "$SUPP" "$OUT"
 ```
+
+### Population contributions
+
+See [lineage contributions](../study_inputs/README.md#lineage-contributions) for the four outputs shared with the article. For the dissertation, Figure 22 corresponds to article Figure 6, Figure 23 to Figure 7, and Figure C4 to Figure S4. Data C1 includes the *soxC* carrier contrast in MAG_comparisons and the two abundance denominators in P_overlap.
