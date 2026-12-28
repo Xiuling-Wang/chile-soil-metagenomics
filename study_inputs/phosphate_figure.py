@@ -98,7 +98,7 @@ for (j in 1:2) {
 }
 openpdf("legend.pdf",lh)
 labels <- c("Actinomycetota","Dormibacterota","Pseudomonadota","Other")
-fonts <- c(3,3,3,1)
+fonts <- rep(1L, length(labels))
 ww <- sapply(1:4,function(i) strwidth(labels[i],cex=0.96,font=fonts[i]))
 ad <- strwidth(" (AD3)",cex=0.96,font=1)
 heading <- strwidth("Phylum",font=2,cex=1.00)

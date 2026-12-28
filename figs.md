@@ -1,4 +1,7 @@
-# Figures
+# Archived figure workflow
+
+> **Historical record · October 2026.** These instructions apply only to the snapshot named below. For the journal article, start with the [repository overview](README.md#journal-article) and the [article workflow](study_inputs/README.md#rebuild-the-reported-results). The workflow uses public inputs in this repository and the two workbooks supplied with the article.
+
 
 Use `python script/figures.py --inputs INPUTS --work NEW_WORKSPACE`.
 Add `--check` to check required input paths without writing files. The output
@@ -16,7 +19,7 @@ directory must not already exist; source inputs are linked only for reading.
 | S2 | `766` using `212`/`471`: complete native A/B pages, original large legends |
 | S3 | Unchanged source PDF |
 
-The runner is the current entry point. Do not execute old renderers independently
+The runner was the entry point for this snapshot. Do not execute old renderers independently
 to reconstruct this selection: their historical default outputs differ. Extracted
 sections of `467` and `553` are used for Figure 5, not their whole legacy pipelines.
 
@@ -38,7 +41,7 @@ analysis/V05_comment_review_2026-08-17/figure2_reanalysis/
 analysis/exploratory_KO_differential_abundance_2026-08-29/KO_DA_README.md
 ```
 
-These are provenance paths, not downloads supplied by this code-only release.
+These paths describe the local input tree used in October 2026.
 Specific file names and column checks remain in the source renderers. Incomplete
 input trees fail with a missing-input message. No model or sequence workflow is
 launched automatically to fill missing inputs.

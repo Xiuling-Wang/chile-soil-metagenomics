@@ -302,6 +302,7 @@ select <- list(all=rep(TRUE,length(mag)),
 stopifnot(all(vapply(select,sum,integer(1))==c(228,182,60)))
 sox_out <- list()
 both_out <- list()
+lin_out <- list()
 for (key in names(select)) {
   keep <- select[[key]]
   scaled <- 100*sweep(x,2,colSums(x[keep,,drop=FALSE]),"/")
@@ -329,6 +330,35 @@ for (key in names(select)) {
   both_out[[key]] <- data.frame(reference=key,MAGs=sum(keep),sample=id[sample_ids],
                                   Pst_Ppk1_pct=joint_total,also_phoD_pct=both,
                                   phoD_within_Pst_Ppk1_pct=100*both/joint_total)
+  # The phylum contributing the most joint-carrier abundance can differ
+  # from the leading phylum among all genomes in the selected set.
+  lineage <- tax[[10]]
+  lineage[ad3] <- "AD3"
+  stopifnot(!anyNA(lineage[joint]))
+  w <- keep & joint
+  by_phylum <- rowsum(scaled[w,sample_ids,drop=FALSE], lineage[w])
+  agree(colSums(by_phylum), joint_total, "carrier abundance by phylum")
+  leading <- apply(by_phylum,2,function(v) {
+    f <- names(v)[v == max(v)]
+    if (length(f) != 1L) stop("Tied carrier contributions")
+    f
+  })
+  part <- function(flag) share(joint & flag)[sample_ids]
+  outside <- part(!ad3)
+  phod <- has("phoD")
+  stopifnot(all(outside>0),!any(w & ad3 & phod))
+  # Numerators include only carriers with phoD. All shares in this block
+  # use the combined abundance of joint carriers outside AD3 as denominator.
+  pho_part <- function(flag) 100 * part(!ad3 & phod & flag) / outside
+  pseudo <- lineage=="Pseudomonadota"
+  lin_out[[key]] <- data.frame(reference=key, MAGs=sum(keep),
+    pit=sub("^NB","NA",si[[4]][sample_ids]), sample=id[sample_ids],
+    depth_cm=si[[5]][sample_ids], carriers_pct=joint_total,
+    Actinomycetota_pct=part(act), AD3_pct=part(ad3), Pseudomonadota_pct=part(pseudo),
+    other_phyla_pct=part(!act & !ad3 & !pseudo), non_AD3_pct=outside,
+    leading_phylum=leading, phoD_within_non_AD3_pct=100*both/outside,
+    phoD_Actinomycetota_pp=pho_part(act), phoD_Pseudomonadota_pp=pho_part(pseudo),
+    phoD_Chloroflexota_pp=pho_part(lineage=="Chloroflexota"), row.names=NULL)
 }
 save_table(do.call(rbind,sox_out),"soxC_topsoil.tsv")
 overlap <- do.call(rbind,both_out)
@@ -339,6 +369,56 @@ if(!article && "P_overlap" %in% readxl::excel_sheets(dat)) {
   agree(ov[5:7],overlap[4:6],"Pst, Ppk1 and phoD denominators")
 }
 save_table(overlap,"P_overlap.tsv")
+# Match only complete endpoint pairs within each pit and reference set.
+ph <- do.call(rbind,lin_out)
+agree(ph$carriers_pct, rowSums(ph[7:10]), "joint-carrier contributions")
+agree(ph$phoD_within_non_AD3_pct, rowSums(ph[14:16]), "non-AD3 co-carriers")
+e <- which(ph$depth_cm=="60–80")
+s0 <- which(ph$depth_cm=="5–10")
+key_pit <- paste(ph$reference,ph$pit)
+stopifnot(!anyDuplicated(key_pit[s0]),!anyDuplicated(key_pit[e]),length(e)==6L)
+b <- s0[match(key_pit[e],key_pit[s0])]
+stopifnot(!anyNA(b))
+diff_pp <- function(v) v[e]-v[b]
+delta <- data.frame(reference=ph$reference[e], MAGs=ph$MAGs[e], pit=ph$pit[e],
+    topsoil=ph$sample[b], deep=ph$sample[e], carriers_pp=diff_pp(ph$carriers_pct),
+    AD3_pp=diff_pp(ph$AD3_pct), non_AD3_pp=diff_pp(ph$non_AD3_pct),
+    Actinomycetota_pp=diff_pp(ph$Actinomycetota_pct),
+    Pseudomonadota_pp=diff_pp(ph$Pseudomonadota_pct),
+    other_phyla_pp=diff_pp(ph$other_phyla_pct),
+    topsoil_leader=ph$leading_phylum[b], deep_leader=ph$leading_phylum[e],
+    phoD_within_non_AD3_pp=diff_pp(ph$phoD_within_non_AD3_pct))
+agree(delta$carriers_pp,delta$AD3_pp+delta$non_AD3_pp,"net change by pit")
+save_table(ph,"P_lineages.tsv")
+save_table(delta,"P_pit_changes.tsv")
+if(article) {
+  # Earlier workbooks lack the endpoint blocks. Reconstruct the same
+  # summaries from counts and check each available block in the article.
+  last <- nrow(read_excel(dat,sheet="P_carriers",col_names=FALSE,col_types="text"))
+  if(last>=71L) {
+    for (k in seq_along(select)) {
+      r <- c(30,41,52)[k]
+      o <- sheet("P_carriers",sprintf("A%d:K%d",r,r+8))
+      ii <- which(ph$reference==names(select)[k])
+      stopifnot(identical(o[[1]],ph$sample[ii]),identical(o[[2]],ph$pit[ii]))
+      agree(cbind(ph[ii,c(6,11)],overlap[ii,5:6],ph[ii,13:16]),o[4:11],"P and phoD carrier shares")
+    }
+    a <- sheet("P_carriers","A63:K69")
+    agree(cbind(delta[6],delta[8],diff_pp(overlap[[5]]),diff_pp(overlap[[6]]),
+                delta[14],sapply(ph[14:16],diff_pp)), a[4:11], "within-pit co-carriage")
+  }
+  if(last>=98L) {
+    ix <- as.vector(rbind(b,e))
+    a <- sheet("P_carriers","A75:K87")
+    stopifnot(identical(a[[2]],ph$pit[ix]),identical(a[[3]],ph$sample[ix]),
+              identical(a[[4]],ph$depth_cm[ix]),identical(a[[11]],ph$leading_phylum[ix]))
+    agree(a[c(1,5:10)],ph[ix,c(2,6:11)],"endpoint carriers by phylum")
+    a <- sheet("P_carriers","A90:K96")
+    stopifnot(identical(a[[2]],delta$pit),identical(a[[10]],delta$topsoil_leader),
+              identical(a[[11]],delta$deep_leader))
+    agree(a[c(1,4:9)],delta[c(2,6:11)],"endpoint differences by phylum")
+  }
+}
 # Figure 6A contrasts compare each of C13 and C14 with C15.
 p_part <- rbind(joint,joint & act,joint & ad3,joint & tax[[10]]=="Pseudomonadota")
 p_rel <- p_part %*% x

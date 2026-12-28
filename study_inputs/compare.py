@@ -28,7 +28,8 @@ required = (
     'observed.tsv',
 )
 base = Path("study_inputs/audit/results")
-genome_tables = ('soxC_membership.tsv', 'soxC_topsoil.tsv', 'P_overlap.tsv', 'P_contrasts_pp.tsv')
+genome_tables = ('soxC_membership.tsv', 'soxC_topsoil.tsv', 'P_overlap.tsv', 'P_contrasts_pp.tsv',
+                 'P_lineages.tsv', 'P_pit_changes.tsv')
 required += genome_tables
 def output(name):
     return (Path("soil_results") if name in genome_tables else Path("validation")) / name

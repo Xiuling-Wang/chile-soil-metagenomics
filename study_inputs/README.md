@@ -29,7 +29,7 @@ Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 24 [reference tables](audit/results/), including four outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 26 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Expected KO results
 
@@ -114,6 +114,11 @@ The first column of mag_counts.tsv.gz is labelled Sample and contains 228 MAG ID
 - [Topsoil comparisons](audit/results/soxC_topsoil.tsv) give the difference between Nahuelbuta and Santa Gracia in percentage points. The denominator for the contribution of Xanthobacteraceae is the difference for all *soxC* carriers. Community KO abundance is measured separately.
 - [Phosphate contrasts](audit/results/P_contrasts_pp.tsv) partition C13 minus C15 and C14 minus C15 by phylum for MAGs encoding the complete Pst system and Ppk1 (Fig. 6A).
 - [Overlap](audit/results/P_overlap.tsv) reports the abundance of Pst and Ppk1 carriers and of the subset also carrying *phoD*, each relative to all MAGs in the reference set. The last column uses only the Pst and Ppk1 carriers as its denominator.
+
+- [Carrier contributions by phylum](audit/results/P_lineages.tsv) gives eight samples for each reference set. The percentages in columns F–K use all MAGs in the set. The leading phylum is the one with the greatest summed abundance of MAGs encoding PstSCAB and Ppk1. Phyla are ranked individually before grouping the smaller contributions for display.
+- [Paired endpoint differences](audit/results/P_pit_changes.tsv) compares 60–80 cm with 5–10 cm within NA1 and NA2. The change in total carrier share equals the change for AD3 plus the change for all other phyla. In both pits AD3 replaced Actinomycetota as the largest contributor in all three sets. Only in the quality subset did the AD3 increase fall short of the decrease in the other phyla combined.
+
+For the *phoD* analysis, column M of the lineage table uses only PstSCAB–Ppk1 carriers outside AD3 as the denominator. Columns N–P partition that percentage among the phyla carrying *phoD*. The last column of the paired table gives the change in that within-group percentage. Supplementary Data S1 reports these calculations in P_carriers, rows 26–71, and the endpoint comparison by phylum in rows 73–98.
 
 The primary reference contains 228 genomes. Two separate checks retain 182 genomes after excluding C03 and C18 assemblies or 60 genomes with at least 90% completeness and less than 5% contamination. Each check keeps the read assignments and rescales within each sample before averaging.
 

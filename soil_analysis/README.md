@@ -59,4 +59,4 @@ Rscript --vanilla soil_analysis/figure_C2A.R "$SUPP" "$OUT"
 
 ### Population contributions
 
-See [lineage contributions](../study_inputs/README.md#lineage-contributions) for the four outputs shared with the article. For the dissertation, Figure 22 corresponds to article Figure 6, Figure 23 to Figure 7, and Figure C4 to Figure S4. Data C1 includes the *soxC* carrier contrast in MAG_comparisons and the two abundance denominators in P_overlap.
+See [lineage contributions](../study_inputs/README.md#lineage-contributions) for the six outputs shared with the article. For the dissertation, Figure 22 corresponds to article Figure 6, Figure 23 to Figure 7, and Figure C4 to Figure S4. Data C1 includes the *soxC* carrier contrast in MAG_comparisons and the two abundance denominators in P_overlap.

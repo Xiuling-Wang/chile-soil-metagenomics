@@ -9,6 +9,7 @@ The workflow starts from archived counts and marker tables. The [sample key](stu
 - [Read counts and MAG abundance](study_inputs/README.md#read-counts-and-mag-abundance) explains the two counting units. The [article checks](study_inputs/reporting.R) compare the 15 libraries, both TMM references, paired depth contrasts and the top five genomes in each layer.
 - [Figure sources](study_inputs/README.md#figure-sources) link all eleven figures to their inputs. The [Fig. 5B label key](study_inputs/README.md#figure-5b-marker-labels) matches archived categories to the terms used in the article. The [phosphate plot](study_inputs/phosphate_figure.py) reproduces Fig. 6. The [other plotting script](study_inputs/figures.py) regenerates Figs. 2, 7 and S1. The [Fig. 7C regions](study_inputs/audit/Selected_MAG_neighbourhoods.tsv) include the complete phosphate transport gene cluster in MAG156.
 - [Lineage contributions](study_inputs/README.md#lineage-contributions) link the topsoil difference in *soxC* carrier abundance to Xanthobacteraceae and partition the phosphate carrier differences among the three mid-depth samples. The AmoA evidence is in Fig. S4.
+- [Phosphate carriers by phylum](study_inputs/audit/results/P_lineages.tsv) and [paired differences](study_inputs/audit/results/P_pit_changes.tsv) separate changes in the leading carrier phylum from changes in total carrier abundance across three reference sets.
 - [Marker evidence](study_inputs/README.md#how-to-interpret-the-marker-tables) covers hydrogenase candidates, isochorismate synthase, phosphate uptake and CO dehydrogenase homologues.
 - [Reference genomes](study_inputs/README.md#reference-genomes) include 228 MAGs and their assembly records.
 
@@ -20,6 +21,8 @@ The workflow starts from archived counts and marker tables. The [sample key](stu
 - The three-site surface test uses nine libraries from SG, LC and NA. The primary surface soil model also includes C01 (AZ). The NA depth analysis uses eight libraries, including six from complete profiles.
 
 ## Earlier analyses
+
+The [October checks](checks.md), [October figure guide](figs.md) and [November analysis](release_2026-11-05/README.md) record earlier workflows. Their descriptions of input availability apply only to those snapshots.
 
 The [15-library guide](release_2026-11-05/README.md), [code manifest](release_2026-11-05/CODE_MANIFEST.json) and [input manifest](release_2026-11-05/INPUT_MANIFEST.json) document the preceding study workflow and its larger intermediate files. The [figure guide](dissertation_v21/README.md) covers an earlier Figure 22. Use the soil analysis directory for the corrected soil data and the current genome and marker tables.
 
