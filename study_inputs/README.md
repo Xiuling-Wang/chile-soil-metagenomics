@@ -10,7 +10,7 @@ In the original design matrices, `NB` and `pitNB2` refer to Nahuelbuta and its s
 
 Place the two supplementary files provided with the article in a folder named `supplements` at the repository root. Use `Tables_S1-S4.xlsx` and `Supplementary_Data_S1.xlsx`. They contain all workbook inputs for the soil, gene and genome analyses. The scripts use sheet names and the first data rows, so keep the workbook structure intact. The [validation tables](audit/results/) provide the expected sensitivity results.
 
-Run these commands from the repository root. R 4.5.1 with Bioconductor 3.21 was used for the tests. In a separate project library install edgeR 4.6.3, limma 3.64.3, statmod 1.5.1, vegan 2.7-2, permute 0.9-8, readxl 1.4.5 and data.table 1.17.8. Use the archived releases when the current repositories provide different versions. The preflight stops on a missing or different package version. A different R version triggers a message. The mapping and carrier scripts use the Python 3 standard library.
+Run these commands from the repository root. R 4.5.1 with Bioconductor 3.21 was used for the tests. In a separate project library install edgeR 4.6.3, limma 3.64.3, statmod 1.5.1, vegan 2.7-2, permute 0.9-8, readxl 1.4.5 and data.table 1.17.8. Use the archived releases when the current repositories provide different versions. The preflight stops on a missing or different package version. A different R version triggers a message. The mapping and carrier scripts use the Python 3 standard library. The workbook check in the full workflow also uses openpyxl (tested with Python 3.12.3 and openpyxl 3.1.5).
 
 ~~~sh
 shasum -a 256 -c study_inputs/SHA256SUMS.txt
@@ -24,12 +24,32 @@ python3 study_inputs/carriers.py
 Rscript --vanilla study_inputs/marker_scope.R
 python3 study_inputs/cox_signatures.py
 python3 study_inputs/profiles.py
+python3 study_inputs/k02361.py --check --workbook supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 26 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 29 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+
+### K02361 by preferred name
+
+From the repository root, run the first command with Python 3 alone. The second also checks the article workbook with openpyxl.
+
+~~~sh
+python3 study_inputs/k02361.py --check
+python3 study_inputs/k02361.py --check --workbook supplements/Supplementary_Data_S1.xlsx
+~~~
+
+[The script](k02361.py) joins the [KO assignments](counts/gene_to_KO.tsv.gz) to [eggNOG preferred names](audit/eggNOG_candidates.tsv.gz) by gene ID. Each gene's TPM equals one million times its [read count](counts/gene_counts.tsv.gz) per [base pair](counts/gene_lengths.tsv.gz) divided by the sum of counts per base pair across the **whole catalogue** in that library. The script writes three TSV files to `validation/`. With `--check` it compares them with the archived files linked below.
+
+| Output | Interpretation and location in Supplementary Data S1 |
+| --- | --- |
+| [Gene TPM](audit/results/K02361_genes.tsv) | 125 genes by 15 libraries, with length and number of valid KO assignments. A dash denotes no preferred name. |
+| [Sample TPM](audit/results/K02361_by_sample.tsv) | The four name groups sum to K02361 in Heatmap_TPM D28:R28. The eight Nahuelbuta samples correspond to Isochorismate B18:F25. |
+| [Paired contrasts](audit/results/K02361_contrasts.tsv) | Isochorismate B30:F34 gives subsoil minus topsoil TPM within each pit. Row 35 averages C16 − C10 and C17 − C11. NA3 contributes only a 20–40 cm contrast. Row 36 divides each group's mean difference by the total mean difference and multiplies by 100. A decrease gives a negative share. |
+
+The [pooled counts](audit/results/Name_breakdown.tsv) in Name_breakdown rows 7–10 use a different denominator. Each gene contributes its reads divided by the number of valid KO assignments, pooled over all 15 libraries. These percentages describe allocated reads. The paired contrasts use gene TPM, and the script checks each total against the [primary marker table](counts/curated_feature_sample_TPM.tsv.gz). The preferred names identify annotations and cannot distinguish which biosynthetic pathway used the product.
 
 ### Expected KO results
 
@@ -108,7 +128,7 @@ The first column of mag_counts.tsv.gz is labelled Sample and contains 228 MAG ID
 
 ### Lineage contributions
 
-[The soil and genome script](../soil_analysis/run.R) reads Table S4 and Supplementary Data S1, then writes four tables to `soil_results/`. The same calculations use Table C4 and Data C1 in the dissertation workflow.
+[The soil and genome script](../soil_analysis/run.R) reads Table S4 and Supplementary Data S1, then writes the following six comparison tables to `soil_results/`. The same calculations use Table C4 and Data C1 in the dissertation workflow.
 
 - [Genome membership](audit/results/soxC_membership.tsv) counts curated *soxC* calls within each MAG. Each carrier contributes its abundance once, regardless of gene copy number.
 - [Topsoil comparisons](audit/results/soxC_topsoil.tsv) give the difference between Nahuelbuta and Santa Gracia in percentage points. The denominator for the contribution of Xanthobacteraceae is the difference for all *soxC* carriers. Community KO abundance is measured separately.
@@ -149,7 +169,7 @@ The differential tests use whole KOs and adjust over the full retained family. S
 | Question | Files in audit/results | Check |
 |---|---|---|
 | Which genes drive K00436? | Marker_scope, Name_breakdown, K00436_filter | One candidate passes the name screen. Replacing the whole-KO row with screened counts excludes it in all three designs. |
-| What changes in the two complete profiles? | Isochorismate | Compare means of surface and deep endpoints with and without K02361 (entC/menF). |
+| What changes in the two complete profiles? | Isochorismate, [K02361 contrasts](#k02361-by-preferred-name) | Compare means of surface and deep endpoints with and without K02361 (entC/menF). |
 | Which pstS values can be ranked together? | Pst_surface | The common ten-library TMM fit and screened TPM are separate descriptive comparisons. |
 | Which MAGs have Form I-like signatures? | Cox_signatures | The 341 entries in audit/K03520_coordinates.tsv come from MAG_calls. The script reads the archived assemblies and tests the reported motifs. The broader carrier definition remains separate. |
 
