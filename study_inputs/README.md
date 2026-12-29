@@ -29,12 +29,13 @@ python3 study_inputs/lineages.py --check-book supplements/Supplementary_Data_S1.
 Rscript --vanilla study_inputs/phosphatases.R --check-book
 python3 study_inputs/phosphatase_context.py --check-book
 python3 study_inputs/na_profiles.py --check-book supplements/Supplementary_Data_S1.xlsx
+python3 study_inputs/carrier_components.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 49 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 51 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -50,6 +51,14 @@ Run `python3 study_inputs/phosphatase_context.py --check-book` to reproduce sect
 - [Topsoil libraries](audit/results/phoD_topsoil.tsv) and [site means](audit/results/phoD_sites.tsv). Use the nine 5–10 cm libraries from SG, LC and NA. Calculate community K01113 CPM with the surface model offsets and read the site FDR from `KO_results/A_surface_omnibus.tsv`. For each library divide each MAG count by genome length and sum the resulting weights for *phoD* carriers, grouped by phylum or pooled. Divide by the total weight of all 228 MAGs. Average the three library percentages per site. The site test concerns the community KO. The MAG shares are descriptive. Average only observed pH values (two at NA because C11 lacks a measurement).
 - [K09474 annotations](audit/results/K09474_assignments.tsv). The community catalogue contains 41 genes assigned to K09474 alone and 49 also assigned to K19302. Allocate half of each shared count to each KO. The single-KO comparison keeps the eight-library full-catalogue offsets and uses only the 41 genes to check the direction of each within-pit difference. The reported depth test uses all counts allocated to K09474.
 
+### Changes in carrier abundance
+
+Run `python3 study_inputs/carrier_components.py` from the repository root to regenerate both tables. Add `--check-book supplements/Supplementary_Data_S1.xlsx` to compare the SG and NA topsoils and successive depths in pit NA2 with sections J and K of Phosphatases_NA.
+
+- [Group and carrier shares](audit/results/Carrier_inputs.tsv). For each sample, divide each fragment count by MAG length and express it as a percentage of the sum across the 228 recovered MAGs. Sum these percentages within each group (W) and within its carriers (U). The markers are K17225 (*soxC*) and K01113 (*phoD*) from the screened calls. SG and NA use equal weights for the three topsoils per site. Compute f as U/W after averaging U and W. The table expresses f as a percentage. This ratio can differ from the mean of three sample ratios. C11, C14 and C17 span 5–10, 20–40 and 60–80 cm in NA2.
+- [Contributions to each contrast](audit/results/Carrier_components.tsv). The change in U from start to end is (W1 − W0) × (f0 + f1)/2 + (f1 − f0) × (W0 + W1)/2, using f as a fraction. The first term measures change in group abundance and the second measures shifts between carriers and other MAGs within that group. Both terms are in percentage points. The midpoint calculation treats the two endpoints symmetrically and returns their exact difference before rounding. Within-pit comparisons include all five subsoil versus topsoil pairs and both successive subsoil pairs.
+- The sum across phyla uses each carrier once. Xanthobacteraceae is nested within Pseudomonadota and is examined separately at family rank. Attribution depends on rank. Contributions of opposite signs can cancel, so small net differences are best read in percentage points. Marker calls stay fixed for every MAG. The decomposition describes relative abundance within this catalogue.
+
 ### Variation among forest soil pits
 
 Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--check-book supplements/Supplementary_Data_S1.xlsx` to check sections G–I in Phosphatases_NA and the corresponding carrier shares in P_carriers.
@@ -60,7 +69,7 @@ Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--ch
 
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 49 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 51 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|
