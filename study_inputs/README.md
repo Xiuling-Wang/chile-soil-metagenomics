@@ -25,12 +25,30 @@ Rscript --vanilla study_inputs/marker_scope.R
 python3 study_inputs/cox_signatures.py
 python3 study_inputs/profiles.py
 python3 study_inputs/k02361.py --check --workbook supplements/Supplementary_Data_S1.xlsx
+python3 study_inputs/lineages.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
 The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 29 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+
+### Lineage and depth comparisons
+
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 40 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+
+| Worksheet | Analysis and source | Results |
+|---|---|---|
+| P_ranks | Rank genomes by mean MAG share separately at each NA depth. Weight samples equally. Divide the sum of means for joint carriers outside the five highest ranks by the sum for all 223 remaining genomes. For the other percentages the denominator includes all 228. | [Partition](audit/results/P_rank_partition.tsv), [ranked genomes](audit/results/P_top_five.tsv), [sample values](audit/results/P_depth_checks.tsv) |
+| Carrier_coverage | Divide each physical count by genome length in bp, sum over the selected genomes and scale to a million processed reads using [mapping totals](../soil_analysis/inputs/mapping_counts.tsv). Divide deep by topsoil values within each pit for this index, its all-MAG counterpart and marker TPM. Index ratios cannot be subtracted from TPM ratios to estimate unassigned genes. | [Samples](audit/results/Carrier_samples.tsv), [ratios](audit/results/Carrier_endpoints.tsv) |
+| AD3_phosphatases | Scan [DRAM KO calls](audit/AD3_orthologs.tsv.gz) for the two candidate acid phosphatases [K09474](https://www.kegg.jp/entry/K09474) and [K22390](https://www.kegg.jp/entry/K22390) separately from curated markers. Count K01113 and K01077 for comparison. The extract records the MAG, ORF identifier, KO field (dash if blank) and original row number for all 177,263 annotated ORFs in the 62 Dormibacterota MAGs. | [Screen](audit/results/AD3_screen.tsv), [subsets](audit/results/AD3_summary.tsv) |
+| soxC_matched | Match [Bradyrhizobium ASV_18 counts](audit/ASV18_iDNA.tsv) from the [bacterial iDNA survey](https://doi.org/10.1016/j.scitotenv.2024.173846) to topsoil metagenomes by soil sample using the library IDs in Soil_inputs. Each bacterial library was rarefied to 9,435 reads. C07 has no retained bacterial library. An ASV does not establish a strain match to a MAG. | [Eight matches](audit/results/soxC_pairs.tsv), [ranges](audit/results/soxC_ranges.tsv), [separate nine-sample contrast](audit/results/soxC_topsoil.tsv) |
+| Archaea_depth | Sum the shares of all seven [archaeal MAGs](audit/archaea_tips.tsv) by class and compare each Bathyarchaeia MAG with the same pit's surface sample. | [Class shares](audit/results/Archaea_by_class.tsv) |
+| Nitrate_depth | Compare [nitrate N from Table S1A](audit/NA_nitrate.tsv), summed annotation-screened community TPM and MAG shares. Restrict the MAG comparison to the five assimilatory nitrate reduction markers detected in the community catalogue. Count each carrier once. | [Nitrate and markers](audit/results/Nitrate_markers.tsv) |
+
+[Genome quality and taxonomy](audit/MAG_classification.tsv) are the completeness, contamination, class and family columns from Table S4. The 60-MAG quality subset and the 182-MAG assembly subset are independent selections. [Curated MAG calls](audit/MAG_calls_reference.tsv) and the [other Pst subunits](audit/Pst_components.tsv) define the carrier sets. [Community marker abundances](counts/curated_feature_sample_TPM.tsv.gz) use the primary fractional allocation at marker resolution. The same sample key and physical counts apply to all comparisons.
+
+The eight leave-one-out models refit filtering, TMM offsets and dispersion after each omission. Use the significant count divided by the tested count in each row of [leave_one.tsv](audit/results/leave_one.tsv). All eight NA samples enter the primary model.
 
 ### K02361 by preferred name
 

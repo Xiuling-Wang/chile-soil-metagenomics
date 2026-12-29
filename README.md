@@ -12,6 +12,7 @@ The workflow starts from archived counts and marker tables. The [sample key](stu
 - [Phosphate carriers by phylum](study_inputs/audit/results/P_lineages.tsv) and [paired differences](study_inputs/audit/results/P_pit_changes.tsv) separate changes in the leading carrier phylum from changes in total carrier abundance across three reference sets.
 - [K02361 depth contrasts](study_inputs/README.md#k02361-by-preferred-name) partition the change in isochorismate synthase abundance by eggNOG preferred name. Run `python3 study_inputs/k02361.py --check` from the repository root to reproduce [the paired differences](study_inputs/audit/results/K02361_contrasts.tsv) without the article workbooks.
 - [Marker evidence](study_inputs/README.md#how-to-interpret-the-marker-tables) covers hydrogenase candidates, isochorismate synthase, phosphate uptake and CO dehydrogenase homologues.
+- [Genome and marker contrasts](study_inputs/README.md#lineage-and-depth-comparisons) cover the contribution of the five most abundant genomes, coverage of gene carriers per million processed reads, candidate phosphatases in AD3, the matched bacterial survey, archaeal classes and nitrate assimilation. Run `python3 study_inputs/lineages.py` from the repository root for the eleven tables without the article workbooks.
 - [Reference genomes](study_inputs/README.md#reference-genomes) include 228 MAGs and their assembly records.
 
 ## Separate dissertation archive · Chapter 4

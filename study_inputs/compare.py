@@ -6,6 +6,17 @@ def equal(x,y):
     try:return math.isclose(float(x),float(y),abs_tol=1e-8,rel_tol=1e-7)
     except ValueError:return False
 required = (
+    'AD3_screen.tsv',
+    'AD3_summary.tsv',
+    'Archaea_by_class.tsv',
+    'Carrier_endpoints.tsv',
+    'Carrier_samples.tsv',
+    'Nitrate_markers.tsv',
+    'P_depth_checks.tsv',
+    'P_rank_partition.tsv',
+    'P_top_five.tsv',
+    'soxC_pairs.tsv',
+    'soxC_ranges.tsv',
     'Cox_signatures.tsv',
     'DRAM_summary.tsv',
     'Figure5B.tsv',
