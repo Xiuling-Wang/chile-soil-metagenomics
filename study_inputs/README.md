@@ -28,12 +28,13 @@ python3 study_inputs/k02361.py --check --workbook supplements/Supplementary_Data
 python3 study_inputs/lineages.py --check-book supplements/Supplementary_Data_S1.xlsx
 Rscript --vanilla study_inputs/phosphatases.R --check-book
 python3 study_inputs/phosphatase_context.py --check-book
+python3 study_inputs/na_profiles.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 46 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 49 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -49,9 +50,17 @@ Run `python3 study_inputs/phosphatase_context.py --check-book` to reproduce sect
 - [Topsoil libraries](audit/results/phoD_topsoil.tsv) and [site means](audit/results/phoD_sites.tsv). Use the nine 5–10 cm libraries from SG, LC and NA. Calculate community K01113 CPM with the surface model offsets and read the site FDR from `KO_results/A_surface_omnibus.tsv`. For each library divide each MAG count by genome length and sum the resulting weights for *phoD* carriers, grouped by phylum or pooled. Divide by the total weight of all 228 MAGs. Average the three library percentages per site. The site test concerns the community KO. The MAG shares are descriptive. Average only observed pH values (two at NA because C11 lacks a measurement).
 - [K09474 annotations](audit/results/K09474_assignments.tsv). The community catalogue contains 41 genes assigned to K09474 alone and 49 also assigned to K19302. Allocate half of each shared count to each KO. The single-KO comparison keeps the eight-library full-catalogue offsets and uses only the 41 genes to check the direction of each within-pit difference. The reported depth test uses all counts allocated to K09474.
 
+### Variation among forest soil pits
+
+Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--check-book supplements/Supplementary_Data_S1.xlsx` to check sections G–I in Phosphatases_NA and the corresponding carrier shares in P_carriers.
+
+- [Phylum and carrier shares](audit/results/NA_phyla.tsv). For each of the eight Nahuelbuta samples, divide each MAG count by its genome length. Use the sum for all 228 MAGs as the denominator throughout. The three phylum totals include all MAGs assigned to that phylum. The two carrier columns include only MAGs with a screened K01113 call in that phylum. The last column includes carriers from every phylum. AD3 denotes Dormibacterota.
+- [Within-pit changes](audit/results/NA_phoD_contrasts.tsv). Subtract the topsoil share from the subsoil share in each pit. The changes in percentage points attributable to Actinomycetota, Pseudomonadota and all other phyla sum to the total change. These five contrasts share three topsoils. The comparison of C14 with C11 addresses a different question from the comparison with C13 and C15 at the same depth.
+- [KO dissimilarities](audit/results/NA_KO_distances.tsv). Select all eight samples from the [Bray–Curtis matrix of Hellinger-transformed KO abundances](../soil_analysis/inputs/KO_Hellinger_Bray_15.tsv), checked against the count table by `validation.R`. The C14 row compares NA2 at 20–40 cm with three topsoils (C10–C12), two other samples at 20–40 cm (C13 and C15) and two deeper samples (C16 and C17). These are descriptive distances before the ordination in Fig. S1C. The depth test remains the pit-restricted analysis in Table S3A.
+
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 46 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 49 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|
