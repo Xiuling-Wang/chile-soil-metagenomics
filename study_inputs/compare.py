@@ -6,6 +6,9 @@ def equal(x,y):
     try:return math.isclose(float(x),float(y),abs_tol=1e-8,rel_tol=1e-7)
     except ValueError:return False
 required = (
+    'Phosphatases_tests.tsv',
+    'Phosphatases_samples.tsv',
+    'Phosphatases_paired.tsv',
     'AD3_screen.tsv',
     'AD3_summary.tsv',
     'Archaea_by_class.tsv',

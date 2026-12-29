@@ -26,6 +26,7 @@ python3 study_inputs/cox_signatures.py
 python3 study_inputs/profiles.py
 python3 study_inputs/k02361.py --check --workbook supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/lineages.py --check-book supplements/Supplementary_Data_S1.xlsx
+Rscript --vanilla study_inputs/phosphatases.R --check-book
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
@@ -33,9 +34,18 @@ Rscript --vanilla study_inputs/reporting.R
 
 The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 29 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
+### Phosphatases at Nahuelbuta
+
+Run `Rscript --vanilla study_inputs/phosphatases.R --check-book` after the KO models and validation steps. The script reads measured pH and total C from Table S1A. Omit `--check-book` to generate the results without comparing them to the Phosphatases_NA worksheet of Supplementary Data S1.
+
+- [Individual samples](audit/results/Phosphatases_samples.tsv). For each library, divide fractional KO counts by the effective library size from the full gene catalogue for the eight-library depth model and multiply by one million. These are community TMM-CPM. The screened marker TPM and recovered-genome shares in Profile_P are separate measures.
+- [Depth tests](audit/results/Phosphatases_tests.tsv). K01113 (*phoD*) belongs to the marker panel. K09474 (*phoN*, class A) and K22390 (type 7) are exploratory acid phosphatase comparisons from the full KO results. Means give equal weight to each sample at the indicated depth. For each pit-adjusted omnibus test, control the Benjamini–Hochberg FDR across all retained KOs, using 7,704 KOs for eight samples and 7,500 for the six samples from NA1 and NA2. The columns distinguish the full gene catalogue offsets from the KO-based TMM sensitivity analysis.
+- [Within-pit differences](audit/results/Phosphatases_paired.tsv). Subtract each pit’s topsoil value from its subsoil values. The five contrasts share three topsoils. The depth tests use the original samples.
+- [External organic carbon](audit/SOC_NA.tsv). Source: Scheibe A, Sierra CA and Spohn M (2022), [Zenodo dataset](https://doi.org/10.5281/zenodo.7389812), [study](https://doi.org/10.5194/bg-20-827-2023). The extract contains carbon concentrations in percent from `Scheibe_2022.xlsx` (MD5 `6b08175b0721132fc4f139aff5292b55`). Use the profile name in profile!D and coordinates in F:G. Join the layer labels in layer!D to the layer depths in I:J and organic carbon in AR (`lyr_c_org`). Match Nb_1, Nb_2 and Nb_3 to NA1, NA2 and NA3 by coordinates and depth. Keep the eight matching layers only. The comparison is descriptive. The external data do not replace missing measurements in Table S1A or enter the KO models.
+
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 40 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 43 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|
