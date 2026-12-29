@@ -178,15 +178,16 @@ def calculate():
     nit = {m for m in arch if tax[m]['class'] == 'Nitrososphaeria'}
     require((len(arch),len(bathy),len(nit)) == (7,4,2), 'Archaeal classes')
     ar = table('Archaea_by_class','sample pit depth_cm archaea_pct Bathyarchaeia_pct Nitrososphaeria_pct Thermoplasmata_pct Bathy_within_arch_pct Nitro_within_arch_pct Bathy_above_surface_n')
-    nr = table('Nitrate_markers','sample pit depth_cm nitrate_N_mg_kg '+' '.join(k+'_TPM' for k in sorted(nitrogen))+' sum_TPM MAGs carriers_pct')
-    nitrate = {r['sample_id']:float(r['nitrate_N_mg_kg']) for r in rows(audit/'NA_nitrate.tsv')}
+    nr = table('Nitrate_markers','sample pit depth_cm nitrate_N_mg_kg '+' '.join(k+'_TPM' for k in sorted(nitrogen))+' sum_TPM MAGs carriers_pct nitrate_source')
+    nitrate = {r['sample_id']:r for r in rows(audit/'NA_nitrate.tsv')}
     for i in na:
         j, = [s for s in na if pit(s) == pit(i) and depth(s) == '5-10']
         count = sum(abundance[i][m] > abundance[j][m] for m in bathy) if j != i else '-'
         a,b,n = share(i,arch),share(i,bathy),share(i,nit)
         ar.append([i,pit(i),depth(i),a,b,n,share(i,arch-bathy-nit),100*b/a,100*n/a,count])
         values = [tpm[k,i] for k in sorted(nitrogen)]
-        nr.append([i,pit(i),depth(i),nitrate[i],*values,math.fsum(values),len(nmag),share(i,nmag)])
+        nr.append([i,pit(i),depth(i),float(nitrate[i]['nitrate_N_mg_kg']),*values,
+                   math.fsum(values),len(nmag),share(i,nmag),nitrate[i]['source']])
     return result
 
 
