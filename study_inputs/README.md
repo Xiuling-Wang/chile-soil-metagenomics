@@ -32,12 +32,13 @@ python3 study_inputs/na_profiles.py --check-book supplements/Supplementary_Data_
 python3 study_inputs/carrier_components.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/marker_distribution.py --supplements supplements
 python3 study_inputs/marker_carriers.py --check-book supplements/Supplementary_Data_S1.xlsx
+python3 study_inputs/depth_pairs.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 57 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 58 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -52,6 +53,12 @@ Run `python3 study_inputs/phosphatase_context.py --check-book` to reproduce sect
 
 - [Topsoil libraries](audit/results/phoD_topsoil.tsv) and [site means](audit/results/phoD_sites.tsv). Use the nine 5–10 cm libraries from SG, LC and NA. Calculate community K01113 CPM with the surface model offsets and read the site FDR from `KO_results/A_surface_omnibus.tsv`. For each library divide each MAG count by genome length and sum the resulting weights for *phoD* carriers, grouped by phylum or pooled. Divide by the total weight of all 228 MAGs. Average the three library percentages per site. The site test concerns the community KO. The MAG shares are descriptive. Average only observed pH values (two at NA because C11 lacks a measurement).
 - [K09474 annotations](audit/results/K09474_assignments.tsv). The community catalogue contains 41 genes assigned to K09474 alone and 49 also assigned to K19302. Allocate half of each shared count to each KO. The single-KO comparison keeps the eight-library full-catalogue offsets and uses only the 41 genes to check the direction of each within-pit difference. The reported depth test uses all counts allocated to K09474.
+
+### Forest depth contrasts
+
+[NA_marker_pairwise.tsv](audit/results/NA_marker_pairwise.tsv) reports the three pairwise comparisons for each of seven KOs, including nasB (K00360) and pgaC/icaA (K11936). Run `python3 study_inputs/depth_pairs.py` after the KO models. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks all 42 rows against the NA_marker_pairwise sheet.
+
+For each contrast the script verifies the Benjamini–Hochberg adjustment across the full set of tested KOs before selecting the seven markers. Both models adjust for pit. The primary model uses eight libraries and 7,704 KOs. The sensitivity model uses six libraries and 7,500 KOs. Negative log2 fold changes indicate lower representation at the first depth. The pairwise tests are distinct from the overall depth test and from the individual within-pit directions of screened marker TPM.
 
 ### Community markers and recovered carriers
 
@@ -88,7 +95,7 @@ Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--ch
 
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 57 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 58 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|
