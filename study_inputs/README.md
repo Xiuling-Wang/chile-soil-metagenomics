@@ -33,12 +33,13 @@ python3 study_inputs/carrier_components.py --check-book supplements/Supplementar
 python3 study_inputs/marker_distribution.py --supplements supplements
 python3 study_inputs/marker_carriers.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/depth_pairs.py --check-book supplements/Supplementary_Data_S1.xlsx
+python3 study_inputs/archaeal_contrasts.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 58 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 59 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -53,6 +54,14 @@ Run `python3 study_inputs/phosphatase_context.py --check-book` to reproduce sect
 
 - [Topsoil libraries](audit/results/phoD_topsoil.tsv) and [site means](audit/results/phoD_sites.tsv). Use the nine 5–10 cm libraries from SG, LC and NA. Calculate community K01113 CPM with the surface model offsets and read the site FDR from `KO_results/A_surface_omnibus.tsv`. For each library divide each MAG count by genome length and sum the resulting weights for *phoD* carriers, grouped by phylum or pooled. Divide by the total weight of all 228 MAGs. Average the three library percentages per site. The site test concerns the community KO. The MAG shares are descriptive. Average only observed pH values (two at NA because C11 lacks a measurement).
 - [K09474 annotations](audit/results/K09474_assignments.tsv). The community catalogue contains 41 genes assigned to K09474 alone and 49 also assigned to K19302. Allocate half of each shared count to each KO. The single-KO comparison keeps the eight-library full-catalogue offsets and uses only the 41 genes to check the direction of each within-pit difference. The reported depth test uses all counts allocated to K09474.
+
+### Archaeal class comparisons
+
+[Archaeal_comparison.tsv](audit/results/Archaeal_comparison.tsv) pairs 15 independent soil iDNA extracts by site, pit and depth. The [unrarefied counts](audit/archaeal_amplicons.tsv) are sums by class from the SILVA v138 ASV table underlying [Wang et al.](https://doi.org/10.1016/j.apsoil.2026.107678). See the [amplicon project](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502). Include only Bacteria and Archaea in the prokaryotic total. C07 and C09 have fewer than 202 archaeal reads. The 60–80 cm samples extend beyond the published depth analysis. The comparison is descriptive and does not link individual ASVs to genomes.
+
+Run `python3 study_inputs/archaeal_contrasts.py --check-book supplements/Supplementary_Data_S1.xlsx`. Within Archaea, B and N denote Bathyarchaeia and Nitrososphaeria. The B bound adds all archaeal reads without a class assignment to B. For each MAG, divide the mapped fragment count by genome length. Sum the weights by [class](audit/archaea_tips.tsv) and use either all 228 genomes or the seven archaeal genomes as denominator. The four Bathyarchaeia belong to GTDB order 40CM-2-53-6, corresponding to [Houtuarculales](https://doi.org/10.1126/sciadv.adf5069).
+
+Subtract each pit's topsoil share from its corresponding subsoil shares, using all 228 genomes as denominator. The change in the Bathyarchaeia share divided by the change in the archaeal share describes its contribution to the increase. Five contrasts share three topsoils. The two assays have distinct denominators. Neither the change nor the ratio measures an absolute cell count.
 
 ### Forest depth contrasts
 
@@ -95,7 +104,7 @@ Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--ch
 
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 58 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 59 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|
@@ -172,6 +181,8 @@ The three KO test sheets in Supplementary Data S1 use KO IDs as keys. The two ex
 | S2 | [Bacterial tree](../soil_analysis/inputs/bacteria.nwk), [archaeal tree](audit/gtdbtk.ar53.nwk) and [tips](audit/archaea_tips.tsv) | Compare whole-study bacterial means and group-specific archaeal means with MAG_by_sample. |
 | S3 | [Mapped and total reads](../soil_analysis/inputs/mapping_counts.tsv) | Compare with MAG_mapping using all quality-filtered reads per sample. |
 | S4 | [K10944 proteins and provenance](AmoA/) | See the optional protein analysis below and the accession metadata for reference attribution. |
+
+Fig. 7A and 7C highlight the same carbon fixation and phosphate genes. Fig. 7B uses independent baselines on the same scale, extending just beyond 3% to include the largest observed value (3.114% in C12, NA-S). The dots show individual soils and the bars show group means for groups with replicates.
 
 For Fig. 7C, the four regions use a common 0–11 kb axis. On MAG156 contig 5 the interval covers positions 27,655–38,439, from ppk1 through pstB. The gap between ppk1 and pstS is 4,777 bp. The [Pst component calls](audit/Pst_components.tsv) give the corresponding ORF identifiers. The expanded neighbourhood table in Supplementary Data S1 includes five additional MAG166 ORFs. The curated marker panel in Fig. 7A and the neighbourhood annotations in Fig. 7C serve different purposes.
 

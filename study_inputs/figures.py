@@ -199,6 +199,9 @@ for start,stop,color,bg,lab in [(0,7,blue,'ECF3F9',['Nitrogen','metabolism']),(7
     if v=='entAB, K02361':
      t(x+9,y+9,'entAB',8.25,2)
      t(x+9+ft[2].text_length('entAB',8.25),y+9,', K02361',8.25)
+    elif style==3:
+     assert ft[3].text_length(v,9)<77
+     t(x+9,y+9+k*9.3,v,9,3,0,'155F52' if r[0]=='CBB carbon fixation' else '703F79')
     else:t(x+9,y+9+k*9.3,v,8.25,style)
   y+=h
  y+=3.5
@@ -214,24 +217,28 @@ mat={r['Sample']:[float(r[i])/sizes[r['Sample']]for i in ids]for r in raw}
 den=[sum(v[i]for v in mat.values()) for i in range(15)]
 y+=43
 t(3,y,'B',13,1);t(21,y,'Relative abundance (%)',10.5,1)
-for j,x in enumerate(cols):t(x+34,y,mags[j],9.8,1,.5)
-for x,label in [(17,'Site'),(83,'Depth (cm)'),(144,'Samples')]:t(x,y+16,label,8.05,1,.5,grey)
+dot(328,y-3,grey,2.7);t(335,y,'Sample',8.3);l(382,y-8,382,y+1,dark,1.2);t(388,y,'Group mean',8.3)
+t(10,y+16,'Group',8.6,1)
+# Ticks to 3%; extend each baseline equally to include C12 (MAG122, 3.114%).
+starts=[69,203,337]
+for j,x in enumerate(starts):t(x+51,y+16,mags[j],10.2,1,.5)
 for k,lab in enumerate(sites):
  yy=y+26+k*14
  if not k%2:bar(2,yy-7,452,yy+7,pale)
- bar(2,yy-7,4,yy+7,colors[k]);t(9,yy+3,lab if k<3 else "NA",8,1)
- t(83,yy+3,('5–10' if k<4 else ['20–40','60–80'][k-4]),8.1,0,.5)
- t(144,yy+3,str([1,3,3,3,3,2][k]),8.1,0,.5)
+ bar(2,yy-7,4,yy+7,colors[k]);t(10,yy+3,lab,8.6,1)
 for j,m in enumerate(mags):
- x=cols[j]+1
- for tick in range(4):l(x+tick*22,y+19,x+tick*22,y+103);t(x+tick*22,y+114,tick,7.8,0,.5)
+ x=starts[j]
+ for tick in range(4):
+  xx=x+tick*31
+  l(xx,y+19,xx,y+103);l(xx,y+103,xx,y+106,dark,.75);t(xx,y+115.5,tick,8.25,0,.5)
+ l(x,y+103,x+102,y+103,dark,.85)
  for k,(a,z) in enumerate([(0,1),(1,4),(4,7),(7,10),(10,13),(13,15)]):
   yy=y+26+k*14;v=[100*mat[m][i]/den[i]for i in range(a,z)]
-  for n,value in enumerate(v):dot(x+value*22,yy+(n-(z-a-1)/2)*4.2,colors[k],2.3)
-  if k:l(x+sum(v)*22/len(v),yy-5,x+sum(v)*22/len(v),yy+5,'151A22',1.05)
-dot(9,y+111,grey,2.7);t(16,y+114,'Sample',8);l(61,y+106,61,y+115,dark,1.2);t(67,y+114,'Group mean',8)
+  assert max(v)<=102/31
+  for n,value in enumerate(v):dot(x+value*31,yy+(n-(z-a-1)/2)*4.2,colors[k],2.3)
+  if k:l(x+sum(v)*31/len(v),yy-5,x+sum(v)*31/len(v),yy+5,'151A22',1.05)
 # Panel C. Original strands and 1-based coordinates, reverse the full MAG156_25 interval.
-y+=159
+y+=160
 t(3,y,'C',13,1);t(21,y,'Gene neighbourhoods',10.5,1)
 genes=tab('Selected_MAG_neighbourhoods.tsv')
 # Coordinates are inclusive. The displayed MAG156 region ends at pstB.
@@ -263,7 +270,8 @@ for i,num in enumerate(['MAG122_3','MAG138_53','MAG156_25','MAG156_5']):
   p.draw_polyline([(x,yy-2.7),(b,yy-2.7),(b,yy-4.5),(X,yy),(b,yy+4.5),(b,yy+2.7),(x,yy+2.7)],closePath=True,width=.45,color=c('546473'),fill=c(palette[g['functional_class']]))
   if g['gene_label']:
    dx={'rbcL':-3,'rbcS':3,'pstC':-1,'pstA':1}.get(g['gene_label'],0)
-   t((x+X)/2+dx,yy-6,g['gene_label'],8.05,3 if g['functional_class'] in ['CBB markers','P markers'] else 2,.5)
+   ink={'CBB markers':'155F52','P markers':'703F79'}.get(g['functional_class'])
+   t((x+X)/2+dx,yy-6,g['gene_label'],9 if ink else 8.05,3 if ink else 2,.5,ink or dark)
 l(93,y+114,446,y+114,dark)
 for v in [*range(0,width_kb,2),width_kb]:x=93+units*v;l(x,y+114,x,y+117,dark);t(x,y+126,v,7.9,0,.5)
 t(268,y+138,'Position in region (kb)',8.25,0,.5)
