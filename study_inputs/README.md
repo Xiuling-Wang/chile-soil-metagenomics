@@ -30,12 +30,13 @@ Rscript --vanilla study_inputs/phosphatases.R --check-book
 python3 study_inputs/phosphatase_context.py --check-book
 python3 study_inputs/na_profiles.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/carrier_components.py --check-book supplements/Supplementary_Data_S1.xlsx
+python3 study_inputs/marker_distribution.py --supplements supplements
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 51 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 53 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -50,6 +51,14 @@ Run `python3 study_inputs/phosphatase_context.py --check-book` to reproduce sect
 
 - [Topsoil libraries](audit/results/phoD_topsoil.tsv) and [site means](audit/results/phoD_sites.tsv). Use the nine 5–10 cm libraries from SG, LC and NA. Calculate community K01113 CPM with the surface model offsets and read the site FDR from `KO_results/A_surface_omnibus.tsv`. For each library divide each MAG count by genome length and sum the resulting weights for *phoD* carriers, grouped by phylum or pooled. Divide by the total weight of all 228 MAGs. Average the three library percentages per site. The site test concerns the community KO. The MAG shares are descriptive. Average only observed pH values (two at NA because C11 lacks a measurement).
 - [K09474 annotations](audit/results/K09474_assignments.tsv). The community catalogue contains 41 genes assigned to K09474 alone and 49 also assigned to K19302. Allocate half of each shared count to each KO. The single-KO comparison keeps the eight-library full-catalogue offsets and uses only the 41 genes to check the direction of each within-pit difference. The reported depth test uses all counts allocated to K09474.
+
+### Marker distribution and carbon fixation
+
+Run `python3 study_inputs/marker_distribution.py` from the repository root to reproduce the two tables without the article supplements. Add `--supplements supplements` to check Table S2A, the sample key, the 885 screened TPM values, the 2,263 accepted MAG annotations and the CBB_markers worksheet.
+
+- [Marker distribution](audit/results/Marker_distribution.tsv) starts with the 70 primary KOs in the [registry](counts/curated_marker_registry.tsv.gz). A sample counts as positive when its [untransformed TPM](counts/curated_feature_sample_TPM.tsv.gz) is greater than zero after annotation screening (tier `primary`, variant `primary_marker_fractional`). Of 59 detected markers, 53 occur in all 15 samples. The 11 KOs with no accepted catalogue annotation have zero detections and no reported mean TPM. Missing cells within a detected KO trigger an error. Group means include observed zeros. AZ represents one sample and serves as a descriptive comparison. NA-S, NA-M and NA-D denote 5–10, 20–40 and 60–80 cm, respectively. [Whole-KO models](KO_models.R) test differences in relative abundance separately.
+- For each KO, the number of carriers counts distinct MAGs with an [accepted DRAM annotation](audit/MAG_calls_reference.tsv). The community and MAG screens use separate annotations. The KO links the two summaries without assigning community reads to individual MAGs.
+- [CBB markers in the same genome](audit/results/CBB_carriers.tsv) lists the intersection for K00855 (*prk*), K01601 (*rbcL*) and K01602 (*rbcS*). Each of the 20 genomes contributes one row with its phylum, assembly library and gene IDs. The markers indicate genetic potential associated with the Calvin–Benson–Bassham cycle. Assembly labels record provenance only. The fixed set includes genomes assembled from libraries with unresolved soil identities.
 
 ### Changes in carrier abundance
 
@@ -69,7 +78,7 @@ Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--ch
 
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 51 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 53 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|

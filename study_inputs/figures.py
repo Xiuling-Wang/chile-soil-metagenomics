@@ -115,7 +115,10 @@ for dep in (False,True):
    dx,dy=([[(0,15),(-14,2),(14,-6),(16,6),(-17,-6),(5,-9),(-17,-6),(9,15)],[(0,-9),(15,0),(-10,13),(-17,-6),(18,6),(-5,15),(16,4),(-7,-9)]] if dep else [[(0,15),(-15,6),(-11,16),(0,-9),(-5,-10),(-13,-7),(13,13),(16,-2),(1,15),(-1,15)],[(-1,-9),(-1,-9),(-18,2),(-1,-9),(4,15),(12,-10),(15,8),(-10,-9),(1,-9),(15,4)]] )[j][list(q).index(no)]
    if j and not dep and no=='C04':dx,dy=(0,15)
    if dep and j and no=='C17':dx,dy=(-17,-1)
-   label='C14' if dep and no=='C14' else row['pit_display']
+   label=row['pit_display']
+   if dep and no=='C14':
+    label='C14 (NA-M)'
+    dx,dy=(30 if j else -30),2.9
    u=ft[0].text_length(label,8.3)/2+.55
    bar(x+dx-u,y1+dy-6.55,x+dx+u,y1+dy+1.3,'FFFFFF')
    t(x+dx,y1+dy,label,8.3,0,.5)
@@ -301,6 +304,7 @@ def check_layout():
                 zero=next(s for s in spans if s['text']=='0' and 0<r.x0-s['bbox'][2]<9 and r.y0<s['origin'][1]<r.y1)
                 assert axis['size']>=11 and abs((axis['bbox'][1]+axis['bbox'][3])/2-(zero['origin'][1]-3))<.2
             if label == 'S1':
+                assert ' '.join(pg.get_text().split()).replace(chr(173), '-').count('C14 (NA-M)') == 2
                 guides = [a['rect'] for a in paths if '2.25' in (a.get('dashes') or '')]
                 bars = [a['rect'] for a in paths if a['type'] == 'f' and abs(a['rect'].height - 10) < .02]
                 assert len(guides) == len(bars) == 22

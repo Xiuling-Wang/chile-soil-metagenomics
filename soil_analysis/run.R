@@ -119,9 +119,14 @@ fit_pair <- function(columns,j) {
 spec <- list(1:11,c(1,2,3,8,10,11))
 result <- do.call(rbind,lapply(1:4,function(j) rbind(fit_pair(spec[[1]],j),fit_pair(spec[[2]],j))))
 ref <- sheet(table_name("3B"),"A3:H19",tab)
-key <- function(u) do.call(paste,unname(as.list(u[1:3])))
+key <- function(u) {
+  # Article tables show the site after C01. Older workbook keys omit it.
+  if (article) u[[3]] <- sub("C01 (AZ)", "C01", u[[3]], fixed=TRUE)
+  do.call(paste,unname(as.list(u[1:3])))
+}
 result <- result[match(key(ref),key(result)),]
 stopifnot(!anyNA(result),!anyDuplicated(key(result)))
+if (article) result$comparison <- ref[[3]]
 save_table(result,if (article) "S3B_environment.tsv" else "C3B_environment.tsv")
 agree(result[4:8],ref[4:8],table_name("3B"))
 message("Matched 144 observations, 21 estimates, 66 group means, soil PCA and 16 model fits.")

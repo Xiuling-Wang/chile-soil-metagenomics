@@ -6,6 +6,8 @@ def equal(x,y):
     try:return math.isclose(float(x),float(y),abs_tol=1e-8,rel_tol=1e-7)
     except ValueError:return False
 required = (
+    'Marker_distribution.tsv',
+    'CBB_carriers.tsv',
     'Carrier_inputs.tsv',
     'Carrier_components.tsv',
     'NA_phyla.tsv',
