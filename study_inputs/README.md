@@ -31,12 +31,13 @@ python3 study_inputs/phosphatase_context.py --check-book
 python3 study_inputs/na_profiles.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/carrier_components.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/marker_distribution.py --supplements supplements
+python3 study_inputs/marker_carriers.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 53 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 57 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -51,6 +52,15 @@ Run `python3 study_inputs/phosphatase_context.py --check-book` to reproduce sect
 
 - [Topsoil libraries](audit/results/phoD_topsoil.tsv) and [site means](audit/results/phoD_sites.tsv). Use the nine 5–10 cm libraries from SG, LC and NA. Calculate community K01113 CPM with the surface model offsets and read the site FDR from `KO_results/A_surface_omnibus.tsv`. For each library divide each MAG count by genome length and sum the resulting weights for *phoD* carriers, grouped by phylum or pooled. Divide by the total weight of all 228 MAGs. Average the three library percentages per site. The site test concerns the community KO. The MAG shares are descriptive. Average only observed pH values (two at NA because C11 lacks a measurement).
 - [K09474 annotations](audit/results/K09474_assignments.tsv). The community catalogue contains 41 genes assigned to K09474 alone and 49 also assigned to K19302. Allocate half of each shared count to each KO. The single-KO comparison keeps the eight-library full-catalogue offsets and uses only the 41 genes to check the direction of each within-pit difference. The reported depth test uses all counts allocated to K09474.
+
+### Community markers and recovered carriers
+
+Run `python3 study_inputs/marker_carriers.py` from the repository root. Add `--check-book supplements/Supplementary_Data_S1.xlsx` to verify the four tables against Supplementary Data S1. The calculation uses the archived inputs and writes to `validation/`.
+
+- [Paired marker TPM](audit/results/NA_marker_TPM.tsv) compares screened nasB (K00360), hyaB/hybC (K06281), wza/gfcE (K01991) and isochorismate synthase (K02361) in each forest subsoil with its own 5–10 cm reference. The five rows represent three pits. The 20–40 and 60–80 cm samples from one pit share a topsoil, so the rows describe directions. Whole-KO depth tests use the eight samples with a pit term. See the [overlap of K05922 and K06281](audit/results/K05922_allocation.tsv) for the separate surface comparison.
+- [Within-pit contrasts](audit/results/NA_marker_contrasts.tsv) pairs each community marker with its carrier share among recovered genomes. For each sample, divide fragment counts by reference lengths and sum over carriers. Divide by the sum across all 228 MAGs and multiply by 100. The change in percentage points is subsoil minus topsoil. The community annotation screen and accepted MAG calls use distinct catalogues and denominators. Their comparison does not apportion the change in community TPM to specific genomes. [Coverage indices](audit/results/Carrier_samples.tsv) are provided separately for comparison with overall mapping.
+- [Carrier lineages](audit/results/Carrier_lineages.tsv) counts distinct genomes per trait in Actinomycetota (97), Dormibacterota (AD3, 62) and all other phyla (69). Pst + Ppk1 requires K02040, K02038, K02037, K02036 and K00937 in the same MAG. These three tables appear in sections C–E of Carrier_coverage.
+- [K02361 overlap](audit/results/K02361_overlap.tsv) groups gene identifiers by preferred annotation in eggNOG and joins them to all assigned KOs. K02552 also occurs on 111 of 125 K02361 genes, including genes with three or more assignments. Each gene contributes once to its name group. Assignment counts and [contributions to changes in TPM](audit/results/K02361_contrasts.tsv) measure different quantities. See Isochorismate and [quinone-associated gene tests](audit/results/Quinone_context.tsv) for the depth comparison.
 
 ### Marker distribution and carbon fixation
 
@@ -78,7 +88,7 @@ Run `python3 study_inputs/na_profiles.py` from the repository root. Append `--ch
 
 ### Lineage and depth comparisons
 
-Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 53 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
+Run `python3 study_inputs/lineages.py` from the repository root to regenerate eleven tables with Python's standard library. No article workbook is needed for this calculation. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks every data cell against the six worksheets below. The full workflow compares 57 results with the [reference tables](audit/results/). Use the supplements accompanying this version of the article.
 
 | Worksheet | Analysis and source | Results |
 |---|---|---|

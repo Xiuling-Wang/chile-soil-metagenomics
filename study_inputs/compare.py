@@ -6,6 +6,10 @@ def equal(x,y):
     try:return math.isclose(float(x),float(y),abs_tol=1e-8,rel_tol=1e-7)
     except ValueError:return False
 required = (
+    'NA_marker_TPM.tsv',
+    'NA_marker_contrasts.tsv',
+    'Carrier_lineages.tsv',
+    'K02361_overlap.tsv',
     'Marker_distribution.tsv',
     'CBB_carriers.tsv',
     'Carrier_inputs.tsv',
