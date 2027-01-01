@@ -18,6 +18,11 @@ def compute():
     sizes = table('genomes/index.tsv','MAG')
     arch = table('audit/archaea_tips.tsv','MAG')
     mags = mag_counts()
+    ph = table('audit/MAG_ORFs.tsv','MAG')
+    assert set(ph)==set(mags) and len(mags)==228
+    ad = [m for m in ph if ph[m]['phylum'].startswith('Dormibacterota')]
+    act = [m for m in ph if ph[m]['phylum']=='Actinomycetota']
+    assert len(ad)==62 and act
     assert list(amp)==[s['sample_id'] for s in meta] and len({r['idna'] for r in amp.values()})==15
     assert len(arch)==7 and set(mags)==set(sizes)
     bath = [m for m,r in arch.items() if r['class']=='Bathyarchaeia']
@@ -57,13 +62,37 @@ def compute():
             higher = sum(by_mag[k][m]>by_mag[ref][m] for m in bath)
             # Contributions are changes in shares of ALL reference MAGs, not ratios within archaea.
             row.update(zip(fields,[ref,da,db,100*db/da if da>0 else '',higher]))
+        c,g,h,z,t,q,x,y = [int(r[j]) for j in ('compatible_unassigned','Ca_Nitrososphaera',
+            'Ca_Nitrosotalea','N_genus_unassigned','Thermoplasmata','Thermoprotei','Actinobacteriota','AD3')]
+        assert u>=c>=0 and min(g,h,z,t,q,x,y)>=0 and g+h+z<=n and b+n+u+t+q<=a and x+y<=p-a
+        row.update(compatible_unassigned=c,B_compatible_bound_pct=100*(b+c)/a,
+                   Ca_Nitrososphaera=g,Ca_Nitrosotalea=h,other_N_genera=n-g-h-z,N_genus_unassigned=z,
+                   Thermoplasmata=t,Thermoprotei=q,Actinobacteriota=x,AD3=y,
+                   Actino_16S_all_pct=100*x/p,AD3_16S_all_pct=100*y/p,
+                   Actino_MAG_all_pct=100*sum(w[m] for m in act)/total,
+                   AD3_MAG_all_pct=100*sum(w[m] for m in ad)/total)
+        changes = ['delta_arch_16S_pp','B_16S_contribution_pct','N_16S_contribution_pct',
+                   'Thermoplasmata_contribution_pct','Thermoprotei_contribution_pct','remaining_16S_pct']
+        if row['surface']=='NA':
+            row.update(dict.fromkeys(changes,'NA'))
+        else:
+            refrow = output[row['surface']]
+            def change(col):
+                return 100*(row[col]/p-refrow[col]/refrow['prokaryotes'])
+            da16 = change('archaea')
+            assert da16>0 and da>0
+            parts = [100*change(f)/da16 for f in ('Bathyarchaeia','Nitrososphaeria','Thermoplasmata','Thermoprotei')]
+            row.update(zip(changes,[da16,*parts,100-sum(parts)]))
         output[k]=row
     return list(output.values())
 
 def sections(rows):
     keys=list(rows[0])
     return [(5,keys[:10],rows),(24,[keys[0],keys[1],*keys[9:17]],rows),
-            (43,[keys[0],keys[1],keys[2],*keys[17:]],rows[10:])]
+            (43,keys[:3]+keys[17:22],rows[10:]),
+            (52,keys[:2]+keys[22:24]+[keys[7]]+keys[24:28]+[keys[5]],rows[7:]),
+            (64,keys[:3]+[keys[17]]+keys[36:42],rows[10:]),
+            (73,keys[:3]+[keys[4]]+keys[30:36],rows[7:])]
 
 def check(path,rows):
     import openpyxl
@@ -80,7 +109,7 @@ def check(path,rows):
         for key,j in [('arch_MAG_pct',3),('B_MAG_all_pct',4),('B_MAG_arch_pct',7),('N_MAG_arch_pct',8)]:
             assert math.isclose(v[key],r[j],abs_tol=0.000051),(i,key,v[key],r[j])
     book.close()
-    print('Verified both assay tables, five contrasts and the eight legacy NA records.')
+    print('Verified six panels, five within-pit contrasts per assay and eight forest samples.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
@@ -95,6 +124,6 @@ if __name__=='__main__':
         writer.writerows(rows)
     if args.check_book:
         check(args.check_book,rows)
-    for key in ['B_16S_arch_pct','B_MAG_arch_pct','B_bound_pct','B_fraction_of_rise_pct','B_higher_n']:
+    for key in ['B_16S_arch_pct','B_MAG_arch_pct','B_bound_pct','B_compatible_bound_pct','B_fraction_of_rise_pct','B_higher_n']:
         vals=[r[key] for r in rows[10:]]
         print(key,min(vals),max(vals))

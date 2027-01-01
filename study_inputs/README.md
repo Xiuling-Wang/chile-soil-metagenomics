@@ -63,6 +63,14 @@ Run `python3 study_inputs/archaeal_contrasts.py --check-book supplements/Supplem
 
 Subtract each pit's topsoil share from its corresponding subsoil shares, using all 228 genomes as denominator. The change in the Bathyarchaeia share divided by the change in the archaeal share describes its contribution to the increase. Five contrasts share three topsoils. The two assays have distinct denominators. Neither the change nor the ratio measures an absolute cell count.
 
+#### Resolution and paired contrasts
+
+Supplementary Data S1, panels D–F of Archaeal_comparison, describes the eight forest samples. V4 reads from the Uni515-For/Uni806-Rev survey are grouped by their original SILVA v138 labels. Panel D retains all assigned classes (including Thermoprotei). The restricted upper bound adds only Crenarchaeota reads without a class to Bathyarchaeia. All other class-unassigned reads in this table belong to Thermoplasmatota. The genus breakdown within Nitrososphaeria separates Candidatus Nitrososphaera, Candidatus Nitrosotalea, other named genera and unassigned reads. The two reference genomes from this class belong to Nitrososphaera.
+
+Panel E applies the subtraction in panel C to archaeal and class shares of all prokaryotic reads. Divide the change in each class share by the change in the total archaeal share, then multiply by 100. The residual combines all other archaeal classes and unresolved reads. A negative contribution denotes a decrease. Compare these descriptive contributions across assays without pooling the denominators.
+
+Panel F compares AD3 (SILVA class within Chloroflexi) with GTDB Dormibacterota and SILVA Actinobacteriota with GTDB Actinomycetota. Each denominator includes all prokaryotic reads or all 228 MAGs. The [genome assignments](audit/MAG_ORFs.tsv) are applied to length-normalised mapped fragments. The paired contrasts do not depend on restricting either assay to shared phyla.
+
 ### Forest depth contrasts
 
 [NA_marker_pairwise.tsv](audit/results/NA_marker_pairwise.tsv) reports the three pairwise comparisons for each of seven KOs, including nasB (K00360) and pgaC/icaA (K11936). Run `python3 study_inputs/depth_pairs.py` after the KO models. The optional `--check-book supplements/Supplementary_Data_S1.xlsx` checks all 42 rows against the NA_marker_pairwise sheet.
