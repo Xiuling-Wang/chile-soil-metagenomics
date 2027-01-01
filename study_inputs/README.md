@@ -34,12 +34,13 @@ python3 study_inputs/marker_distribution.py --supplements supplements
 python3 study_inputs/marker_carriers.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/depth_pairs.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/archaeal_contrasts.py --check-book supplements/Supplementary_Data_S1.xlsx
+python3 study_inputs/forest_profiles.py --check-book supplements/Supplementary_Data_S1.xlsx
 python3 study_inputs/compare.py
 Rscript --vanilla study_inputs/ordination.R
 Rscript --vanilla study_inputs/reporting.R
 ~~~
 
-The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 59 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
+The checks start from archived counts and marker tables. The article describes the sequence processing. The model tables are in `KO_results/`, soil and genome summaries in `soil_results/` and independent checks in `validation/`. The comparison script requires all 60 [reference tables](audit/results/), including six outputs from `soil_results/`. The soil script separately checks soil inputs, 885 heatmap cells, genome percentages and the contributions of the top five MAGs at each depth.
 
 ### Phosphatases at Nahuelbuta
 
@@ -70,6 +71,15 @@ Supplementary Data S1, panels D–F of Archaeal_comparison, describes the eight 
 Panel E applies the subtraction in panel C to archaeal and class shares of all prokaryotic reads. Divide the change in each class share by the change in the total archaeal share, then multiply by 100. The residual combines all other archaeal classes and unresolved reads. A negative contribution denotes a decrease. Compare these descriptive contributions across assays without pooling the denominators.
 
 Panel F compares AD3 (SILVA class within Chloroflexi) with GTDB Dormibacterota and SILVA Actinobacteriota with GTDB Actinomycetota. Each denominator includes all prokaryotic reads or all 228 MAGs. The [genome assignments](audit/MAG_ORFs.tsv) are applied to length-normalised mapped fragments. The paired contrasts do not depend on restricting either assay to shared phyla.
+
+### Archaeal lineages and phosphatase carriers in matched forest soils
+
+[Forest profiles](audit/results/Forest_profiles.tsv) lists the eight Nahuelbuta samples by pit and depth. The five subsoil comparisons reuse three topsoils. Each comparison is descriptive. To check these panels separately from the archived upstream results, run `python3 study_inputs/forest_profiles.py --use-reference --check-book supplements/Supplementary_Data_S1.xlsx` from the repository root.
+
+- **Genus resolution.** Panel D of Archaeal_comparison partitions Nitrososphaeria reads into two named genera, other genera and unassigned reads. For C15 these counts are 162 *Candidatus Nitrosotalea*, one *Candidatus Nitrososphaera*, zero other and 972 unassigned. Of 3,775 subsoil reads in the class, 577 resolved to genus, including 575 *Candidatus Nitrosotalea*. These are pooled counts, not sample means. Both recovered Nitrososphaeria genomes belong to *Nitrososphaera*.
+- **Read recruitment.** Panel G reports fragments per megabase of each recovered Bathyarchaeia genome per million processed reads. Divide each [fragment count](counts/mag_counts.tsv.gz) by [genome length](genomes/index.tsv) in bp and by [processed reads](../soil_analysis/inputs/mapping_counts.tsv), then multiply by 10^12. These values are the per-bp coverage indices in Carrier_coverage multiplied by 10^6 for readability. Ratios are unchanged. Both indices use processed reads as the library denominator. The four genomes belong to GTDB order 40CM-2-53-6, corresponding to Houtuarculales in [Hou et al.](https://doi.org/10.1126/sciadv.adf5069).
+- **Phosphate release.** The second panel of Profile_P aligns full K01113 TMM-CPM, screened *phoD* TPM and carrier shares across all pits. It joins the recalculated phosphatase, profile and phylum tables by sample. Changes in percentage points are relative to the same pit's topsoil. In pit NA2, compare C14 and C17 separately with C11. The total includes carriers outside the two named phyla. The full KO in C14 was close to its topsoil value although screened TPM fell.
+- **Phylum and carrier shares.** The third panel of Profile_P compares the phylum in two assays with its *phoD*-carrying subset in the MAGs. The [amplicon table](audit/archaeal_amplicons.tsv) gives raw SILVA v138 Proteobacteria counts summed over ASVs by matched iDNA sample. Divide by all classified prokaryotic reads, including archaeal reads. The corresponding GTDB Pseudomonadota shares use all recovered MAGs, with phylum and carrier abundances calculated separately. The 16S data describe phylum membership without identifying carriers.
 
 ### Forest depth contrasts
 

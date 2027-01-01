@@ -7,6 +7,7 @@ def equal(x,y):
     except ValueError:return False
 required = (
     'Archaeal_comparison.tsv',
+    'Forest_profiles.tsv',
     'NA_marker_pairwise.tsv',
     'NA_marker_TPM.tsv',
     'NA_marker_contrasts.tsv',
